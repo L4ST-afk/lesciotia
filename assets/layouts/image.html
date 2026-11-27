@@ -31,7 +31,7 @@
     <p class="img-cap">图 1 · 新版工作台。左侧是任务流，右侧是实时指标 —— 截图、图表、架构图都用这个版式。</p>
   </div>
   <div class="notes">单图版式用 <code>.img-frame.contain</code>：不裁剪，整张图完整可见。截图 / 示意图 / 图表一律用这个，不要用 cover。</div>
-<p class="params">满幅图：加压字与 scrim＝hero，不加＝full-bleed</p></section>
+<p class="params">单图：截图／图表用 contain（不裁）；<b>抠底主体要探出色块</b>＝给 <code>.fig</code> 加 <code>fig-pop</code>（身后垫色块、主体压上去，只对透明底图有效；C 出口按普通图导）</p></section>
 
 <section data-style="image-split" class="slide is-active" data-title="Image + Text">
   <div class="split">
@@ -52,6 +52,6 @@
     </div>
   </div>
   <div class="notes">图文各半。框比例由 <code>--img-ratio</code> 控制，这里用 4/5 竖构图；图片换成横图也不会破版。</div>
-<p class="params">满幅图：加压字与 scrim＝hero，不加＝full-bleed</p></section>
+<p class="params">左图右文：图占一半；想把图放右边＝给 <code>.split</code> 加 <code>flip</code></p></section>
 
   </div></body></html>

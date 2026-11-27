@@ -1,5 +1,5 @@
 {
-  "note": "梁架归并表（v1.2.47：17 族 / 35 式）：key 是 assets/layouts/<key>.html；styles 是族页里的段（与 data-style 一一对应）；of 是全部旧 stem；keep 是仍可作为「参数／旧 stem 对照」出现在文档里的名字（其余 of 名字只用于「别复活」的针）",
+  "note": "梁架归并表（v1.2.85：17 族 / 41 式）：key 是 assets/layouts/<key>.html；styles 是族页里的段（与 data-style 一一对应）；of 是全部旧 stem；keep 是仍可作为「参数／旧 stem 对照」出现在文档里的名字（其余 of 名字只用于「别复活」的针）（2026-11-26 实测校正：styles 曾为 39 式，v1.2.84 加 text-band 后 40 式，v1.2.85 加 data-panels 后 41 式；更早的 note 写 35）",
   "families": {
     "cover": {
       "name": "封面",
@@ -9,7 +9,21 @@
       "of": [
         "cover"
       ],
-      "when": "开场一页：标题、副标题、三个 pill"
+      "when": "开场一页：标题、副标题、三个 pill",
+      "c_fallback": {
+        "to": [
+          "cover"
+        ],
+        "note": "族级兜底：按本族第一式「cover」降级",
+        "by_style": {
+          "cover": {
+            "to": [
+              "cover"
+            ],
+            "note": "C 原生封面页，直出"
+          }
+        }
+      }
     },
     "section": {
       "name": "章节页",
@@ -19,7 +33,21 @@
       "of": [
         "section-divider"
       ],
-      "when": "分章：一句章名 + 一句提要"
+      "when": "分章：一句章名 + 一句提要",
+      "c_fallback": {
+        "to": [
+          "bullets"
+        ],
+        "note": "族级兜底：按本族第一式「section」降级",
+        "by_style": {
+          "section": {
+            "to": [
+              "bullets"
+            ],
+            "note": "C 无章节页：章名并入下一页首行"
+          }
+        }
+      }
     },
     "end": {
       "name": "收尾",
@@ -34,12 +62,27 @@
       "params": "加按钮＝cta，不加＝thanks（原 thanks / cta 两式）",
       "keep": [
         "cta"
-      ]
+      ],
+      "c_fallback": {
+        "to": [
+          "end"
+        ],
+        "note": "族级兜底：按本族第一式「end」降级",
+        "by_style": {
+          "end": {
+            "to": [
+              "end"
+            ],
+            "note": "C 原生收尾页"
+          }
+        }
+      }
     },
     "text": {
       "name": "文字块",
       "styles": [
-        "text"
+        "text",
+        "text-band"
       ],
       "of": [
         "bullets",
@@ -47,7 +90,27 @@
         "three-column"
       ],
       "when": "要点清单或分栏：栏数当参数（g1/g2/g3），不另开版式",
-      "params": "同段换栏数：默认单栏，`g2` 两栏、`g3` 三栏（原 bullets / two-column / three-column 三式）"
+      "params": "同段换栏数：默认单栏，`g2` 两栏、`g3` 三栏（原 bullets / two-column / three-column 三式）；`text-band` 是「证言带 + 要点 + 结论带」三段式，中段换 2–3 条通栏色带用 `band=strip`（.vb-strip）",
+      "c_fallback": {
+        "to": [
+          "bullets"
+        ],
+        "note": "族级兜底：按本族第一式「text」降级",
+        "by_style": {
+          "text": {
+            "to": [
+              "bullets"
+            ],
+            "note": "两栏/三栏降为单列要点，列宽差异丢失"
+          },
+          "text-band": {
+            "to": [
+              "bullets"
+            ],
+            "note": "C 无证言带与结论带：主句并入首行 lede，结论带退成末条要点，两处强调层级丢失"
+          }
+        }
+      }
     },
     "quote": {
       "name": "引语",
@@ -57,7 +120,21 @@
       "of": [
         "big-quote"
       ],
-      "when": "一句可引用的话 + 出处"
+      "when": "一句可引用的话 + 出处",
+      "c_fallback": {
+        "to": [
+          "quote"
+        ],
+        "note": "族级兜底：按本族第一式「quote」降级",
+        "by_style": {
+          "quote": {
+            "to": [
+              "quote"
+            ],
+            "note": "C 原生引言页"
+          }
+        }
+      }
     },
     "code": {
       "name": "代码",
@@ -69,7 +146,21 @@
         "terminal"
       ],
       "when": "代码块与终端输出",
-      "params": "加窗框＝terminal，不加＝code（原 code / terminal 两式）"
+      "params": "加窗框＝terminal，不加＝code（原 code / terminal 两式）",
+      "c_fallback": {
+        "to": [
+          "code"
+        ],
+        "note": "族级兜底：按本族第一式「code」降级",
+        "by_style": {
+          "code": {
+            "to": [
+              "code"
+            ],
+            "note": "C 原生代码页，行号与高亮不还原"
+          }
+        }
+      }
     },
     "compare": {
       "name": "对比",
@@ -87,7 +178,27 @@
       "params": "同段换标记：无标记＝对照、`mark=pc` ✓✗ 利弊、`mark=diff` 旧→新删加（原 comparison / pros-cons / diff 三式）",
       "keep": [
         "diff"
-      ]
+      ],
+      "c_fallback": {
+        "to": [
+          "comparison"
+        ],
+        "note": "族级兜底：按本族第一式「compare」降级",
+        "by_style": {
+          "compare": {
+            "to": [
+              "comparison"
+            ],
+            "note": "左右对照保留两栏骨架"
+          },
+          "compare-image": {
+            "to": [
+              "figures"
+            ],
+            "note": "图文左右对照降为并排图 + 图注"
+          }
+        }
+      }
     },
     "charts": {
       "name": "图表",
@@ -112,7 +223,52 @@
         "chart-line",
         "chart-pie",
         "chart-radar"
-      ]
+      ],
+      "c_fallback": {
+        "to": [
+          "chart"
+        ],
+        "note": "族级兜底：按本族第一式「chart-axis」降级",
+        "by_style": {
+          "chart-axis": {
+            "to": [
+              "chart"
+            ],
+            "note": "柱线坐标轴降为 C 柱状图，刻度线不绘"
+          },
+          "chart-pie": {
+            "to": [
+              "chart"
+            ],
+            "note": "环形饼图降为 C 饼图，内嵌标签丢失"
+          },
+          "chart-radar": {
+            "to": [
+              "chart"
+            ],
+            "note": "雷达降为柱状图，多维轮廓丢失"
+          },
+          "chart-unit": {
+            "to": [
+              "chart"
+            ],
+            "note": "单位图降为柱状图，图标纹样丢失"
+          },
+          "chart-waterfall": {
+            "to": [
+              "chart",
+              "table"
+            ],
+            "note": "瀑布降为柱状图，桥接增减改用表注"
+          },
+          "chart-dumbbell": {
+            "to": [
+              "table"
+            ],
+            "note": "哑铃间隔图降为两列区间表"
+          }
+        }
+      }
     },
     "image": {
       "name": "整图",
@@ -128,7 +284,34 @@
         "image-text-split"
       ],
       "when": "一图占主位：压标题、满幅、单图、图文对半",
-      "params": "满幅图加/不加压字与 scrim：加＝hero，不加＝full-bleed（原 image-hero / image-full-bleed 两式）"
+      "params": "满幅图加/不加压字与 scrim：加＝hero，不加＝full-bleed（原 image-hero / image-full-bleed 两式）",
+      "c_fallback": {
+        "to": [
+          "figure"
+        ],
+        "note": "族级兜底：按本族第一式「image-bleed」降级",
+        "by_style": {
+          "image-bleed": {
+            "to": [
+              "figure"
+            ],
+            "note": "出血图降为整幅图 + 图注，满页权重丢失"
+          },
+          "image-single": {
+            "to": [
+              "figure"
+            ],
+            "note": "C 原生单图页"
+          },
+          "image-split": {
+            "to": [
+              "figure",
+              "figures"
+            ],
+            "note": "文左图右降为单图，正文折图注"
+          }
+        }
+      }
     },
     "image-set": {
       "name": "图集",
@@ -144,7 +327,45 @@
         "image-gallery"
       ],
       "when": "图多且要平权：bento 拼板 / 图注压底 / 圆切连排 / 左文右图卡",
-      "params": "同段换摆法：`bento` 等分／`gallery` 错落（c6/c7 用 `span 2` 占位）／`phone` 窄图不裁、宽度跟比例走"
+      "params": "同段换摆法：`bento` 等分／`gallery` 错落（c6/c7 用 `span 2` 占位）／`phone` 窄图不裁、宽度跟比例走",
+      "c_fallback": {
+        "to": [
+          "figures"
+        ],
+        "note": "族级兜底：按本族第一式「image-set」降级",
+        "by_style": {
+          "image-set": {
+            "to": [
+              "figures"
+            ],
+            "note": "多图栅格降为 C 图集，列数不还原"
+          },
+          "image-band": {
+            "to": [
+              "figures"
+            ],
+            "note": "横带图降为图集，带高比例丢失"
+          },
+          "image-round": {
+            "to": [
+              "figures"
+            ],
+            "note": "圆形裁切降为图集，裁切形状丢失"
+          },
+          "image-card": {
+            "to": [
+              "figures"
+            ],
+            "note": "卡片图降为图集，卡面投影丢失"
+          },
+          "image-phone": {
+            "to": [
+              "figures"
+            ],
+            "note": "手机截图降为图集，等高不裁不保证"
+          }
+        }
+      }
     },
     "process": {
       "name": "过程",
@@ -160,7 +381,39 @@
         "roadmap",
         "gantt"
       ],
-      "when": "按顺序走：步骤、时间轴、路线图、甘特"
+      "when": "按顺序走：步骤、时间轴、路线图、甘特",
+      "c_fallback": {
+        "to": [
+          "timeline"
+        ],
+        "note": "族级兜底：按本族第一式「process-steps」降级",
+        "by_style": {
+          "process-steps": {
+            "to": [
+              "timeline"
+            ],
+            "note": "步骤条降为时间线，箭头连缀丢失"
+          },
+          "process-timeline": {
+            "to": [
+              "timeline"
+            ],
+            "note": "C 原生时间线"
+          },
+          "process-roadmap": {
+            "to": [
+              "timeline"
+            ],
+            "note": "泳道路线图降为单行时间线，泳道丢失"
+          },
+          "process-gantt": {
+            "to": [
+              "table"
+            ],
+            "note": "甘特降为四列表，条与分带不做（G3 已声明）"
+          }
+        }
+      }
     },
     "diagram": {
       "name": "关系图",
@@ -173,26 +426,83 @@
         "arch-diagram",
         "mindmap"
       ],
-      "when": "结构关系：流程、分层架构、中心辐射"
+      "when": "结构关系：流程、分层架构、中心辐射",
+      "params": "层数当参数（n=3–4）；`arch` 加 `shape=pyramid` 时逐层收窄（宽度差＋居中，100/84/68/52%，⛔ 不画梯形斜边）；加 `shape=tree` 时靠缩进＋递窄表达父子（100/92/84/76%），只画单列子项（children 是 text，⛔ 不画连线）",
+      "c_fallback": {
+        "to": [
+          "timeline"
+        ],
+        "note": "族级兜底：按本族第一式「flow」降级",
+        "by_style": {
+          "flow": {
+            "to": [
+              "timeline"
+            ],
+            "note": "流程图降为节点顺序时间线，分支合并丢失"
+          },
+          "arch": {
+            "to": [
+              "table"
+            ],
+            "note": "架构图降为层级表，连线丢失"
+          }
+        }
+      }
     },
     "data": {
       "name": "数据",
       "styles": [
         "data-stat",
         "data-table",
-        "data-todo"
+        "data-todo",
+        "data-panels"
       ],
       "of": [
         "kpi-grid",
         "stat-highlight",
         "table",
-        "todo-checklist"
+        "todo-checklist",
+        "panels",
+        "columns"
       ],
-      "when": "数字与表：四格 KPI、单个大字、明细表、勾选清单",
-      "params": "数字格数 `n`：n=1 即单数字 Highlight（原 kpi-grid / stat-highlight 两式）",
+      "when": "数字与表：四格 KPI、单个大字、明细表、勾选清单、并列面板",
+      "params": "数字格数 `n`：n=1 即单数字 Highlight（原 kpi-grid / stat-highlight 两式）；四格带一格高亮用 `layout=quadrant`（2×2 排布，左上→右上→左下→右下，靠十字大间距立骨架，highlight 那格用 .dp-panel-accent）",
       "keep": [
-        "table"
-      ]
+        "table",
+        "panels"
+      ],
+      "c_fallback": {
+        "to": [
+          "kpi"
+        ],
+        "note": "族级兜底：按本族第一式「data-stat」降级",
+        "by_style": {
+          "data-stat": {
+            "to": [
+              "kpi"
+            ],
+            "note": "C 原生数字卡"
+          },
+          "data-table": {
+            "to": [
+              "table"
+            ],
+            "note": "C 原生表格"
+          },
+          "data-todo": {
+            "to": [
+              "bullets"
+            ],
+            "note": "勾选清单降为要点，勾选框丢失"
+          },
+          "data-panels": {
+            "to": [
+              "bullets"
+            ],
+            "note": "多栏面板降为要点清单：栏与栏的分栏关系丢失，栏标题并入条目"
+          }
+        }
+      }
     },
     "toc": {
       "name": "目录",
@@ -202,7 +512,21 @@
       "of": [
         "toc"
       ],
-      "when": "整册的目录页"
+      "when": "整册的目录页",
+      "c_fallback": {
+        "to": [
+          "bullets"
+        ],
+        "note": "族级兜底：按本族第一式「toc」降级",
+        "by_style": {
+          "toc": {
+            "to": [
+              "bullets"
+            ],
+            "note": "目录降为要点列表，缩进层级丢失"
+          }
+        }
+      }
     },
     "ring": {
       "name": "环",
@@ -216,7 +540,33 @@
         "ring-cycle"
       ],
       "when": "一个中心几个方向：枢纽图 / 环形四步",
-      "params": "辐条数即分支：5 向＝hub，任意 n＝原 mindmap（`mindmap` 不再单列，见 diagram 族说明）"
+      "params": "辐条数即分支：5 向＝hub，任意 n＝原 mindmap（`mindmap` 不再单列，见 diagram 族说明）",
+      "c_fallback": {
+        "to": [
+          "bullets"
+        ],
+        "note": "族级兜底：按本族第一式「ring-hub」降级",
+        "by_style": {
+          "ring-hub": {
+            "to": [
+              "bullets"
+            ],
+            "note": "中心辐射降为「中心句 + 子项」要点"
+          },
+          "ring-cycle": {
+            "to": [
+              "timeline"
+            ],
+            "note": "循环环降为线性时间线，回路丢失"
+          },
+          "ring-map": {
+            "to": [
+              "table"
+            ],
+            "note": "关系图降为两列关系表，连线丢失"
+          }
+        }
+      }
     },
     "split": {
       "name": "分栏",
@@ -228,7 +578,21 @@
         "split-flip"
       ],
       "when": "不等宽两栏：一边证据（表/图），一边结论；1.45:1 主次分工，≠compare 的等宽对照",
-      "params": "右栏换载体：`media=table` 表＋结论、`media=image` 判断＋图（原 split-table / split-flip）"
+      "params": "右栏换载体：`media=table` 表＋结论、`media=image` 判断＋图（原 split-table / split-flip）",
+      "c_fallback": {
+        "to": [
+          "comparison"
+        ],
+        "note": "族级兜底：按本族第一式「split」降级",
+        "by_style": {
+          "split": {
+            "to": [
+              "comparison"
+            ],
+            "note": "分栏对照保留两栏，边缘斜切丢失"
+          }
+        }
+      }
     },
     "quiz": {
       "name": "提问",
@@ -247,7 +611,33 @@
       "keep": [
         "quiz",
         "quiz-reveal"
-      ]
+      ],
+      "c_fallback": {
+        "to": [
+          "quote"
+        ],
+        "note": "族级兜底：按本族第一式「quiz-ask」降级",
+        "by_style": {
+          "quiz-ask": {
+            "to": [
+              "quote"
+            ],
+            "note": "题干降为引言式提问"
+          },
+          "quiz-reveal": {
+            "to": [
+              "bullets"
+            ],
+            "note": "揭晓降为要点，遮罩动效丢失"
+          },
+          "quiz-explain": {
+            "to": [
+              "bullets"
+            ],
+            "note": "解析降为要点，逐层展开丢失"
+          }
+        }
+      }
     }
   }
 }

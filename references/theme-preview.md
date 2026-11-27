@@ -197,3 +197,25 @@ python3 scripts/gen-theme-preview.py <主题名> <中文名> <英文名> [--dark
 - 模板裸 `h2` 落回宋体 → 补 `font-family:var(--font-display)`。
 - 生成器用三重引号做脚本编辑时嵌套失败 → 改逐行字符串构造。
 - 若本 skill 以符号链接方式挂进宿主，`Path(__file__).resolve()` 会解析到链接目标；两者属同一实体，不是文件丢失。
+
+## 特例：广寒大道（`guanghan-ave`，统一板 + 暗色分支）
+
+曾单开一页自建板（左标题/两玻璃卡/模度卡），理由是「公园导览」语汇与月面叙事对不上；
+结果是第十件瓦作与其他九件不是同一张板，2026-11-26 用户要求统一，遂并入通用生成器：
+
+- 生成：`python3 scripts/gen-theme-preview.py guanghan-ave 广寒大道 "GUANGHAN AVE"`（⛔ 不加 `--aero` / `--dark`；
+  那两个分支各写死了广兰路/世纪大道的色板与材质，套到广寒会出「浅底白字」或「暖金错色」）。
+- 分支只做两件事：① 追加 `GUANGHAN_OVERRIDE`（暗底、金属细线、导览板转暗、月平线等高圈、板底草带撤掉）；
+  ② `gh_swaps` 换语汇与材质片。01/02/03 分区、色板、规格卡、`data-block="corners"` 全部沿用模板。
+- 材质类 `.gh-*` 住主题 CSS（不是生成器，也不是模板作用域），九类：墨膜/颗粒/格网/等高圈/棱镜玻璃/金属银/光谱边/夜面黑/新生绿地芽；
+  `check-preview-sync.py` 的 `MATERIAL_OWNERS` 按主题登记，通用 `.d-*` 出现即红。
+- 色板与导览语汇已在 `PALETTE_SPEC` / `GUIDE_LEXICON` 入表；⛔ 不要再退回 WARN 跳过。
+- **第五色（2026-11-27，新生绿 `--accent-4`）**：模板色板只有四枚 `.lg`、比例条只有四段，
+  所以第五格是「主题内加成」而不是改模板——在 `sync_palette()` 之前往 `.spec-legend` 里插一枚占位 `.lg`，
+  由 `PALETTE_SPEC` 第五行统一填真值；⛔ 别放进 `gh_swaps`（那一步在同步之后，色值会停在占位色上）。
+  比例条**不给绿分宽度**（面积 ≈0，色板图例只写 hex 与用途）；同步函数按「模板段数 ≤ spec 行数」取前 N 行，
+  所以四段条 + 五行 spec 是合法组合。`.mats` 九列、`.spec-legend` 五列都在 `GUANGHAN_OVERRIDE` 里改，
+  模板本身不动，其余九件的四列不受影响。
+- 材质取样器 `export-theme-textures.py` 的词表加了 `sprout`，并加了 `MATERIAL_SKIP_PREFIX`（`tag-` / `chip-` / `btn-`）——
+  否则 `.tag-sprout` 这枚胶囊会被当成材质导出成一张 320px 样片。
+- 切片裁切框用默认 `(380,8,1520,700)`，`CROP_BY_THEME` 已清空。

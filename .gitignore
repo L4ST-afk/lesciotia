@@ -2,3 +2,9 @@
 .venv/
 __pycache__/
 *.pyc
+
+# macOS 目录元数据（2026-11-28 加：签字前核出 3 个 .DS_Store 混进待提交清单）
+.DS_Store
+
+# 临时对比产物（2026-11-28 加：17 MB 截图与对比 HTML，属过程件，⛔ 不进公开仓）
+.inksong-cmp/

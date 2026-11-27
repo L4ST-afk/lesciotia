@@ -1,0 +1,122 @@
+{
+  "EMU_PER_IN": 914400,
+  "PX_PER_IN": 120.0,
+  "_readme": "断行真值源：B 预览模板 / C pptx 导出 / 回解三条出口共读这一份。由 scripts/measure-metrics.py 用 fontTools 读随包字体实测生成；手改任一数值都会被 check-fonts.py 的 F9 判红（重新实测对不上）。改字体、改刻度时重跑生成脚本，不要编辑本文件。拉丁子集（Inter/Playfair 的 157 字形子集）不含 a–z，adv_latin_avg 记 null 是子集口径，不是缺测。",
+  "adv_cjk": 1.0,
+  "adv_latin_ratio": 0.555615,
+  "adv_mono_ratio": 0.6,
+  "canvas": {
+    "h": 900,
+    "w": 1600
+  },
+  "fonts": {
+    "Cheese Foam Oolong Song": {
+      "adv_cjk": 1.0,
+      "adv_digit": 0.564,
+      "adv_latin_avg": 0.570538,
+      "file": "assets/fonts/cheesefoam/CheeseFoamOolongSong-Subset-Bold.woff2",
+      "upem": 1000
+    },
+    "Inter": {
+      "adv_cjk": null,
+      "adv_digit": null,
+      "adv_latin_avg": null,
+      "file": "assets/fonts/latin/Inter-Bold.ttf",
+      "files": [
+        "assets/fonts/latin/Inter-Bold.ttf",
+        "assets/fonts/latin/Inter-Regular.ttf"
+      ],
+      "upem": 2048
+    },
+    "JetBrains Mono": {
+      "adv_cjk": null,
+      "adv_digit": 0.6,
+      "adv_latin_avg": 0.6,
+      "file": "assets/fonts/latin/JetBrainsMono-Bold.ttf",
+      "files": [
+        "assets/fonts/latin/JetBrainsMono-Bold.ttf",
+        "assets/fonts/latin/JetBrainsMono-Regular.ttf"
+      ],
+      "upem": 1000
+    },
+    "LXGW WenKai": {
+      "adv_cjk": 1.0,
+      "adv_digit": 0.6,
+      "adv_latin_avg": 0.514808,
+      "file": "assets/fonts/lxgw/LXGWWenKai-Subset.woff2",
+      "upem": 1000
+    },
+    "NanxiYoumosong": {
+      "adv_cjk": 0.859375,
+      "adv_digit": 0.539062,
+      "adv_latin_avg": 0.538912,
+      "file": "assets/fonts/nanxi/NanxiYoumosong-Subset.woff2",
+      "upem": 256
+    },
+    "Playfair Display": {
+      "adv_cjk": null,
+      "adv_digit": null,
+      "adv_latin_avg": null,
+      "file": "assets/fonts/latin/PlayfairDisplay-Bold.ttf",
+      "files": [
+        "assets/fonts/latin/PlayfairDisplay-Bold.ttf",
+        "assets/fonts/latin/PlayfairDisplay-Regular.ttf"
+      ],
+      "upem": 1000
+    },
+    "Space Grotesk Light": {
+      "adv_cjk": null,
+      "adv_digit": 0.648,
+      "adv_latin_avg": 0.556885,
+      "file": "assets/fonts/latin/SpaceGrotesk-Bold.ttf",
+      "files": [
+        "assets/fonts/latin/SpaceGrotesk-Bold.ttf",
+        "assets/fonts/latin/SpaceGrotesk-Regular.ttf"
+      ],
+      "upem": 1000
+    },
+    "Sucaijishi Smart": {
+      "adv_cjk": 0.762,
+      "adv_digit": 0.53,
+      "adv_latin_avg": 0.474192,
+      "file": "assets/fonts/素材集市智造黑1.02.ttf",
+      "upem": 1000
+    },
+    "Wanhang Ximai": {
+      "adv_cjk": 0.673828,
+      "adv_digit": 0.390137,
+      "adv_latin_avg": 0.450909,
+      "file": "assets/fonts/ximai/WanhangXimaiBold-Subset.woff2",
+      "upem": 2048
+    },
+    "宋骨黑体": {
+      "adv_cjk": 1.0,
+      "adv_digit": 0.555,
+      "adv_latin_avg": 0.530231,
+      "file": "assets/fonts/songgu/SongguHei-Subset.woff2",
+      "upem": 1000
+    },
+    "寒蝉无机体 WideMedium": {
+      "adv_cjk": 1.2,
+      "adv_digit": 0.65,
+      "adv_latin_avg": 0.618692,
+      "file": "assets/fonts/chill/ChillInorganic-WideMedium-Subset.woff2",
+      "upem": 1000
+    },
+    "爨八体": {
+      "adv_cjk": 1.0,
+      "adv_digit": null,
+      "adv_latin_avg": null,
+      "file": "assets/fonts/cuanba/CuanBaTi-Subset.woff2",
+      "upem": 1000
+    }
+  },
+  "line_height_em": 1.2,
+  "line_spacing": 1.15,
+  "probe": {
+    "cjk": "中",
+    "latin": "abcdefghijklmnopqrstuvwxyz",
+    "mono": "0"
+  },
+  "version": 1
+}

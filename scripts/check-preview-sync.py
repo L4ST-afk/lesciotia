@@ -52,6 +52,7 @@ PALETTE_SPEC = {
     "wanhang-fy": ["--primary", "--line-2", "--line-4", "--line-6"],
     "fuzhou-rd": ["--primary", "--vermilion", "--line-2", "--line-6"],
     "longhua-si": ["--sandal", "--tower", "--gold", "--peach"],
+    "guanghan-ave": ["--accent", "--accent-2", "--accent-3", "--metal-2", "--accent-4"],
 }
 
 # 各主题「导览面板」必须出现的自有语汇，以及必须消失的上游语汇。
@@ -85,6 +86,10 @@ GUIDE_LEXICON = {
         "must_have": ["报馆", "石印"],
         "must_not": ["植被与休憩", "Century Sq", "PLAZA", "公园</span>", "花生", "PEANUTS"],
     },
+    "guanghan-ave": {
+        "must_have": ["月面基地", "矿物"],
+        "must_not": ["植被与休憩", "Century Sq", "PLAZA", "公园</span>"],
+    },
     "longhua-si": {
         "must_have": ["塔檐", "香灰"],
         "must_not": ["植被与休憩", "Century Sq", "PLAZA", "公园</span>", "STUDIO GHIBLI"],
@@ -105,6 +110,8 @@ MATERIAL_OWNERS = {
                   "fz-misreg", "fz-vermilion", "fz-indigo", "fz-ink"],
     "longhua-si": ["lh-wall", "lh-ash", "lh-granite", "lh-peach",
                    "lh-eave", "lh-patina", "lh-sandal", "lh-ink"],
+    "guanghan-ave": ["gh-plate", "gh-grain", "gh-reseau", "gh-contour",
+                     "gh-glass", "gh-metal", "gh-spectrum", "gh-ink", "gh-sprout"],
 }
 
 TPL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preview-template.html")
@@ -130,7 +137,7 @@ def check_palette(theme, html, tokens, fails, warns):
     if not spec:
         warns.append(f"{theme}: 没有 PALETTE_SPEC，跳过色板核对")
         return
-    shown = re.findall(r'<span>(#[0-9A-Fa-f]{6})</span>', html)[:4]
+    shown = re.findall(r'<span>(#[0-9A-Fa-f]{6})</span>', html)[:len(spec)]
     if len(shown) != len(spec):
         fails.append(f"{theme}: 色板图例只找到 {len(shown)} 个 hex，应为 {len(spec)}")
         return

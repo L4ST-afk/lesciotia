@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>世纪广场 Century Sq · 来雪亭 主题预览</title>
 <style>
+/* 字宽与换算（刻度 PX_PER_IN、中文 ADV_CJK、拉丁/等宽均值）：真值在 assets/metrics.json，
+   由 scripts/measure-metrics.py 生成，C 侧脚本经 scripts/metrics.py 读同一份。
+   ⛔ 本模板不许出现手抄的字宽常量（「11pt 约 18.3 像素」这类换算也不许）：要算宽就去读 metrics.json。 */
+/* 断行真值 = assets/metrics.json。本模板只留占位，gen-theme-preview.py 出片时把
+   整份 JSON 注入下面的 #lescio-metrics 块（file:// 打开也能读到，不靠 fetch）。
+   ⛔ 不许把数抄在这里：占位块里出现数字即视为手抄。 */
 /* theme: century-sq - 世纪广场 Century Sq ｜ 模度几何 · 清水混凝土 · 磨砂玻璃
    命名：上海浦东 · 世纪广场（世纪大道站，2 / 4 / 6 / 9 号线四线换乘）。
    骨架承 guanglan-rd.css：完整保留 token 名、组件选择器、六档字号与 CJK 行盒补偿，
@@ -738,6 +744,32 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
   background-size:240px 34px,auto;
 }
 </style>
+<script id="lescio-metrics" type="application/json">__LESCIO_METRICS_JSON__</script>
+<script>
+/* 断行真值读取器：数据由 gen-theme-preview.py 从 assets/metrics.json 注入上面的块。
+   为什么不用 fetch：预览常以 file:// 打开，fetch 会被同源策略拦掉，注入最稳。
+   width() 是估宽（按字数），真锁断行仍由 C 侧读字体文件实测。 */
+(function () {
+  var el = document.getElementById('lescio-metrics');
+  var raw = (el && el.textContent || '').trim();
+  var M = null;
+  try { if (raw.charAt(0) === '{') M = JSON.parse(raw); } catch (e) { M = null; }
+  window.LESCIO = {
+    metrics: M,
+    width: function (text, sizePt) {
+      if (!M || !sizePt) return null;
+      var u = 0;
+      for (var i = 0; i < text.length; i++) {
+        u += (text.charCodeAt(i) > 127 ? M.adv_cjk : M.adv_latin_ratio);
+      }
+      return sizePt / 72 * M.PX_PER_IN * u;
+    }
+  };
+  if (!M && window.console) {
+    console.warn('lescio: metrics.json 未注入 —— 用 gen-theme-preview.py 出片才有真值');
+  }
+})();
+</script>
 </head>
 <body>
 <div class="wrap">

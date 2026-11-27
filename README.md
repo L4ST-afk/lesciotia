@@ -21,7 +21,7 @@
 
 三件是同一份内容的三种壳，不是三个 skill；选哪个、代价在哪，见下节「三种壳」。
 
-17 族梁架（39 式）、9 种瓦作、5 套整册，全部离线可跑。瓦作各取一个上海真实地点——路、广场、河道、楼、寺都算（『友好大厦』取中苏友好大厦的意象）；走一趟那里，看到的就是一套配色与材质。网页件只用 Python 3 标准库；可改件多一个 `python-pptx`。
+17 族梁架（41 式）、9 种瓦作、5 套整册，全部离线可跑。瓦作各取一个上海真实地点——路、广场、河道、楼、寺都算（『友好大厦』取中苏友好大厦的意象）；走一趟那里，看到的就是一套配色与材质。网页件只用 Python 3 标准库；可改件多一个 `python-pptx`。
 
 名字取自温州江心屿的「来雪亭」——亭在孤屿东北角，北望罗浮山。读音以 `SKILL.md` §读音钉死 为准。
 
@@ -31,8 +31,8 @@
 
 | 词 | 管什么 | 目录 | 数量 |
 |---|---|---|---|
-| **梁架** | 骨架：信息怎么排、几栏、什么顺序 | `assets/layouts/` | 17 族 / 39 式 |
-| **瓦作** | 表面：配色、字体、材质 | `assets/themes/` | 9 |
+| **梁架** | 骨架：信息怎么排、几栏、什么顺序 | `assets/layouts/` | 17 族 / 41 式 |
+| **瓦作** | 表面：配色、字体、材质 | `assets/themes/` | 10 |
 | **落雪** | 用户投进来的原始素材 | 无（输入侧） | — |
 
 雪落在瓦上，不落在梁架上——所以「雪」归瓦作这一层，而用户带来的料叫**落雪**。
@@ -55,8 +55,9 @@
 **册级导航条**：长册（20 页以上、分节讲）才需要「现在讲到哪一节」。在讲稿首部写一行 `<!-- nav: 序 > 现状 > 判断 > 出册 -->`，每页再写 `<!-- sec: 现状 -->`，两件同时长出同一条导航条：当前节用 accent 加下划线（文字型），或整条通栏底 + 当前节实块（`<!-- nav-block: … -->`）。只放顶部；左侧要重排版心、底部与页脚抢行，都不做。
 
 
-**四式反哺（1.2.66）**：从外部参考里只取机制，不取配色与图标——**图带压卡**（`.ride`：全幅图带，结论行压带内，两张白卡骑压带下沿）、**左文右图出血**（`.split.bleed-img`：图栏推到页边）、**底线三段卡**（`.cols3`：段间虚线、卡底一道 accent）、**胶囊 chips**（`.chips`：标签分组，末位可放省略丸）。前两者是影像族与分栏族的参数，后两者是三列卡与组件，17 族 39 式不变。md 里分别写 `<!-- layout: ride -->`、`<!-- layout: bleed -->`、`<!-- layout: cols3 -->`（可加 `<!-- chips: A｜B｜C -->`），C 出口降级为列表/单图页并逐页打印降级说明。
+**四式反哺（1.2.66）**：从外部参考里只取机制，不取配色与图标——**图带压卡**（`.ride`：全幅图带，结论行压带内，两张白卡骑压带下沿）、**左文右图出血**（`.split.bleed-img`：图栏推到页边）、**底线三段卡**（`.cols3`：段间虚线、卡底一道 accent）、**胶囊 chips**（`.chips`：标签分组，末位可放省略丸）。前两者是影像族与分栏族的参数，后两者是三列卡与组件，17 族 40 式不变（当时的式数）。md 里分别写 `<!-- layout: ride -->`、`<!-- layout: bleed -->`、`<!-- layout: cols3 -->`（可加 `<!-- chips: A｜B｜C -->`），C 出口降级为列表/单图页并逐页打印降级说明。
 
+1.2.94 广寒大道第四色「新生绿」：人类带上去的植物——`--accent-4 #2BB06A`（L\* 64，压黑 7.3:1），只指认不铺面，面积 ≤2%，三处落点 `.tag-sprout` 嫩芽标记 / `.divider-sprout` 章节细线 / `.card-sprout` 卡顶换绿线的活物卡，材质样片加 `.gh-sprout`（黑盘一道绿地平线加一粒芽）；⛔ 不进背景、不成雾、不参与渐变、不兼作状态色。预览板色板加第五格（比例条不给它分段），材质圆补到九枚。 1.2.81 广寒大道预览板并入统一版式：删掉自建的单页板（`gen-guanghan-preview.py` / `guanghan-preview-template.html`），改走 `gen-theme-preview.py` 的 `guanghan-ave` 分支——同一张 01 风格板 / 02 规格卡 / 03 导览板，只把环境层换暗底、铜版、量测格网、月平线与金属档；材质片换成主题自有 `.gh-*` 八类，色板与导览语汇登记进预览闸（10 主题 0 FAIL 0 WARN）。 1.2.80 广寒大道加金属档：MLI 镀铝隔热箔只取色——`--metal-1 #E7EAED` / `--metal-2 #AEB6BE` / `--metal-3 #5B636C` 与 `--metal-ramp` 进色板，用在分隔线、页脚、小标签与色板样片；箔片照片不铺背景、不做贴图。同版把 réseau 从位图改成内联 SVG 等距平铺（96 节距、无旋转、无中心双倍），`reseau.png` 删除。 1.2.79 广寒大道三修：标题换寒蝉无机体 WideMedium（GB2312 一级子集 631 KB，随包、SIL OFL 1.1），正文回宋骨黑；背景加 `reseau.png` 量测格网（réseau plate 记法：5×5 十字、节距 96、5.5° 微旋、中心双倍十字，无亮核无芒，与「十字星」不同）。 1.2.78 广寒大道二修：撤掉具象月球——封面月面照片圆盘删去，改纯 CSS 等高圈＋排线；新增 `plate.png` 铜版墨膜砖（1024 周期噪声、1280 平铺、中央 32% 遮罩），背景黑白分明但不压字。1.2.77 第十件瓦作「广寒大道 Guanghan Ave」（`guanghan-ave`）从广兰路 fork：同一套 Frutiger Aero，按「月球没有空气」重做——渐变退成硬边、黑白铜版墨膜打底、品红与琥珀只留 1px 棱镜边；主色地球蓝 `#4A8AE8`。铜版颗粒走 `.deck::before` 独立层（塞进 `background-image` 会出瓦片光带）；颗粒与月面图登记为 `png-token`，只登记不上板。预览板自带版式（`gen-guanghan-preview.py`），九份的生成器不动。
 1.2.76 页级形状补「圆角矩形」一档：`<!-- bars: rounded -->` = 8px 圆角＋1px `--accent-edge`，用于玻璃/灯箱；世纪广场与世纪大道的备选改为此档，⛔ 不是直角。
 1.2.75 比例条加页级形状备选 `<!-- bars: square | pill -->`：只换直角/胶囊，配色与材质不动；世纪广场默认胶囊、直角可选；`--bar-border` 由页级类接管时用 1px `--accent-edge`。
 1.2.74 比例条形状也收进 token：新增 `--bar-radius` / `--bar-border`，默认胶囊；纸面/版块/混凝土四作（番禺路、虬江、福州路、万航渡）改直角实框；九瓦作声明闸从七件扩到九件。
@@ -72,9 +73,9 @@
 
 1.2.68 再加两式与质感三件：甘特 `<!-- layout: gantt -->`（表头 `任务|模块|起|止|完成`，日期算刻度、跨年分带、条内嵌完成度、模块虚线分组）；模块格 `<!-- layout: modules -->`（最多四张卡＋一图占末格）。质感件是 `.soft-cast`（光影替边框）、`.glass-pane`（玻璃面）、`.bubble`（气泡），只挂 theme token，不改九瓦作既有玻璃。
 
-## 九种瓦作：一个地名，一套配色
+## 十种瓦作：一个地名，一套配色
 
-九个名字都对着上海真实的路、广场、河道、楼与寺（不全是地铁站名，有的地名恰好也是站名；『友好大厦』取中苏友好大厦的意象）；到那儿走一遍，看到的就是这套配色与材质的由来。九张切片都从对应预览板截出（`python3 scripts/gen-theme-slices.py` 一条命令重出），完整预览板在 `examples/previews/<slug>-theme-preview.html`。
+十个名字里有一件不在上海：前九件对着真实的路、广场、河道、楼与寺（不全是地铁站名，有的地名恰好也是站名；『友好大厦』取中苏友好大厦的意象）；第十件「广寒大道」是广兰路的月球姊妹——名字一半是玩笑、一半是预判（新一轮登月之后，月面上几乎必然会出现这条路）。到那儿走一遍，看到的就是这套配色与材质的由来。十张切片都从对应预览板截出（`python3 scripts/gen-theme-slices.py` 一条命令重出），完整预览板在 `examples/previews/<slug>-theme-preview.html`。
 
 <table>
 <tr>
@@ -91,6 +92,10 @@
 <td><img src="docs/themes/fuzhou-rd.png" width="290"><br><b>福州路</b> Fuzhou Rd<br>新闻纸、套版靛、套版朱、45° 网点</td>
 <td><img src="docs/themes/wanhang-fy.png" width="290"><br><b>万航渡</b> Wanhang Ferry<br>画稿纸、梧桐绿、水墨晕、河岸</td>
 <td><img src="docs/themes/longhua-si.png" width="290"><br><b>龙华寺</b> Longhua Si<br>香灰、塔檐、白墙，鎏金只走线</td>
+</tr>
+<tr>
+<td><img src="docs/themes/guanghan-ave.png" width="290"><br><b>广寒大道</b> Guanghan Ave<br>铜版墨膜、无空气硬边、1px 棱镜</td>
+<td></td><td></td>
 </tr>
 </table>
 
@@ -282,7 +287,7 @@ python3 scripts/retext-pptx.py new.pptx --verify                     # 调 offic
 
 旧版按「一页一个文件」铺了 36 个单页，挑版式要在一张 36 行的表里翻。大半其实是同一骨架换栏数、
 换画法：two-column / three-column / bullets 都是同一套卡片网格，chart-bar/line/pie/radar 都是同一个 canvas。
-现在并成 17 族 / 39 式，**一族一个文件，族页里一段一式**（`charts` 一页就能连着看完柱/线/饼/雷达，另加可数点阵、瀑布、哑铃三式）：
+现在并成 17 族 / 41 式，**一族一个文件，族页里一段一式**（`charts` 一页就能连着看完柱/线/饼/雷达，另加可数点阵、瀑布、哑铃三式）：
 
 `cover` `section` `end` `text` `quote` `code` `compare` `charts` `image` `image-set` `process` `diagram` `data` `toc` `ring` `split` `quiz`
 
@@ -446,7 +451,7 @@ Chrome/Chromium 的 `--headless --screenshot`（`scripts/render-png.sh` 就用�
 | `SKILL.md` | 主入口：路由、命令面、体量门 |
 | `references/` | 分卷细则（版式、主题、命名、路径、质检等） |
 | `assets/themes/` | 9 种瓦作（主题 CSS），`qiu-r.css` 等 |
-| `assets/layouts/` | 17 族梁架（39 式，族内一段一式） |
+| `assets/layouts/` | 17 族梁架（41 式，族内一段一式） |
 | `assets/full-decks/` | 5 套整册 |
 | `assets/textures/` | 9 套瓦作导出的材质图（派生件，`board.png` + `mat-*.png`/`tex-*.png`） |
 | `assets/textures-src/` | 真位图的**源图**与登记表（`registry.json`）；派生 tile 落在 `assets/textures/<theme>/`，由 `scripts/check-bitmap-assets.py` 守 |
@@ -463,13 +468,7 @@ Chrome/Chromium 的 `--headless --screenshot`（`scripts/render-png.sh` 就用�
 
 ## 许可与第三方资产
 
-**本 skill 自身的代码、脚本、规格与正文以 MIT 发布**（`Copyright (c) 2026 L4ST-afk`），许可见 [`LICENSE`](LICENSE)。
-
-**范围限定（重要）**：MIT 只覆盖本仓自己的代码、脚本、规格与文档。`assets/fonts/**`、
-`assets/vendor/**` 里的第三方资产**不随 MIT 授权**，各自按原许可使用与再分发——SIL OFL 1.1
-的随 OFL 原文，字体厂商「免费商用」声明的按该声明（多数只授权使用、不授权再分发字体文件本身），
-逐项见 [`ATTRIBUTION.md`](ATTRIBUTION.md) 与 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
-要把本 skill 嵌进商业产品，字体请按原授权自行确认，或直接换成你有权分发的字体。
+**本 skill 自身的正文与规格以 MIT 发布**（`Copyright (c) 2026 L4ST-afk`），许可见 [`LICENSE`](LICENSE)。
 **随包捆绑的第三方资产**（含两族内化字体与 html-ppt 的 MIT 资产）逐个登记在
 [`ATTRIBUTION.md`](ATTRIBUTION.md)，许可原文分别落在 `LICENSE-html-ppt.txt`、
 `assets/fonts/OFL-素材集市智造黑1.02.txt`、`assets/fonts/cheesefoam/OFL.txt`。

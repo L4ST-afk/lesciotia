@@ -59,15 +59,18 @@ except ImportError:  # pragma: no cover - 环境问题，不是判据问题
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wash_bridge as wb  # noqa: E402  同一目录的换算件：渐变求值、布尔求值、path 直译
+import metrics as mx  # noqa: E402  断行真值源：刻度与字宽只从这里拿，⛔ 不再手抄
+from page_types import PAGE_TYPES  # noqa: E402  C 页型清单唯一正本（梁架闸也读它）
 
 BASE = Path(__file__).resolve().parent.parent
 ASSETS = BASE / 'assets'
 THEMES = BASE / 'assets' / 'themes'
 FONT_DIR = BASE / 'assets' / 'fonts'
 
-# 画布坐标系：1600×900 px 与 HTML 侧同尺寸，1 in = 120 px，于是版式参数可以照抄 CSS。
+# 画布坐标系：1600×900 px 与 HTML 侧同尺寸，1 in = PX_PER_IN px，于是版式参数可以照抄 CSS。
+# 刻度与字宽的真值在 assets/metrics.json（scripts/measure-metrics.py 生成），本脚本只读。
 CANVAS_W, CANVAS_H = 1600, 900
-PX_PER_IN = 120.0
+PX_PER_IN = mx.PX_PER_IN
 LEFT, CW = 88, 1424  # 版心：左边界与内容宽（与 CSS 的 80/96 padding 取中）
 
 # 字体角色 → 候选栈（按「主题字体 → 本机 → 同类骨架」降级）。
@@ -842,10 +845,11 @@ class Deck:
             return
         cur = d.get('sec')
         size = 11
-        adv_cjk = size / 72 * PX_PER_IN      # 11pt 中文一个字宽 ≈ 18.3px
+        # 中文一字宽 = 字号 pt → inch → px，再乘 metrics.ADV_CJK（中文 1 字 = 多少 em）
+        adv_cjk = size / 72 * PX_PER_IN * mx.ADV_CJK
 
         def w_of(t):
-            return sum(adv_cjk if ord(ch) > 127 else adv_cjk * 0.55 for ch in t)
+            return sum(adv_cjk if ord(ch) > 127 else adv_cjk * mx.ADV_LATIN_RATIO for ch in t)
 
         if self.nav_form == 'block':
             strip = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, px(CANVAS_W), px(44))
@@ -1303,7 +1307,7 @@ class Deck:
         # 短块（≤3 行）放大字号，一两条命令不该缩在角落
         size = d.get('size') or (22 if len(raw) <= 3 else 16)
         # Menlo 的字符宽是 0.6 em；字号是 pt，版心是「120 px = 1 inch」，所以一格 = size * 120/72 * 0.6
-        cell = size * PX_PER_IN / 72.0 * 0.6
+        cell = size * PX_PER_IN / 72.0 * mx.ADV_MONO_RATIO
         per_line = max(20, int((CW - 72) / cell))
         shown = []
         # 等宽格不能按字符数算：一个汉字占两格，按 len() 折会把行折短、按纯字符又溢出面板
@@ -1327,7 +1331,7 @@ class Deck:
             shown.append(ln)
         # 行高按 line_spacing 1.15 实算：字号是 pt，版心 120 px/inch，少算这一层就会顶出面板压页脚
         # line_spacing 的倍数是乘在字体默认行高（约 1.2 em）上的，不是乘字号
-        lh = size * 1.2 * 1.15 * PX_PER_IN / 72.0
+        lh = size * mx.LINE_HEIGHT_EM * mx.LINE_SPACING * PX_PER_IN / 72.0
         cap = int((690 - top - 84) // lh)
         lines = shown[:max(1, cap)]
         box_h = max(120.0, min(690 - top, len(lines) * lh + 76))
@@ -1350,7 +1354,7 @@ class Deck:
         tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
         for i, ln in enumerate(lines):
             p_ = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-            p_.line_spacing = 1.15
+            p_.line_spacing = mx.LINE_SPACING
             r = p_.add_run()
             # textbox 会吃掉行首空格：缩进改用不换行空格，四空格 = 4 个 NBSP
             ind = len(ln) - len(ln.lstrip(' '))
@@ -1382,7 +1386,7 @@ def _cell_width(ch: str) -> int:
 
 def _soft_shadow(shape, blur_px=34, dist_px=10, alpha_pct=16) -> None:
     """卡片要立起来才有「一张卡」的样子。CSS 的 box-shadow 换不掉，就用原生 outerShdw 近它。"""
-    emu = 914400 / PX_PER_IN
+    emu = mx.EMU_PER_IN / PX_PER_IN
     sp_pr = shape._element.spPr
     for old in sp_pr.findall(qn('a:effectLst')):
         sp_pr.remove(old)
@@ -1462,16 +1466,16 @@ def render_preview(path: Path, outdir: Path) -> list[Path]:
         img = Image.new('RGB', (CANVAS_W, CANVAS_H), bg)
         dr = ImageDraw.Draw(img)
         for sh in slide.shapes:
-            x, y = int(sh.left / 914400 * PX_PER_IN), int(sh.top / 914400 * PX_PER_IN)
-            w, h = int(sh.width / 914400 * PX_PER_IN), int(sh.height / 914400 * PX_PER_IN)
+            x, y = int(sh.left / mx.EMU_PER_IN * PX_PER_IN), int(sh.top / mx.EMU_PER_IN * PX_PER_IN)
+            w, h = int(sh.width / mx.EMU_PER_IN * PX_PER_IN), int(sh.height / mx.EMU_PER_IN * PX_PER_IN)
             if sh.has_table:
                 tbl = sh.table
                 cy = y
                 for r, row in enumerate(tbl.rows):
                     cx = x
-                    rh = int(row.height / 914400 * PX_PER_IN)
+                    rh = int(row.height / mx.EMU_PER_IN * PX_PER_IN)
                     for c, cell in enumerate(row.cells):
-                        cw = int(tbl.columns[c].width / 914400 * PX_PER_IN)
+                        cw = int(tbl.columns[c].width / mx.EMU_PER_IN * PX_PER_IN)
                         try:
                             rgb = tuple(int(str(cell.fill.fore_color.rgb)[i:i + 2], 16) for i in (0, 2, 4))
                             dr.rectangle([cx, cy, cx + cw, cy + rh], fill=rgb)
@@ -1550,6 +1554,61 @@ PAGES = {
     'figure': 'figure', 'figures': 'figures', 'code': 'code',
     'chart': 'chart', 'wash': 'wash',
 }
+
+# ⛔ 名单只有一份（scripts/page_types.py）。这里只做漂移断言：加了页型忘了登记就会当场炸，
+# 而不是等到梁架闸按旧名单判「c_fallback 越界」时才发现。
+assert tuple(PAGES) == tuple(PAGE_TYPES), (
+    'PAGES 与 page_types.PAGE_TYPES 不一致：%s vs %s'
+    % (tuple(PAGES), tuple(PAGE_TYPES)))
+
+
+def load_c_fallback() -> dict:
+    """读 `_families.json` 的 c_fallback，摊平成 {式名: (族名, 声明)}。
+
+    `_families.json` 是归并表正本，`c_fallback` 分两层：
+      - 族级 `to`/`note`：兜底（本族第一式的目标）
+      - `by_style`：每一式自己的目标与丢失项说明
+    ⛔ 不在这里补默认值：缺声明就该让梁架闸 L8 红，而不是导出器悄悄猜一个页型。
+    """
+    fam_path = ASSETS / 'layouts' / '_families.json'
+    fam = json.loads(fam_path.read_text(encoding='utf-8'))['families']
+    out = {}
+    for name, v in fam.items():
+        cf = v.get('c_fallback') or {}
+        for style in (v.get('styles') or []):
+            entry = ((cf.get('by_style') or {}).get(style)) or {}
+            if entry:
+                out[style] = (name, entry)
+    return out
+
+
+def _degrade_fill(nd: dict, style: str) -> dict:
+    """降级时把 B 式的字段搬到 C 页型认的键上（只补缺，⛔ 不覆盖已有值）。
+
+    B 侧的 `section` 只有章名与一句提要，`toc` 的层级名也不叫 items；C 的 `bullets` 只认
+    `title` + `items`。不搬字段，降级就只能一律失败——那等于「声明了却出不了片」。
+    ⛔ 只做机械搬家，不改写文案：搬过去的是同一句话，不是模型润色过的新句子。
+    """
+    if 'items' not in nd:
+        for k in ('points', 'list', 'steps', 'entries', 'todos', 'lede', 'note', 'body', 'text'):
+            v = nd.get(k)
+            if not v:
+                continue
+            nd['items'] = list(v) if isinstance(v, list) else [str(v)]
+            break
+    if nd.get('type') == 'quote' and 'text' not in nd:
+        nd['text'] = nd.get('lede') or nd.get('title') or ''
+    return nd
+
+
+def skill_version() -> str:
+    """读 SKILL.md frontmatter 的 `version:`（降级声明第六字段用）。读不到就写 unknown，⛔ 不编。"""
+    skill = BASE / 'SKILL.md'
+    try:
+        m = re.search(r'^version:\s*([0-9.]+)', skill.read_text(encoding='utf-8')[:800], re.M)
+        return m.group(1) if m else 'unknown'
+    except OSError:
+        return 'unknown'
 
 
 def verify(path: Path, expected_slides: int) -> list[str]:
@@ -2061,23 +2120,67 @@ def main() -> int:
     deck = Deck(tokens, fonts, lock=not args.no_lock, head=head, transition=tr_default,
                 wash_css=wash_css, nav=spec.get('nav'), nav_form=spec.get('nav_form', 'text'))
     deck.base_dir = spec_path.parent
-    total = len(slides)
+    # 降级计划（2026-11-26）：B 侧式名（如 image-card）不是 C 页型，但归并表 c_fallback 说了
+    # 「这一式在 C 里退成哪几页」。先算计划再出片，页号与总页数才不会算错。
+    # ⛔ 没有声明就报错——「静默降级」比「出不了片」更坏：人拿到的是缺页的册子却不知道少了什么。
+    fallbacks = load_c_fallback()
+    ver = skill_version()
+    plan = []
     for i, d in enumerate(slides, 1):
         kind = d.get('type')
-        if kind not in PAGES:
-            print(f'✗ 第 {i} 页 type 未知：{kind}（可选 {"/".join(PAGES)}）', file=sys.stderr)
+        if kind in PAGES:
+            plan.append((i, d, [kind], None))
+            continue
+        fb = fallbacks.get(kind)
+        if not fb:
+            print(f'✗ 第 {i} 页 type 未知：{kind}（C 页型可选 {"/".join(PAGES)}；'
+                  f'若是 B 侧式名，先在 _families.json 的 c_fallback 里声明退成哪几页）', file=sys.stderr)
             return 2
-        deck.pending_wash = d.get('wash') or d.get('shapes')
-        deck.current_sec = d.get('sec')
-        try:
-            getattr(deck, PAGES[kind])(d, i, total)
-            deck.role_names(deck.prs.slides[-1], kind)
-            deck.apply_transition(deck.prs.slides[-1], d)
-            deck.apply_timing(deck.prs.slides[-1], d, args.animate, args.animate_ms)
-            _write_notes(deck.prs.slides[-1], d)
-        except ValueError as e:
-            print(f'✗ 第 {i} 页 {e}', file=sys.stderr)
+        fam, entry = fb
+        plan.append((i, d, list(entry.get('to') or []), (fam, entry)))
+
+    total = sum(len(t) for _, _, t, _ in plan)
+    degradations = []
+    page_no = 0
+    for i, d, targets, deg in plan:
+        rendered = []
+        for target in targets:
+            page_no += 1
+            nd = _degrade_fill(dict(d), d.get('type'))
+            nd['type'] = target
+            deck.pending_wash = nd.get('wash') or nd.get('shapes')
+            deck.current_sec = nd.get('sec')
+            try:
+                getattr(deck, PAGES[target])(nd, page_no, total)
+            except (ValueError, KeyError, TypeError, IndexError) as e:
+                # ⛔ 降级路径要宽一点：B 式带来的字段（如「题面」「选项」）在 C 页型里可能没有
+                # 对应的键。缺键不是「本库坏了」，是「这一式跟这个页型不匹配」——换下一个目标。
+                # 原生页型仍只吃 ValueError：那种缺键是真 bug，别拿降级逻辑掩盖。
+                page_no -= 1
+                why = e if isinstance(e, ValueError) else f'缺字段 {e}'
+                print(f'  ⚠ 第 {i} 页的降级目标 {target} 装不下：{why}', file=sys.stderr)
+                continue
+            deck.role_names(deck.prs.slides[-1], target)
+            deck.apply_transition(deck.prs.slides[-1], nd)
+            deck.apply_timing(deck.prs.slides[-1], nd, args.animate, args.animate_ms)
+            _write_notes(deck.prs.slides[-1], nd)
+            rendered.append(target)
+        if not rendered:
+            print(f'✗ 第 {i} 页「{d.get("type")}」的所有降级目标都装不下：{targets}', file=sys.stderr)
             return 2
+        if deg:
+            fam, entry = deg
+            decl = {
+                '出口': 'C',
+                '对象': f'{fam}/{d.get("type")}',
+                '丢失项': entry.get('note') or '',
+                '原因': entry.get('why') or f'C 侧页型只有 {len(PAGES)} 类，无此式的等价页型',
+                '替代物': '、'.join(rendered),
+                '版本': ver,
+            }
+            degradations.append(decl)
+            print(f'↓ 第 {i} 页「{d.get("type")}」降级为 {decl["替代物"]}'
+                  f'（丢失：{decl["丢失项"]}；原因：{decl["原因"]}；版本 {ver}）')
 
     out.parent.mkdir(parents=True, exist_ok=True)
     normalize_sp_pr(deck.prs)
@@ -2128,6 +2231,7 @@ def main() -> int:
             'issues': render.get('issues'), 'issue_types': render.get('issue_types', []),
             'pages': len(render.get('renders', [])), 'grid': bool(render.get('grid'))},
         'prose': {'red': prose['red'], 'warn': prose['warn']},
+        'degradations': degradations,
     }
     if problems:
         return 1

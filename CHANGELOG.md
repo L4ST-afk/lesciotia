@@ -4,6 +4,73 @@
 
 本文件从 2026-11-24 起建立，此前 5 次提交按提交信息回填。
 
+## 未发版（2026-11-27，广寒大道第四色「新生绿」）
+
+- **配色新增 `--accent-4 #2BB06A`（新生绿）**：月球本色是黑白铜版，蓝与金都还是人造光的反射（地照、面罩、棱镜边）；
+  绿不属于月球，它是人带上去的植物——月面上第一件会生长、会变色的东西，所以单独一档，不并进 `--grad`、不参与色雾。
+- **面积口径 ≤2%，只指认不铺面**：三处落点 `.tag-sprout`（嫩芽标记，唯一实心绿，压 `--accent-4-ink`）、
+  `.divider-sprout`（1px 章节细线，两端淡出）、`.card-sprout`（把卡顶那条光谱换成一条绿线：这张卡是全页唯一的活物）；
+  ⛔ 不进背景、不做雾、不铺整块、不兼作状态色（成功/警告仍是 `--good` / `--warn`）。
+- **明度压到 L\* 64**：比面罩金暗 12 级、比云顶蓝暗 18 级，转灰或黑白打印仍分得开；压黑 7.3:1（可做字与 1px 线），
+  绿上的字 6.1:1。先试过 `#5EDC8C`（L\* 79），与金/蓝灰阶只差 3.6 / 2.3 级，塌成一层，遂降档。
+- **材质样片 `.gh-sprout`（新生绿·地芽）**：黑盘里一道 1px 绿地平线加一粒芽尖，绿只从地平线长出来，⛔ 不铺满整枚样片。
+- **预览板**：色板加第五格（比例条不给它分段——绿的面积本来就≈0）、图例五列、材质圆九枚；模板一字未改，
+  `check-preview-sync.py` 的 `PALETTE_SPEC` 扩到五行、图例比对改为按 spec 长度取前 N 格。
+- **取样器**：`export-theme-textures.py` 词表加 `sprout`，并加 `MATERIAL_SKIP_PREFIX`（`tag-`/`chip-`/`btn-`），
+  否则 `.tag-sprout` 会被误当材质出成一张样片。重出 8 项，瓦作出图闸 PASS（1 条既有提醒：`.gh-reseau` 未进词表）。
+
+## 未发版（2026-11-27，磁盘回收：可再生缓存只读盘点＋基线闸修复）
+
+- **新增 `scripts/cache-report.py`**：零依赖只读盘点，种类/路径/体积/可再生证据/回收风险五样从盘上现算（⛔ 不删文件、不另存计数当真值源）；ignore 覆盖判定 git 在就走 `check-ignore` 真判、缺 git 静默退文本匹配并记一行诊断；`--repo` 出全库 pycache 视图（按 skill 排序、分 cpython tag）。回收口只打印建议，人确认后才执行。
+- **盘点结论**：`.venv`（约 52M）有 SELFTEST.md §0 的 pip 清单作重建出处，且 SELFTEST 明令 venv 建库外——库内这份属遗留，回收建议已列待人确认；`.inksong-cmp`（约 17M）无生成脚本提及，证明不了可再生，只标体积暂不回收。⛔ assets/examples 一件未动。
+- **脚本清单补账**：`references/scripts-inventory.md` 补入 7 支此前只在正文露面的脚本（measure-metrics / metrics / page_types / layout-corpus-extract / check-recipe-coverage / delivery_tier / make-guanghan-tiles）并登记 cache-report，表头计数对齐磁盘（42 支）；SKILL.md 同步。
+- **References 62→63**：补登 `references/layout-corpus.md`。
+- **吸纳清单v3 悬空误报修复**：19 处「未落地计划路径」改「文件名＋（拟）」写法并加凡例（全路径＝已落地可对账）；⛔ 未改 `check_doc_claims.py` 判据本身。修后文档闸 512 项全过（发船基线 25 处红）。
+- **留证**：`internal-reviews/20261127-disk-reclaim-三席调研与落地.md`（三席参照已齐：水手／船长／大副各自独立检索核证）。依据航卡 `skills-disk-reclaim-p1`；改动留工作区等人签字，⛔ 不自动提交。
+
+## 未发版（2026-11-27，出件档位路由：没工具链就退纯文本档）
+
+> 依据：航卡 github-mirror-skills-refit-p1 的同构调研与优雅降级优化（2026-11-27）。
+
+- **缺口**：deck 校验分两档——`check-fit.py` 用 headless Chrome 量「字有没有掉出画布」，`export-pptx.py` 用 python-pptx 出可编辑件；而 `check-deck-sync.py` / `check_doc_claims.py` / `build-deck.py` 全是标准库。此前两档之间没有路由：没装 python-pptx 时 `selftest.py` 会卡在 morph 夹具那段，纯文本档也不会被自动接上。
+- **新增 `scripts/delivery_tier.py`**：探测 Chrome（`CHROME_BIN` → 平台默认路径 → PATH）与 `python-pptx` 可导入性。都在 → 走渲染档；缺一 → 走纯文本档，报告记一行「增强未启用：缺 X」，并把 `RENDER_ONLY` 三条逐条列进 `lost`。
+- **Pillow 单独报**：渲染档要求 Chrome + python-pptx，Pillow 是可选中的可选——没有它仍能出件，只是断行锁不住。并进主判据会把「能出件」误判成「出不了件」。
+- **同一套真值**：两档都只输出「闸名、退出码、末行摘要」三样；⛔ 纯文本档不产出任何越界像素数或断行位置。
+- **三种结局分开报**：`pass` / `findings` / `incomplete`，⛔ 不让「跑不成」冒充「有发现」。
+- **丢了什么**：装得下 F1–F4（字有没有越出画布、有没有被圆角切掉）、可编辑 PPTX 与 morph 同名对象、断行锁定。
+- **未动**：既有闸的语义、`examples/` 下的产物、`check_doc_claims.py` 报的 25 处正文对账（另案）。
+
+## 未发版（2026-11-26，广寒大道：预览板并入统一版式）
+
+- **删自建预览板**：第十件瓦作原有的「广寒专用预览生成器」与「预览板模板」两个文件撤除（已删，不留备份），`examples/previews/guanghan-ave-theme-preview.html` 改由 `scripts/gen-theme-preview.py` 生成。第十件瓦作此前单开一页（左标题/两玻璃卡/模度卡），与其他九件不是同一张板；现在统一为 01 风格板 / 02 规格卡 / 03 导览板。
+- **新增 `guanghan-ave` 分支**：只换环境层与语汇——暗底、铜版、réseau 格网、月平线等高圈、金属档；标题台、色板、材质样片、规格卡、导览板的骨架与其余主题一致。⛔ 不另起 CSS 骨架、不复制模板。
+- **材质片改用主题自有类**：`.gh-plate` / `.gh-grain` / `.gh-reseau` / `.gh-contour` / `.gh-glass` / `.gh-metal` / `.gh-spectrum` / `.gh-ink` 定义进主题 CSS，模板通用 `.d-*` 清零；新类已登记 `check-preview-sync.py` 的 `MATERIAL_OWNERS`。
+- **闸门补全**：`PALETTE_SPEC`（`--accent / --accent-2 / --accent-3 / --metal-2`）与 `GUIDE_LEXICON`（月面基地 / 矿物；禁 植被与休憩 / Century Sq / PLAZA）入表，预览闸从 1 FAIL + 1 WARN 回到 0 FAIL 0 WARN。切片裁切框回归默认 `(380,8,1520,700)`；顺手修 `gen-theme-slices.py` 里 `CROP_BY_THEME.get(theme, …)` 的未定义变量（此前任何主题都会 `NameError`）。
+
+
+- **金属只作配色，不作背景**：从 MLI 多层隔热材料（镀铝聚酰亚胺薄膜，金/银两色）取银灰反光，得 `--metal-1 #E7EAED`、`--metal-2 #AEB6BE`、`--metal-3 #5B636C` 与 `--metal-ramp`（100° 双峰金属渐变），落点限定在 1px 以下面积：`.divider`、`.deck-header/.deck-footer`、`.tag-chip` 类小标签、预览板色板第五格。⛔ 不把箔片照片铺成背景或贴片——曾把 560×720 银箔贴在封面右侧，已撤（材质是配色，不是底图）。
+- 同版：réseau 由位图改内联 SVG 等距平铺（96 节距、无旋转、无中心双倍），`reseau.png` 删除；中心双倍十字层一并去掉。
+## 未发版（2026-11-26，广寒大道：字体与量测格网）
+
+- **标题字体内化**：`assets/fonts/chill/ChillInorganic-WideMedium-Subset.woff2`（寒蝉无机体 WideMedium，SIL OFL 1.1，GB2312 一级 4337 字形 / 631 KB）。主题 `--font-display` 首选该字，`--font-sans` 回到宋骨黑体——**标题宽体、正文宋黑**。`@font-face` 声明 `font-weight:400 700`，避免给 Medium 单字面做合成假粗；`local()` 先命中系统族名，没装才下子集。授权见 `assets/fonts/chill/LICENSE.txt`。
+- **新增量测格网 `reseau.png`**：按 réseau plate 记法做整幅 1600×900（⛔ 不平铺），5×5 十字、节距 96、整幅 5.5° 微旋、中心一枚双倍十字；白色单线、无亮核无渐隐芒、峰值 alpha 0.25，边缘略强中心让字。与已删的「十字星」区分：规则等距读作仪器格网，不是雪片。接入 `.deck::before` 第三层（`--gh-reseau`，`cover / no-repeat / center`）。
+
+## 未发版（2026-11-26，第十件瓦作「广寒大道」）
+
+- **新增主题 `assets/themes/guanghan-ave.css`（广寒大道 / Guanghan Ave）**：从 `guanglan-rd` fork 的暗色 Frutiger Aero 姊妹。月球没有空气，所以没有折射、没有暧昧渐变，明暗之间只有一刀硬边；颜色只出现在 1px 边上。库口径 themes 9→10，同步预览页、纹理板、风格切片、`cover.html` 与四份 references。
+- **⛔ 不用任何具象月面照片**：首版封面圆盘被否，删 `moon-etch.jpg` 与 `mat-gh-moon.png`，地形改为纯 CSS 等高圈＋104° 排线，`mask-image` 向边缘淡出。
+- **两张程序化底纹**（`scripts/make-guanghan-tiles.py`，固定种子、只用 numpy）：`plate.png` 1600×900 一张，四角各长一片交叉排线（104° 与 14° 两把刀互压），中腹留黑；`stars.png` 十字星 26 颗（四向细芒＋亮核，⛔ 必须按 3×3 环绕坐标各画一次，否则贴边星被裁出直缝）。`.deck::before` 三层：星 1200 / 排线 cover / 细点 480。
+- **⛔ 背景不铺彩色雾**：首版 `prism.png` 大团光谱在暗底上发脏（绿紫像淤青），按用户否决删除；棱镜只留在 1px 边上。
+- **色板按舱外照片重取**：地球蓝 `#4A8AE8`（压 `#05060A` 5.1:1）、面罩金 `#E8B15C`、云顶蓝 `#A9CFF5`；比例条整条改地球蓝五段，全库硬编码冰蓝换净。
+- **棱镜分工**：背景的柔光交给位图（CSS 大面积柔焦会露重复），元素边缘交给 CSS（1px conic 才够锐）。卡片与三列卡顶边各压 1px 全光谱，按钮加一层极薄外晕。
+- **闸门**：`check-theme-textures` 10 主题 0 提醒、`check-preview-sync` 0 FAIL/1 WARN、`check-theme-colors` with_fail 0、`check_doc_claims` 488 项全过。
+
+## 未发版（2026-11-25，可改件结构体检）
+
+- **新增 `references/pptx-hygiene.md`**：C 出口原生 pptx 的 8 条结构残留体检（H1 形状装饰 / H2 文字装饰 / H3 越界与零尺寸 / H4 空文本框 / H5 字号碎片 / H6 字体白名单 / H7 段落残留 / H8 粗斜体），反例优先，每条含「误读会怎么错 / 查法 / 不过怎么办」。取材自 OKPlus 15 反编译里形文规整的做法，判据与措辞按本库重写，未照抄其窗体逻辑。
+- **新增 `scripts/check-pptx-hygiene.py`**：只读体检，三态退出（0 无 FAIL / 1 有 FAIL / 2 缺依赖、读不开、整页贴图件判不适用）；`--fix -o` 只删 `effectLst` 与清零段前后/缩进，几何、字号、字体不动；`--strict` 把 WARN 算红。实测 `examples/pptx/wash-sample.pptx`（4 页 960×540pt）：原样 FAIL 0 · WARN 10，`--fix` 删 `effectLst` 4 处，`--strict` 退 1，缺文件退 2。
+- **接闸门**：脚本清单 30→31 支、references 60→61 份，`qa-checklist.md` C 段加体检命令，`SKILL.md` 两处计数同步。
+
 ## 未发版（2026-11-24，仓库骨架对齐）
 
 - **补 `AGENTS.md`**：提交身份、分支与工作树、对外文件边界、中英两版同改、推前体检五条，与同系列其他仓同一套骨架。

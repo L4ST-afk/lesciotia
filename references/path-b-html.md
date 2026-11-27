@@ -19,7 +19,7 @@
 | 路径 | 内容 |
 |---|---|
 | `{baseDir}/assets/base.css` | token + 版式原语 + 1920×1080 固定画布（不要按 deck 改它） |
-| `{baseDir}/assets/themes/*.css` | 9 个主题（全部自建实体），各是一组 `:root` 变量覆盖（含 2026-11-19 fork 的 `century-sq` 亮色版与 `century-ave` 暗色版）；备选配色只在 `references/palette-atlas.md` 记 token，不落成主题文件 |
+| `{baseDir}/assets/themes/*.css` | 10 个主题（全部自建实体，含 2026-11-26 fork 的 `guanghan-ave` 暗色月面版），各是一组 `:root` 变量覆盖（含 2026-11-19 fork 的 `century-sq` 亮色版与 `century-ave` 暗色版）；备选配色只在 `references/palette-atlas.md` 记 token，不落成主题文件 |
 | `{baseDir}/assets/layouts/*.html` | 17 族版式（族页内一段一式），带真实示例数据 |
 | `{baseDir}/assets/full-decks/*/` | 5 套成套模板（course-module / pitch-deck / tech-sharing / weekly-report / presenter-mode-reveal） |
 | `{baseDir}/assets/animations/` | 26 个 CSS 动效类（`data-anim`）＋1 个 JS 计数器（`counter-up`），runtime `ANIMS` 共 27 项 |
@@ -78,7 +78,7 @@
 </body></html>
 ```
 
-**成套模板怎么用**：打开 `assets/full-decks/<name>/index.html`，**抄 `<section>` 块**进自己的 index.html。五套模板都没有私有 `style.css`：版式全走 `assets/layouts.css` 的族页（17 族 39 式），底子走 `assets/base.css`，配色由主题一件决定，所以抄完只需保证自己的 `<link>` 也是这三样。**不要整文件复制**——它的 `../../../assets/` 相对深度是按模板自己的位置算的，复制到别处会全断链。
+**成套模板怎么用**：打开 `assets/full-decks/<name>/index.html`，**抄 `<section>` 块**进自己的 index.html。五套模板都没有私有 `style.css`：版式全走 `assets/layouts.css` 的族页（17 族 40 式），底子走 `assets/base.css`，配色由主题一件决定，所以抄完只需保证自己的 `<link>` 也是这三样。**不要整文件复制**——它的 `../../../assets/` 相对深度是按模板自己的位置算的，复制到别处会全断链。
 
 **可选件（要才引）**：`.sk12` 十二列骨架在 `layouts.css` 里；玻璃透镜另引
 `assets/effects/lens.css` + `lens.js`（见 [effects-lens.md](effects-lens.md)）。

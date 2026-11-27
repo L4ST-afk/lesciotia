@@ -10,7 +10,8 @@
   这个错误没有任何既有闸门能发现：selftest 只编译脚本，check-preview-sync 只
   对账色值，check-theme-colors 只看对比度。字体子集内容是盲区。
 
-判据（四条）：
+判据（F1–F6、F8–F9；F7 已并入 F1 的子集检查）：
+  F9  断行真值源对齐：主题字体须在 assets/metrics.json 登记，且字宽与字体实测一致
   F1  子集里必须有汉字。空子集或纯拉丁子集一律红。
   F2  `--ff-title` 等字体族在主题 CSS 里必须能解析到已声明的 @font-face 或系统字体。
   F3  @font-face 声明了但本主题无任何选择器引用 → 死声明（白加载体积）。
@@ -272,6 +273,102 @@ def global_font_aliases():
 GLOBAL_ALIASES = global_font_aliases()
 
 
+METRICS_PATH = os.path.join(SKILL, "assets", "metrics.json")
+ADV_TOL = 0.005   # em：字体实测与登记值的容差，超过就是「登记的数与字体不符」
+
+
+def metrics_truth():
+    """读文件断行真值源 assets/metrics.json；缺失或坏掉返回 None（由 F9 判红）。"""
+    if not os.path.isfile(METRICS_PATH):
+        return None
+    try:
+        with io.open(METRICS_PATH, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return None
+
+
+def measure_adv_cjk(path):
+    """重新实测一款字体的汉字 advance（em 倍数）；量不出返回 None。"""
+    if TTFont is None or not path or not os.path.isfile(path):
+        return None
+    try:
+        font = TTFont(path)
+        cmap = font.getBestCmap() or {}
+        gname = cmap.get(ord("中"))
+        if not gname or gname not in font["hmtx"].metrics:
+            return None
+        upem = float(font["head"].unitsPerEm)
+        return font["hmtx"].metrics[gname][0] / upem
+    except Exception:
+        return None
+
+
+def norm_family(s):
+    return re.sub(r"[^a-z0-9]", "", str(s).lower())
+
+
+def check_metrics_parity(faces, css_path):
+    """F9 字宽真值源对齐（2026-11-26，吸纳清单 P0-1）。
+
+    为什么要有这条：断行刻度原是三处手抄（`PX_PER_IN = 120.0` 两份 + 0.55 / 0.6 两个
+    魔数），改一处漏两处，B 预览与 C 导出就会各按各的尺断行，且没有任何闸门能发现。
+    现在真值只留 assets/metrics.json 一份，本判据守两件事：
+      F9a  本主题 @font-face 声明的字体文件必须在 metrics.fonts 里登记；
+      F9b  登记的字宽必须与字体文件重新实测一致（容差 ADV_TOL）——手改 +1 必红。
+
+    ⚠️ 按**文件**对账，不按族名：CSS 里的族名是自定的（SongguHei / CuanBaTi），
+    name 表里却是「宋骨黑体 Medium」「爨八体」，按族名必然全红（2026-11-26 实测）。
+    """
+    fails, warns = [], []
+    m = metrics_truth()
+    if m is None:
+        return ["F9 缺 assets/metrics.json（或不是合法 JSON）："
+                "跑 python3 scripts/measure-metrics.py 生成，别让三出口各按各的尺断行"], warns
+    fonts = m.get("fonts") or {}
+    by_file = {}
+    for fam, rec in fonts.items():
+        for f in [rec.get("file")] + list(rec.get("files") or []):
+            if f:
+                by_file[os.path.basename(f)] = (fam, rec)
+
+    base = os.path.dirname(os.path.abspath(css_path))
+    for fam, src in sorted(faces.items()):
+        if not src:
+            continue
+        rel = src.split("?")[0].split("#")[0]
+        path = os.path.normpath(os.path.join(base, rel))
+        name = os.path.basename(path)
+        if not os.path.isfile(path):
+            warns.append(f"F9a 自备字体 {name} 不在库内，跳过实测对账（metrics 里若无登记不影响出件）")
+            continue
+        hit = by_file.get(name)
+        if not hit:
+            fails.append(f"F9a {fam!r} 用的 {name} 不在 assets/metrics.json 里："
+                         f"重跑 scripts/measure-metrics.py，别手补")
+            continue
+        rec = hit[1] or {}
+        adv_reg = rec.get("adv_cjk")
+        adv_file = measure_adv_cjk(path)
+        if adv_reg is None or adv_file is None:
+            warns.append(f"F9b {name} 无汉字字宽可比（拉丁族或子集无「中」），跳过实测对账")
+            continue
+        if abs(float(adv_reg) - adv_file) > ADV_TOL:
+            fails.append(f"F9b {name} 登记 adv_cjk={adv_reg} 与字体实测 {round(adv_file, 4)} "
+                         f"不符（容差 {ADV_TOL}）：手改了 metrics.json？重跑 measure-metrics.py")
+
+    # 顶层 adv_cjk 是各族中位数的契约值：只改这一行会与登记值脱节，必须红
+    vals = [v.get("adv_cjk") for v in fonts.values() if v.get("adv_cjk") is not None]
+    if vals:
+        import statistics
+        med = statistics.median(vals)
+        top = m.get("adv_cjk")
+        if top is None or abs(float(top) - med) > ADV_TOL:
+            fails.append(f"F9b 顶层 adv_cjk={top} 与各字体中位数 {round(med, 4)} 不符："
+                         f"顶层值必须由 measure-metrics.py 生成")
+    return fails, warns
+
+
 def check_theme(name, css_path, font_files):
     fails, warns = [], []
     css = open(css_path, encoding="utf-8").read()
@@ -492,6 +589,11 @@ def check_theme(name, css_path, font_files):
             fails.append(
                 f"F6 font-family 引用了未定义的 {tok}（本主题只有 "
                 f"{', '.join(sorted(defined)) or '无'}），声明会被浏览器丢弃，字体走继承")
+
+    # ── F9：断行真值源（metrics.json）对齐 ─────────────────────────────
+    f9_fails, f9_warns = check_metrics_parity(faces, css_path)
+    fails += f9_fails
+    warns += f9_warns
 
     return {"theme": name, "fails": fails, "warns": warns,
             "faces": {k: v for k, v in faces.items()}}

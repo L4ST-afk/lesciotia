@@ -6,7 +6,7 @@
 <link rel="stylesheet" id="theme-link" href="../../assets/themes/guanglan-rd.css">
 <link rel="stylesheet" href="../../assets/animations/animations.css">
 </head><body class="single">
-<!-- 梁架「text」（文字块）：1 式，一段一式。择式先看这一页，别背旧名。 -->
+<!-- 梁架「text」（文字块）：2 式，一段一式。择式先看这一页，别背旧名。 -->
 <div class="deck">
 
     <section data-style="text" class="slide is-active" data-title="Why">
@@ -18,6 +18,17 @@
     <li class="card card-accent"><h4>② 降低复用成本</h4><p class="dim">下一次讲同类话题，复制 deck、换数据、换主题即可。</p></li>
     <li class="card card-accent"><h4>③ 可切换，可演示</h4><p class="dim">按 T 即可循环切主题、按 A 可切动效，汇报现场加分。</p></li>
   </ul>
-<p class="params">同段换栏数：<code>g2</code> 两栏、<code>g3</code> 三栏</p></section>
+<p class="params">同段换栏数：<code>g2</code> 两栏、<code>g3</code> 三栏；文献清单把 ul 换成 <code>ol.ref-list</code>（编号＋悬挂缩进），超过 8 条再加 <code>.ref-list--two-col</code> 分两栏</p></section>
+
+<section data-style="text-band" class="slide is-active" data-title="Band · 证言带与结论带">
+  <p class="kicker">Band · 证言带</p>
+  <h2 class="h2">一句话立住这一页</h2>
+  <p class="vb-stmt">“把判断先说出口，证据跟在后头”<span class="vb-src">— 本页要给读者的那一句</span></p>
+  <ul class="grid g1" style="list-style:none;padding:0;margin:0;gap:14px">
+    <li class="card card-accent"><h4>① 证据一</h4><p class="dim">一条事实或一个数，指得出来处。</p></li>
+    <li class="card card-accent"><h4>② 证据二</h4><p class="dim">第二个角度，不与上面重复。</p></li>
+  </ul>
+  <p class="vb-conc">所以呢：<strong>看完这一页该记住的那一句</strong></p>
+<p class="params">证言带在上、结论带在下；都没有内容时<code>⛔ 别用这一式</code>，走 <code>text</code>；中段换成 2–3 条通栏色带用 <code>band=strip</code>：<code>&lt;ul class="vb-strip"&gt;</code> 每条 <code>&lt;span class="vb-word"&gt;</code> 大号褪色衬线词＋<code>&lt;p&gt;</code> 一句说明，色带靠底色与留白、⛔ 不画边框线</p></section>
 
   </div></body></html>

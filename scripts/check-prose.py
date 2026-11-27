@@ -24,6 +24,7 @@
     P7 一页多主张  —— 因此 / 所以 / 这意味着 / 总之 出现 ≥2 次
     P8 页面太薄或糊—— 正文 <30 字（空页），或 >260 字（糊；32px 下约 5 行起就开始挤）
     P9 问叹滥用    —— ？＋！ 的个数超过页数
+    P10 平页       —— 有要点却无 lede、无数字、无证言/结论带（**只警告**，不进 exit）
 """
 import argparse
 import json
@@ -64,6 +65,8 @@ REQUIRED = {
 # 这些页型只靠一个数/一句话成立，不要求 items（与 SPARSE 同源，但语义不同：
 # SPARSE 管「太薄」不报，这里管「缺 items 不报」）
 NO_ITEMS = {'cover', 'end', 'quote', 'wash', 'section'}
+# 三段式式名（骨架＝证言带 + 论据 + 结论带）：必填槽位与 items 型不同，见 check_page
+BAND_STYLES = {'text-band'}
 
 # ── pages/NN.md → spec 同构 ────────────────────────────────────────────
 # 正本是 markdown（references/page-record.md），闸门必须直接吃它：
@@ -159,7 +162,11 @@ def page_text(d):
     for k in ('lede', 'subtitle', 'body'):
         if d.get(k):
             parts.append(str(d[k]))
-    for it in d.get('items') or []:
+    # 三段式（text-band）：证言带与结论带都是要读的整句，不算法进 P8 就会把好页判成空页
+    for k in ('statement', 'conclusion'):
+        if d.get(k):
+            parts.append(str(d[k]))
+    for it in (d.get('items') or d.get('points') or []):
         if isinstance(it, str):
             parts.append(it)
         elif isinstance(it, (list, tuple)):
@@ -178,7 +185,18 @@ def check_page(d, no):
     # P0 必填槽位：先查「这页成不成立」，再查「文字写得好不好」。
     # 按页型取集：封面/收尾/引用页没有要点是对的，一刀切会把好稿判红。
     slot = 'title' if d.get('type') in NO_ITEMS else 'body'
-    for f in REQUIRED[slot]:
+    if d.get('type') in BAND_STYLES:
+        # text-band 不是「title + items」，是「title + 证言带 + 论据 + 结论带」。
+        # ⛔ 这里只放宽槽位名，不放宽牙齿：三样缺一样照样红。
+        lack = [k for k in ('title', 'statement') if not str(d.get(k) or '').strip()]
+        if not (d.get('items') or d.get('points')):
+            lack.append('items/points')
+        if not str(d.get('conclusion') or '').strip():
+            lack.append('conclusion')
+        for f in lack:
+            R('P0', no, f, '三段式缺「%s」：证言带、论据、结论带三样缺一样这页就不成立' % f)
+        slot = '__band__'
+    for f in (() if slot == '__band__' else REQUIRED[slot]):
         v = d.get(f)
         if isinstance(v, (list, tuple)):
             empty = not [x for x in v if str(x).strip()]
@@ -209,9 +227,16 @@ def check_page(d, no):
             R('P3', no, 'lede', 'lede 复述标题（二字重叠 %d/%d），等于说第二遍'
               % (len(a & b), len(a)), lede)
 
+    # 文献页（ref 参数）单独一套尺子：参考文献条目天然长（作者. 题名[M]. 地: 社, 年.），
+    # ⛔ 不能按要点卡的 19 字上限判，否则合法条目一律红；悬挂缩进本来就要排两三行。
+    ref_page = bool(d.get('ref')) or d.get('layout') == 'ref'
     for i, it in enumerate(d.get('items') or []):
         it_s = str(it[0]) if isinstance(it, (list, tuple)) else str(it)
         if d.get('type') == 'kpi':
+            continue
+        if ref_page:
+            if len(it_s) > 90:
+                R('P4', no, 'items[%d]' % i, '文献单条 %d 字（上限 90）：一条不该占四行以上' % len(it_s), it_s)
             continue
         if len(it_s) >= 20:
             R('P4', no, 'items[%d]' % i, '单条 %d 字（上限 19），32px 正文在栏内装不下两行' % len(it_s), it_s)
@@ -235,6 +260,17 @@ def check_page(d, no):
     leads = sum(joined.count(w) for w in SENT_LEADS)
     if leads >= 2:
         W('P7', no, '-', '%d 个结论句——一页只许一个主张' % leads)
+
+    # P10 平（只出警告，⛔ 不判红、不进 exit）：一页有要点，却既没有一句 lede、
+    # 也没有数字、也没有证言带/结论带 ⇒ 这页只有一个角色，扫读时没有落点。
+    # 为什么只警告：spec 里没有字号与字重，判不了「视觉上是不是真的平」，
+    # 硬判会把合法的纯清单页误红（2026-11-27 并外部文章时的取舍，见 design-guidelines）。
+    if (d.get('items') or d.get('points')) and d.get('type') not in SPARSE \
+            and not str(d.get('lede') or '').strip() \
+            and not str(d.get('statement') or '').strip() \
+            and not str(d.get('conclusion') or '').strip() \
+            and not re.search(r'\d', joined):
+        W('P10', no, '-', '这页只有一个角色（要点清单）：补一句 lede 或一个放大的数字，扫读才有落点')
 
     n = sum(len(t) for t in text)
     if n < 30 and d.get('type') not in SPARSE:

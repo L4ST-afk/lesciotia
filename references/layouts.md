@@ -12,7 +12,7 @@ Optional layout hints for individual slides. Specify in outline's `// LAYOUT` se
 ## 归并：36 式 → 17 族（2026-11-23）
 
 旧版按「一页一个文件」铺了 36 个单页，择页时要在 36 个名字里挑；实际大半是同一骨架换栏数、
-换画法。现在并成 17 族 / 39 式，**一族一个文件**，族页里一段一式（`charts` 一页就能看完柱/线/饼/雷达）。
+换画法。现在并成 17 族 / 41 式，**一族一个文件**，族页里一段一式（`charts` 一页就能看完柱/线/饼/雷达）。
 旧 stem 不再作为文件名存在，对照表在 `assets/layouts/_families.json`（唯一正本）：
 
 | 族 | 段（`data-style`） | 旧 stem（只作别复活的针） | 什么时候用 |
@@ -29,7 +29,7 @@ Optional layout hints for individual slides. Specify in outline's `// LAYOUT` se
 | `image-set` | image-set, image-band, image-round, image-card, image-phone | image-grid, image-gallery | 五式：`bento` 等分拼板 / `band` 图注压底 / `round` 圆切连排 / `card` 左文右图卡 / `phone` 窄图等高不裁（宽高比 < 0.9 过半自动选，图宽各自走）；`gallery` 错落已并入 bento。`team` 走 `.team`：人像切进有机形、姓名职务简介在下，无图退同形色块。**图带压卡**走 `.ride`：图带 440px、结论行压在带内、两张白卡骑压带下沿 64px（卡内两段正文，小标题两行）|
 | `process` | process-steps, process-timeline, process-roadmap, process-gantt | 同左 | 按顺序走：步骤卡 / 时间轴 / 泳道 / 甘特条（四种排布不合并）；`gantt` 走 `.gantt2`：日期算刻度、跨年分带、条内嵌完成度、模块间虚线；`timeline-arc` 走 `.tline`：贝塞尔曲线、圆点定位、日期竖杆交替上下 |
 | `diagram` | flow, arch | flow-diagram, arch-diagram, mindmap | 流程链 / 分层；中心辐射并入 `ring-hub` |
-| `data` | data-stat, data-table, data-todo | kpi-grid, stat-highlight, table, todo-checklist | 数字（`n=1` 即单数字）、表、清单；`bars` 走 `.bars`：轨道内嵌标签、实色段按比例、数值钉右端（排名占比用，坐标轴图仍走 charts） |
+| `data` | data-stat, data-table, data-todo, data-panels | kpi-grid, stat-highlight, table, todo-checklist | 数字（`n=1` 即单数字）、表、清单、并列面板（`data-panels`：2–4 栏，每栏小标题＋1–2 条，栏数走 `g2/g3/g4`）；`bars` 走 `.bars`：轨道内嵌标签、实色段按比例、数值钉右端（排名占比用，坐标轴图仍走 charts） |
 | `toc` | toc | toc | 目录页 |
 | `ring` | ring-hub, ring-cycle, ring-map | ring-hub, ring-cycle | 枢纽辐条（任意 n，含原 mindmap）/ 环四步 / 环上节点缩略图＋编号（六点为上限） |
 | `split` | split | split-table, split-flip | 左右不对称：`media=table` 表+结论 / `media=image` 判断+图；`bleed-img` 让图栏推到页边（-112px，去掉边框与圆角右缘）|

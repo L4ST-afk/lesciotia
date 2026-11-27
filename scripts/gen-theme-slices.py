@@ -34,6 +34,8 @@ RENDER = ROOT / 'scripts' / 'render-png.sh'
 # 视口与裁切：1920×1080 截图里，正文卡片从 x=380 起、到 x=1520；板头从 y=8 起，
 # 材质样片图注 y≈612，留到 700 正好收住图注、不切进下一节。
 CROP = (380, 8, 1520, 700)
+# 全部主题统一一张板，广寒大道也用默认框（2026-11-26 撤销自建版式）
+CROP_BY_THEME = {}
 TARGET_W = 900
 HIDE = '.fb-fontnote,.lh-fontnote,.py-fontnote{display:none!important}'
 
@@ -54,7 +56,7 @@ def one(slug: str, tmp: Path) -> Path:
         raise SystemExit(f'✗ 截图没落盘（Chrome 静默失败）：{slug}')
 
     from PIL import Image
-    im = Image.open(shot).convert('RGB').crop(CROP)
+    im = Image.open(shot).convert('RGB').crop(CROP_BY_THEME.get(slug, CROP))
     im.thumbnail((TARGET_W, TARGET_W), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
     dst = OUT / f'{slug}.png'

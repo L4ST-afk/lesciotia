@@ -50,6 +50,26 @@
 .arch .cell h4{margin:0;font-size:var(--t-body)}
 .arch .cell p{margin:0;font-size:var(--t-cap);color:var(--text-3)}
 
+/* 2b 金字塔 .arch.pyramid（arch 的 shape=pyramid 参数，2026-11-27）：
+   层级块自上而下逐层收窄并居中——收窄只靠「宽度差 + 居中」（100/84/68/52%），
+   ⛔ 不画梯形斜边（clip-path 在 C 侧必丢，斜边一丢就退化成普通分层块，等于没参数），
+   ⛔ 不新配色：主次仍交给 .tier.hl 与主题色阶。层数按 3–4 层算，第 5 层起维持最窄。 */
+.arch.pyramid .tier{align-self:center;width:100%;justify-content:center}
+.arch.pyramid .tier:nth-child(2){width:84%}
+.arch.pyramid .tier:nth-child(3){width:68%}
+.arch.pyramid .tier:nth-child(n+4){width:52%}
+.arch.pyramid .tname{flex:0 0 120px;justify-content:center}
+
+/* 2c 层级树 .arch.tree（arch 的 shape=tree 参数，2026-11-27）：
+   root → 二级 → 子项，靠「缩进 + 递窄」表达父子（100/92/84/76%，每级右缩 4%）。
+   ⛔ 不画连线或箭头：children 槽型是 text，本来就画不出多分支，假装能画＝骗人；
+   且线在 C 侧最先丢，一丢树就散成三行，等于没立骨架。⛔ 不新配色，层级深浅仍交给 .tier.hl。 */
+.arch.tree .tier{align-self:flex-start;width:100%;justify-content:flex-start}
+.arch.tree .tier:nth-child(2){width:92%;margin-left:4%}
+.arch.tree .tier:nth-child(3){width:84%;margin-left:8%}
+.arch.tree .tier:nth-child(n+4){width:76%;margin-left:12%}
+.arch.tree .tname{flex:0 0 110px}
+
 /* ---------- 3. 心智图 mm ---------- */
 .mm{position:relative;height:520px;margin-top:24px}
 .mm svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -260,6 +280,17 @@ pre.card code{display:block;font-size:var(--t-body-sm);line-height:1.55}
 
 .fig{margin-top:28px;display:flex;flex-direction:column;flex:1;min-height:0}
 .fig .img-frame{flex:1;margin:0;min-height:0}
+
+/* 主体溢出（pop）＝图片层级：抠底主体从承载块边缘探出去一点，而不是把框做得更精致。
+   用法：<div class="fig fig-pop">，里面仍是 .img-frame + img。
+   ⛔ 只对透明底的 PNG/SVG 有效——JPG 溢出＝一个白方块探出去；C 出口不认本参数，按普通图导。
+   身后那块色块用 ::before 垫在 z-index:-1，主体才有「压在上面」的对照物。 */
+.fig-pop{position:relative;isolation:isolate}
+.fig-pop .img-frame{overflow:visible;background:none;box-shadow:none;border:0}
+.fig-pop .img-frame > img{object-fit:contain;transform:translateY(-4%) scale(1.06);
+  filter:drop-shadow(0 16px 30px rgba(8,10,20,.28))}
+.fig-pop::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:-1;
+  border-radius:var(--radius);background:var(--surface-2);box-shadow:var(--shadow)}
 
 .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:48px;align-items:stretch;flex:1;min-height:0}
 .split.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
@@ -645,3 +676,55 @@ ul.todo .tag{font-size:var(--t-cap);color:var(--text-3)}
 .team .mem .rl{font-size:var(--t-cap);font-weight:500;color:var(--accent);margin:0}
 .team .mem .dv{border-top:1.5px solid var(--border);margin:2px 0 4px;width:72%}
 .team .mem .bio{font-size:calc(var(--t-cap) - 2px);line-height:1.65;color:var(--text-2);margin:0}
+
+/* text-band：证言带 + 结论带（2026-11-26 加，消语料闸 band/bands/problems/topics 一类缺口）
+   证言带＝左侧一道竖线压住一句主句，比正文大一档；结论带＝底部整条，答「所以呢」。
+   ⛔ 两者都不放第二句：证言带写多句就退化成 lede，结论带写多句就退化成要点。 */
+.vb-stmt{margin:6px 0 22px;padding:14px 0 14px 22px;border-left:3px solid var(--accent);
+  font-size:calc(var(--t-body) * 1.22);line-height:1.45;font-weight:500;color:var(--text-0);max-width:64ch}
+.vb-src{display:block;margin-top:10px;font-size:var(--t-cap);font-weight:400;color:var(--text-2);letter-spacing:.02em}
+.vb-conc{margin-top:26px;padding:14px 20px;border-radius:10px;
+  background:color-mix(in oklab, var(--accent) 14%, transparent);
+  border-left:3px solid var(--accent);font-size:var(--t-body);color:var(--text-0)}
+
+/* ②b 横向色带 .vb-strip（text-band 的 band=strip 参数，2026-11-27）：
+   中段由「卡片网格」换成 2–3 条通栏色带，每条＝左侧大号褪色衬线词＋右侧一句说明。
+   色带靠底色（--surface-2）与留白立骨架，⛔ 不画边框线（C 侧最先丢线）；
+   大词是视觉锚点，⛔ 不给它另立字号令牌，直接吃 --t-h2 一档，换主题不散。 */
+.vb-strip{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.vb-strip li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:26px;
+  padding:18px 22px;border-radius:var(--radius);background:var(--surface-2)}
+.vb-strip .vb-word{font-family:var(--font-serif);font-size:calc(var(--t-h2) * 1.06);line-height:1;
+  color:color-mix(in oklab, var(--text-3) 55%, transparent);white-space:nowrap;letter-spacing:.02em}
+.vb-strip li p{margin:0;font-size:var(--t-body);color:var(--text-2);max-width:66ch}
+
+/* ④ 多栏面板 .dp-grid/.dp-panel（data 族第四式，2026-11-26）：
+   并列 2–4 栏，每栏＝小标题＋1–2 条。栏与栏靠留白与一条顶边区分，不画竖线——
+   竖线在 C 侧降级时最先丢，版式靠它立住就等于没立住。末栏可用 .dp-panel-accent 提一档。 */
+.dp-lede{margin:0 0 22px;font-size:var(--t-body);color:var(--text-2);max-width:62ch}
+.dp-grid{gap:18px;align-items:stretch}
+.dp-panel{display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-top:3px solid var(--border-strong,var(--border));min-width:0}
+.dp-panel-accent{border-top-color:var(--accent);background:var(--surface-2)}
+.dp-panel .eyebrow{margin:0}
+.dp-panel h4{margin:6px 0 10px;font-size:var(--t-h4,var(--t-body));line-height:1.3}
+.dp-list{margin:0;padding-left:0;list-style:none}
+.dp-list li{padding:6px 0 6px 16px;position:relative;font-size:var(--t-body-sm);line-height:1.45;color:var(--text-2)}
+.dp-list li::before{content:"";position:absolute;left:0;top:15px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+/* ④b 四象限 .dp-quad（data-panels 的 layout=quadrant 参数，2026-11-27）：
+   2×2 四格，顺序 左上→右上→左下→右下（与上游 doc 的 TL/TR/BL/BR 一致）。
+   象限靠「十字大间距」认出来——行距与列距都比并列多栏大一号，中线是留白不是画线；
+   ⛔ 不靠新配色立骨架（换主题就散），highlight 的那一格仍用 .dp-panel-accent，⛔ 别另起一个类。 */
+.dp-quad{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;align-items:start}
+.dp-quad .dp-panel{padding:20px 18px 18px}
+
+/* ⑤ 参考文献 .ref-list（text 族的 ref 参数，2026-11-27）：
+   编号文献清单不是要点卡，⛔ 不留卡片阴影、不加圆点——编号靠 ol 的计数器，
+   第二行起悬挂缩进对齐首字（GB/T 7714 的读法）。>8 条时加 .ref-list--two-col 分两栏。
+   分栏只吃纵向空间，不改编号顺序。 */
+.ref-list{margin:0;padding-left:2.6em;list-style:none;counter-reset:ref}
+.ref-list li{position:relative;padding:5px 0;font-size:var(--t-body-sm);line-height:1.5;color:var(--text-2)}
+.ref-list li::before{counter-increment:ref;content:"[" counter(ref) "]";position:absolute;left:-2.6em;width:2.2em;text-align:right;color:var(--text-3);font-variant-numeric:tabular-nums}
+.ref-list li b{color:var(--text-1);font-weight:600}
+.ref-list--two-col{column-count:2;column-gap:2.4em}
+.ref-list--two-col li{break-inside:avoid}

@@ -73,7 +73,7 @@ shoot() {
     return 0
   fi
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --no-sandbox \
-    --virtual-time-budget=4000 --run-all-compositor-stages-before-draw \
+    --virtual-time-budget=8000 --run-all-compositor-stages-before-draw \
     --window-size=1920,1080 --screenshot="$target" "$url" >/dev/null 2>&1 || true
   if [[ ! -s "$target" ]]; then
     echo "  ✗ $target — 没写出来" >&2

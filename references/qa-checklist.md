@@ -68,6 +68,9 @@ python3 {baseDir}/scripts/merge-to-pdf.py slide-deck/{slug}
 
 # C：可编辑性（形状层判据；A 出口的合图件在这里必红）
 python3 {baseDir}/scripts/verify-pptx-editable.py slide-deck/{slug}/{slug}.pptx
+
+# C：结构残留体检（H1–H8；整页贴图件退 2，别把「全绿」当「能交」）
+python3 {baseDir}/scripts/check-pptx-hygiene.py slide-deck/{slug}/{slug}.pptx
 ```
 
 ## 交付摘要里必须写的三行

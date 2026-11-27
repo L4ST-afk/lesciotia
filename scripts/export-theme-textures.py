@@ -42,10 +42,14 @@ CHROME_CANDIDATES = [
 
 # 材质词表：只有这些语义名算「材质」。新增材质必须加进这里，否则会出现在 WARN 里，
 # 而不是被静默漏掉（禅院塔 §2.261：枚举写死成员，漏一整片时输出全绿）。
+# ⛔ 组件胶囊不是材质：`.tag-sprout` 是「新生」标签，词里有 sprout 但不能出样片
+MATERIAL_SKIP_PREFIX = ("tag-", "chip-", "btn-")
+
 MATERIAL_WORDS = (
     "marble", "steel", "tile", "lawn", "terrazzo", "stone", "brick", "grain",
     "speck", "fiber", "ripple", "ash", "eave", "censer", "gold", "granite",
     "arch", "flute", "fluted", "ink", "ochre", "paper", "water", "glass",
+    "moon", "crater", "regolith", "foil", "mli", "sprout",
 )
 
 TILE = 320           # 单张材质样片边长
@@ -99,6 +103,8 @@ def material_classes(css):
     for word in MATERIAL_WORDS:
         pat = re.compile(r"\.([a-z]{1,3}-)?" + re.escape(word) + r"\b")
         for m in pat.finditer(css):
+            if m.group(0).split(".", 1)[-1].startswith(MATERIAL_SKIP_PREFIX):
+                continue
             brace = css.find("{", m.end())
             if brace < 0:
                 continue
@@ -143,6 +149,24 @@ def svg_tokens(css):
         w = int(wm.group(1)) if wm else (int(vb.group(1)) if vb else 200)
         h = int(hm.group(1)) if hm else (int(vb.group(2)) if vb else 200)
         out.append((token, w, h))
+    return out
+
+
+def png_tokens(css, theme_dir):
+    """取「真位图 token」：--x:url("../textures/<theme>/y.png")。
+    这类图是 CSS 画不出的手绘/生成素材（铜版颗粒、月面图），本轮不出新图，
+    但要登记进 manifest，否则会被孤儿判定当成手工塞进来的野文件（2026-11-26）。"""
+    out = []
+    for m in re.finditer(r"--([a-z0-9-]+)\s*:\s*url\(\s*\"?'?([^\"')]+?\.png)\"?'?\)", css):
+        token, rel = m.group(1), m.group(2)
+        f = os.path.normpath(os.path.join(os.path.dirname(theme_dir), rel))
+        if not os.path.isfile(f):
+            continue
+        try:
+            w, h = png_size(f)
+        except Exception:
+            continue
+        out.append((token, f, w, h))
     return out
 
 
@@ -268,18 +292,29 @@ def build_theme(path, chrome, workdir, force=False):
         files.append({"file": name, "kind": "svg-token", "token": token, "tile_w": tw,
                       "tile_h": th, "w": w, "h": h, "sha256": sha256_file(out_png)})
 
+    for token, f, tw, th in png_tokens(css, path):
+        name = os.path.basename(f)
+        dst = os.path.join(tdir, name)
+        if os.path.abspath(f) != os.path.abspath(dst):
+            shutil.copyfile(f, dst)
+        files.append({"file": name, "kind": "png-token", "token": token,
+                      "tile_w": tw, "tile_h": th, "w": tw, "h": th,
+                      "sha256": sha256_file(dst)})
+
     # 材质板：一张图看全该主题材质，A 出口直接当 style 参考图
     if files:
-        rows = (len(files) + BOARD_COLS - 1) // BOARD_COLS
+        rows = (len([f for f in files if f.get("kind") != "png-token"]) + BOARD_COLS - 1) // BOARD_COLS
         bw = BOARD_COLS * BOARD_CELL + BOARD_PAD * 2
         bh = BOARD_HEAD + rows * (BOARD_CELL + 44) + BOARD_PAD
         cells = []
-        for i, item in enumerate(files):
+        # png-token 只登记、不上板：它是原图，材质的截图格已经展示过一次（2026-11-26）
+        shown = [f for f in files if f.get("kind") != "png-token"]
+        for i, item in enumerate(shown):
             r, c = divmod(i, BOARD_COLS)
             x = BOARD_PAD + c * BOARD_CELL
             y = BOARD_HEAD + r * (BOARD_CELL + 44)
             label = item.get("class") or ("--" + item["token"])
-            if item["kind"] == "svg-token":
+            if item["kind"] in ("svg-token", "png-token"):
                 cell_css = "background-image:var(--%s);background-size:%dpx %dpx" % (
                     item["token"], item["tile_w"], item["tile_h"])
             else:
@@ -297,7 +332,7 @@ def build_theme(path, chrome, workdir, force=False):
                 "-apple-system,sans-serif;color:#111'>%s</div>"
                 "<div style='position:absolute;left:%dpx;top:62px;font:13px/1.2 "
                 "-apple-system,sans-serif;color:#666'>瓦作出图 · %d 项材质 · 生成于 %s</div>"
-                % (BOARD_PAD, theme, BOARD_PAD, len(files),
+                % (BOARD_PAD, theme, BOARD_PAD, len(shown),
                    datetime.now().strftime("%Y-%m-%d")))
         board_png = os.path.join(tdir, "board.png")
         body = (link, "", "<div style='position:relative;width:%dpx;height:%dpx'>%s%s</div>"

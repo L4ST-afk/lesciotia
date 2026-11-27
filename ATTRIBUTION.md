@@ -16,6 +16,7 @@
 
 | 项目 | 比对的东西 |
 |---|---|
+| **bvb6417/ppt-studio**（MIT） | 50 版式的**结构事实**（槽位数量与类型、图文槽位比、层级深度、结论带/页码/脚注与否）。⛔ 不取配色、字体、装饰、页眉页脚家族、文案、代码；一件文件都没有复制，语料见 `references/layout-corpus.md` |
 | reveal.js | 嵌套页、演讲者视图、PDF 导出、Auto-Animate 的接口形状 |
 | impress.js | 3D 变换翻页的坐标模型 |
 | Slidev / Marp | Markdown 出稿与「一份源、多出口」的切分 |
@@ -36,8 +37,8 @@
 
 - 代码件全部自写（`runtime.js` / `base.css` / `fonts.css` / `animations/animations.css` / `render-png.sh`），
   文件头也不再挂任何上游标记。
-- 主题层：`themes/`（9 个）全部自建实体，`themes/upstream/`（36 → 0）；备选配色见 `references/palette-atlas.md`，token 自写。
-  现存自有主题 `themes/`（9 个），全部本库自写，无一件上游派生。
+- 主题层：`themes/`（10 个）全部自建实体，`themes/upstream/`（36 → 0）；备选配色见 `references/palette-atlas.md`，token 自写。
+  现存自有主题 `themes/`（10 个），全部本库自写，无一件上游派生。
 - `full-decks/` 5 套在 1.2.42 重写：内容、结构、文案均为本库自有，各自那份 `style.css` 一并删除，
   整册只吃 `base.css` + 主题 —— 这才是「换皮不换骨」该有的接线。
 - 因此 `LICENSE-html-ppt.txt` 已删除：没有复制件，就没有要随包分发的许可原文。
@@ -94,6 +95,7 @@
 | **万航渡喜脉体 Bold**（`assets/fonts/ximai/WanhangXimaiBold-Subset.woff2`） | 原字 SIL OFL 1.1（字体 `name` 表内附全文），字制区 喜脉喜欢体 FontQu Smile v1.0，© 探火（深圳）品牌策划有限公司；派生件同 OFL 1.1 | **派生件**：原字（upem 2048 / 7787 字形）裁 GB2312 一级字（3997 字形），再沿轮廓机械加粗 +100/2048 em（每边约 2.4%），按 OFL 保留字名条款改名 `Wanhang Ximai`，woff2 2180 KB | `assets/fonts/ximai/OFL.txt`（派生件许可，含原始版权行） |
 | **爨八体 1.000**（`assets/fonts/cuanba/CuanBaTi-Subset.woff2`） | **作者声明授权**（非 OFL、非 CC），© 张济海（中国大陆），张济海授权猫啃网发布。猫啃网 2026-11-21 实测原文：「企业与个人均可免费商用，无需取得授权文件」；⛔ **「这款字体不允许修改，任何人不得修改或制作衍生版本」**；⛔ 禁止将字库本身作为商品出售。字体 `nameID 0/13/14` 原为空，子集已补写版权与许可声明 | **GB2312 一级字子集**（3757 汉字，含主题专用字），woff2 3.4 MB。⚠️ **只有汉字**：ASCII 95 个字符、全角标点 27 个全部不在 `cmap` 内，标点数字由回退链上的霞鹜文楷接住 | `assets/fonts/cuanba/授权依据.md`（含猫啃网原文摘录与合规边界） |
 | **宋骨黑体 1.310 Medium**（`assets/fonts/songgu/SongguHei-Subset.woff2`） | SIL OFL 1.1，奇文云海设计顾问（chivaltype.com） | **GB2312 一级字子集**（3755 汉字＋ASCII＋常用标点），woff2 542 KB | `assets/fonts/songgu/OFL.txt` |
+| **寒蝉无机体 WideMedium**（`assets/fonts/chill/ChillInorganic-WideMedium-Subset.woff2`） | SIL OFL 1.1，© 2023 ChillTanHei；原字 `nameID 13` 记 OFL、无 Reserved Font Name | **GB2312 一级字子集**（4337 字形，woff2 631 KB），未改轮廓；只被 `assets/themes/guanghan-ave.css` 用作标题首选（`--font-display`），正文仍是宋骨黑体 | `assets/fonts/chill/LICENSE.txt`（含版权行与子集说明） |
 | **霞鹜文楷 Regular**（`assets/fonts/lxgw/LXGWWenKai-Subset.woff2`） | SIL OFL 1.1，© 2021-2026 LXGW（github.com/lxgw/LxgwWenKai），Reserved Font Name `LXGW WenKai`；字体 `nameID 13` 内附 OFL 全文、`nameID 14` 指向 openfontlicense.org | **GB2312 一级字子集**（3755 汉字＋ASCII 可打印区＋全角标点 27 个，共 3877 码位），woff2 848 KB；未改字形轮廓，仅子集化 | `assets/fonts/lxgw/OFL.txt`（含版权行与子集说明） |
 | **Playfair Display / Inter / Space Grotesk / JetBrains Mono**（`assets/fonts/latin/*.ttf`，各 Regular + Bold） | 均 SIL OFL 1.1。Playfair Display © The Playfair Display Project Authors；Inter © The Inter Project Authors；Space Grotesk © 2020 The Space Grotesk Project Authors；JetBrains Mono © 2020 The JetBrains Mono Project Authors | **Latin 子集**，woff2→ttf 解包后未改字形；四族共 8 个面（RIBBI）。⚠ Space Grotesk 400 实例内部族名被上游写作「Space Grotesk Light」，PPT 侧按内部名匹配 | `assets/fonts/latin/OFL.txt`（四族合并） |
 

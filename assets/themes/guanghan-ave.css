@@ -1,0 +1,326 @@
+/* theme: guanghan-ave - 广寒大道 Guanghan Ave ｜ 月面暗色 Frutiger Aero
+   命名：广兰路的月球姊妹。广兰（Guanglan）与广寒（Guanghan）只差一个韵母，
+   读音上像同一家的两姐妹；而「广寒大道」在登月计划重启之后，几乎是板上钉钉会出现在月面的路名。
+   风格源：Frutiger Aero 的玻璃与凝胶语法，搬到没有空气的月面重新演绎：
+   ① 没有大气折射 → 渐变不再暧昧，明暗交界是硬边，高光是硬水线；
+   ② 月面没有色彩 → 背景走黑白铜版印刷，坑洼地形被蚀刻成细点与同心环；
+   ③ 只有人造物带颜色 → 玻璃与按钮在棱镜边缘散出光谱，这是画面里唯一的彩色；
+   ④ 唯一的例外是绿：地球上来的植物不反射地球光，也不折射光谱，它自己就是颜色。
+      所以新生绿（--accent-4）不参与任何渐变与背景，只做「这里长出来了」的指认。 */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@font-face{
+  font-family:'寒蝉无机体 WideMedium';
+  src:local('寒蝉无机体 WideMedium'),local('ChillInorganic_WideMedium'),
+      url('../fonts/chill/ChillInorganic-WideMedium-Subset.woff2') format('woff2');
+  font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{
+  font-family:'SongguHei';
+  src:local('宋骨黑体'),local('宋骨黑体 Medium'),local('SGH-Medium'),
+      url('../fonts/songgu/SongguHei-Subset.woff2') format('woff2');
+  font-weight:400 700;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#05060a;
+  --bg-soft:#090b11;
+  --surface:rgba(255,255,255,.055);
+  --surface-2:rgba(255,255,255,.10);
+  --border:rgba(214,236,255,.18);
+  --border-strong:rgba(214,236,255,.36);
+  --text-1:#f1f5f8;
+  --text-2:#b6c2ce;
+  --text-3:#8b98a6;             /* 近黑底上 6.9:1，图注也读得清 */
+
+  /* 玻璃四件：硬水线、外亮环、内暗收、接地反光——全部按「无折射」重写 */
+  --aero-gloss:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.88) 15px,rgba(255,255,255,.30) 16px,rgba(255,255,255,.10) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.06) 88%,rgba(255,255,255,.16) 100%);
+  --aero-rim:rgba(236,248,255,.55);
+  --aero-ring:0 0 0 1px rgba(120,170,255,.30);
+  --aero-ring-violet:0 0 0 1px rgba(232,177,92,.34);
+  --aero-ring-coral:0 0 0 1px rgba(169,207,245,.30);
+  --aero-ink:rgba(0,0,0,.55);
+  /* 铜版细点：白点 + 透明底，480px 可平铺。只有点，不带整块灰底 */
+  --gh-grain:url("../textures/guanghan-ave/grain.png");
+  /* 铜版墨膜：1280px 无缝砖（2×2 镜像拼成，接缝不可见），白色墨斑 + 细点，
+     alpha 已烘到 45%，直接铺不用再调 opacity。⛔ 这是墨膜，不是任何具象天体 */
+  --gh-plate:url("../textures/guanghan-ave/plate.png");
+  /* 量测格网：纯 CSS 等距平铺（内联 SVG 矢量砖，无位图）。
+     砖 96×96，臂长 ±7；中心一枚双倍十字另起一层（52×52、臂 ±13）。
+     ⛔ 不用 PNG：平铺砖必须能随视口放大而保持 1px 线，位图会在 DPR≠1 时糊。 */
+  --gh-reseau:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M41 48h14M48 41v14' stroke='%23F7F3EA' stroke-opacity='.19' stroke-width='1.1'/%3E%3C/svg%3E");
+  /* 十字星：照片拼合里光圈衍射的四芒，1024 砖 26 颗。是镜头的痕迹，不是星座 */
+  /* 光谱雾：低频色相噪声 + 亮度噪声压出来的柔焦彩虹团。大面积、极淡，只在暗处泛色 */
+
+  /* 比例条：黑玻璃槽 + 冰蓝凝胶条，槽内的黑白光影比亮色版更硬 */
+  --bar-track:linear-gradient(180deg,rgba(214,240,251,.20) 0%,rgba(214,240,251,.08) 44%,rgba(0,0,0,.42) 100%);
+  --bar-rim:rgba(255,255,255,.42);
+  --bar-rim-bottom:rgba(255,255,255,.20);
+  --bar-well:rgba(0,0,0,.65);
+  --bar-fill:linear-gradient(180deg,rgba(198,222,255,.92) 0%,rgba(96,158,246,.90) 13%,rgba(52,110,210,.88) 46%,rgba(20,58,150,.92) 80%,rgba(10,32,96,.96) 100%);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.94) 0,rgba(255,255,255,.80) 6px,rgba(255,255,255,.24) 7px 12px,rgba(255,255,255,.04) 13px 30%,rgba(255,255,255,0) 58%,rgba(255,255,255,.10) 100%);
+  --bar-fill-ring:inset 0 1px 0 rgba(255,255,255,.86),inset 0 -1px 0 rgba(255,255,255,.26),inset 0 -8px 14px rgba(120,180,255,.20),0 0 0 1px rgba(140,190,255,.40),0 6px 16px rgba(0,0,0,.55);
+  --bar-radius:999px;
+  --bar-border:none;
+
+  /* 强调色：主色取月面反射的冰蓝；第二第三色只做棱镜边缘的小面积色散 */
+  --accent:#4a8ae8;             /* 地球蓝：压 #05060a 5.1:1 */
+  --accent-2:#e8b15c;           /* 面罩金：取自舱外服面罩的暖反光 */
+  --accent-3:#a9cff5;           /* 云顶蓝：地球边缘的云光 */
+  /* 新生绿：第四个强调色，也是这套色里唯一「活着」的一个。
+     月面本色是黑白（铜版蚀刻），蓝与金都还是人造光的反射——地照、面罩、玻璃棱边；
+     绿不属于月球，它是人带上去的：第一株植物、第一块培养基、第一枚写着「已发芽」的标签。
+     所以它只许指认，不许铺面：⛔ 不进背景、不做色雾、不铺整块、不参与渐变；
+     面积口径 ≤2%，只出现在嫩芽标记 / 章节细线 / 一枚材质样片这三处。 */
+  /* 明度刻意压到 L* 64：比面罩金暗 12 级、比云顶蓝暗 18 级。
+     转灰之后它仍然是「更深的那一块」，色弱或黑白打印不会与金/蓝塌成同一层；
+     要更亮只会把它变成荧光通讯色，那不是植物。 */
+  --accent-4:#2bb06a;           /* 新生绿：压 #05060a 7.3:1，可做字与 1px 线 */
+  --accent-4-ink:#04220f;       /* 新生绿上的字：墨绿近黑，6.1:1 */
+  /* 金属档：从 MLI 镀铝隔热箔（聚酰亚胺薄膜镀铝）的银灰反光取样，只当配色用——
+     分隔线、页脚、小标签、色板样片这类 1px 面积。⛔ 不把箔片照片铺成背景或贴图 */
+  --metal-1:#e7eaed;
+  --metal-2:#aeb6be;
+  --metal-3:#5b636c;
+  --metal-ramp:linear-gradient(100deg,var(--metal-3) 0%,var(--metal-2) 28%,var(--metal-1) 47%,var(--metal-2) 66%,var(--metal-3) 100%);
+  --accent-ink:#03121a;
+  --accent-edge:rgba(236,248,255,.34);
+  --good:#e8b15c;
+  --warn:#ffc857;
+  --bad:#ff7a8a;
+  --grad:linear-gradient(90deg,#9fd0ff 0%,#4a8ae8 38%,#e8b15c 74%,#eef6ff 100%);
+  --grad-soft:linear-gradient(90deg,#0d2430,#1a2030 30%,#2a1626 60%,#2a2316 100%);
+
+  --radius:18px;
+  --radius-sm:12px;
+  --radius-lg:26px;
+  --shadow:0 18px 50px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.45);
+  --shadow-lg:0 40px 90px rgba(0,0,0,.65),0 8px 22px rgba(0,0,0,.50);
+
+  --font-sans:'SongguHei','宋骨黑体','寒蝉无机体 WideMedium','Lato','华文黑体','STHeiti','Heiti SC','Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-display:'寒蝉无机体 WideMedium','SongguHei','宋骨黑体','PingFang SC','华文黑体','STHeiti','Heiti SC',sans-serif;
+  --font-mono:'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,'华文黑体','STHeiti','Heiti SC',monospace;
+  --letter-tight:0;
+  --letter-normal:0;
+}
+
+html,body{background:#05060a;color:var(--text-1);font-family:var(--font-sans);font-weight:500}
+body{background:#05060a}
+
+/* 月面：黑场 + 铜版蚀刻的坑洼 + 地平硬弧光。⛔ 不加柔光散景，没有空气就没有那层奶白 */
+.deck{
+  background-color:#06070a;
+  background-image:
+    /* ① 量测格网：等距十字砖（平铺，96 节距） */
+    var(--gh-reseau),
+    /* ② 环形山：受光缘在左上，暗缘压向右下，内圈再收一道——一坑三层线 */
+    radial-gradient(circle at 10% 116%,rgba(0,0,0,0) 0 54px,rgba(246,241,232,.26) 55px 56px,rgba(0,0,0,0) 57px 70px),
+    radial-gradient(circle at 11% 117.6%,rgba(0,0,0,0) 0 46px,rgba(0,0,0,.40) 47px 54px,rgba(0,0,0,0) 55px),
+    radial-gradient(circle at 97% 12%,rgba(0,0,0,0) 0 96px,rgba(246,241,232,.09) 97px 98px,rgba(0,0,0,0) 99px 116px),
+    radial-gradient(circle at 98.6% 13.6%,rgba(0,0,0,0) 0 82px,rgba(0,0,0,.22) 83px 95px,rgba(0,0,0,0) 96px),
+    radial-gradient(circle at 89% 74%,rgba(0,0,0,0) 0 38px,rgba(246,241,232,.13) 39px 40px,rgba(0,0,0,0) 41px 52px),
+    radial-gradient(circle at 6% 98%,rgba(0,0,0,0) 0 26px,rgba(246,241,232,.16) 27px 28px,rgba(0,0,0,0) 29px 38px),
+    /* ③ 地照：上缘一条冷光 */
+    linear-gradient(180deg,rgba(150,190,210,.13) 0%,rgba(150,190,210,.04) 10%,rgba(0,0,0,0) 28%);
+  background-size:96px 96px,auto,auto,auto,auto,auto,auto,auto;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+  background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0;
+}
+
+/* 月平弧：一枚巨大圆的边，压在页面下缘。没有空气，所以只有一刀线，没有光晕 */
+.deck::after{content:"";position:absolute;left:50%;bottom:-2660px;width:2800px;height:2800px;margin-left:-1400px;
+  border-radius:50%;border:1px solid rgba(246,241,232,.16);pointer-events:none;z-index:0}
+/* 铜版颗粒走独立一层，不参与 background 列表：多层叠加时 Chrome 会在瓦片缝上留光带 */
+.deck::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--gh-plate),var(--gh-grain);
+  background-size:cover,480px 480px;
+  background-position:center,0 0;
+  background-repeat:no-repeat,repeat;
+  /* 墨只长在四角（图里已收），页面中心保持纯黑 */
+  -webkit-mask-image:radial-gradient(130% 100% at 50% 50%,rgba(0,0,0,.42) 0 46%,#000 84%);
+  mask-image:radial-gradient(130% 100% at 50% 50%,rgba(0,0,0,.42) 0 46%,#000 84%)}
+.slide{padding:80px 104px}
+
+h1.title,h2.title,.h1,.h2,h3,.h3,h4,.h4{font-family:var(--font-display);color:var(--text-1)}
+h1.title,.h1{font-weight:700;line-height:1.06}
+h2.title,.h2{font-weight:700;line-height:1.08}
+.lede{color:var(--text-2);font-weight:500}
+.kicker,.eyebrow{font-family:var(--font-mono);font-weight:700;color:var(--accent);letter-spacing:.12em}
+
+
+/* 封面：右侧贴一块 MLI 隔热箔（撕边朝内，与标题对望），等高线仍压在它上面 */
+/* 封面：右下压一块铜版等高线板。环形山只画成等高圈与排线，不贴任何月面照片——
+   2026-11-26 用户否决具象月球：线可以暗示地形，图不能假装成一颗球。 */
+.slide[data-style="cover"]::after{
+  content:"";position:absolute;right:-320px;bottom:-350px;width:980px;height:980px;
+  pointer-events:none;z-index:0;
+  background-image:
+    repeating-radial-gradient(circle at 62% 66%,
+      rgba(246,241,232,0) 0 39px,
+      rgba(246,241,232,.28) 39px 40px,
+      rgba(0,0,0,0) 40px 86px),
+    repeating-linear-gradient(104deg,
+      rgba(246,241,232,.065) 0 1px,
+      rgba(0,0,0,0) 1px 11px);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 34%,rgba(0,0,0,.55) 58%,transparent 76%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 0 34%,rgba(0,0,0,.55) 58%,transparent 76%);
+}
+
+/* 黑玻璃卡：硬顶线 + 近黑玻璃身 + 外暗环。棱镜只在边缘，最多 1px */
+.card{
+  position:relative;
+  /* 顶边先压一条 1px 全光谱，再是黑玻璃本体：颜色只在边上，不铺成面 */
+  background-image:
+    linear-gradient(90deg,#ff6f91,#ffb968 20%,#f4ef8f 38%,#7fe4bd 56%,#6cc8ff 74%,#a98bff 100%),
+    linear-gradient(180deg,rgba(255,255,255,.16) 0 1px,rgba(255,255,255,.05) 2px,rgba(7,11,17,.86) 38%,rgba(4,7,11,.92) 100%);
+  background-size:100% 1px,auto;
+  background-repeat:no-repeat,repeat;
+  border:1px solid rgba(226,244,255,.22);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(255,255,255,.10),
+    0 0 0 1px rgba(0,0,0,.65),
+    0 24px 60px rgba(0,0,0,.55);
+  backdrop-filter:blur(16px) saturate(125%);
+  -webkit-backdrop-filter:blur(16px) saturate(125%);
+}
+.card-soft{
+  background:linear-gradient(180deg,rgba(255,134,216,.18) 0 1px,rgba(255,255,255,.04) 2px,rgba(20,8,18,.88) 40%,rgba(10,5,12,.92) 100%);
+  border-color:rgba(255,134,216,.34);
+}
+.card-outline{
+  background:linear-gradient(180deg,rgba(255,255,255,.10) 0 1px,rgba(255,255,255,.03) 2px,rgba(255,255,255,.015) 100%);
+  border-color:rgba(226,244,255,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(0,0,0,.55);
+}
+.card-accent{
+  border-top:3px solid var(--accent-3);
+  background:linear-gradient(180deg,rgba(255,212,121,.10) 0,rgba(8,7,5,.90) 45%,rgba(5,5,4,.94) 100%);
+}
+.card-hover:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 0 0 1px rgba(120,170,255,.30),0 30px 70px rgba(0,0,0,.62)}
+
+/* 玻璃大板：硬水线 16px、顶亮底反光；暗底玻璃不靠奶白渐变，靠黑白反差 */
+.glass{
+  position:relative;
+  border-radius:var(--radius-lg);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.18) 15px,rgba(255,255,255,.05) 16px,rgba(255,255,255,.03) calc(100% - 22px),rgba(255,255,255,.10) calc(100% - 8px),rgba(255,255,255,.20) 100%),
+    linear-gradient(180deg,rgba(10,16,24,.82),rgba(4,7,11,.92));
+  border:1px solid rgba(226,244,255,.30);
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.60),
+    inset 0 1px 0 rgba(255,255,255,.70),
+    inset 0 -1px 0 rgba(255,255,255,.28);
+  backdrop-filter:blur(24px) saturate(130%);
+  -webkit-backdrop-filter:blur(24px) saturate(130%);
+}
+
+/* 按钮：黑玻璃胶囊 + 棱镜 1px 边。高光是硬水线，不做柔光 */
+.pill,.pill-accent,.pill-good{
+  position:relative;padding:10px 20px 14px;border-radius:999px;
+  font-family:var(--font-sans);font-weight:700;font-size:var(--t-cap);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.50),inset 0 -2px 0 rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.45);
+}
+.pill::before,.pill-accent::before,.pill-good::before{
+  content:"";position:absolute;left:7%;right:7%;top:3px;height:calc(50% - 4px);
+  border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.40) 0%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 100%);
+}
+.pill::after,.pill-accent::after,.pill-good::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from 200deg,#bfe0ff,#4a8ae8 30%,#e8b15c 66%,#fff 86%,#bfe0ff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.pill{color:var(--text-1);background:linear-gradient(180deg,rgba(255,255,255,.12) 0 12px,rgba(20,28,38,.92) 13px,rgba(6,9,14,.96) 100%);border:1px solid rgba(226,244,255,.10);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 24px rgba(90,150,255,.16),0 0 44px rgba(232,177,92,.10)}
+.pill-accent{color:var(--accent-ink);background:linear-gradient(180deg,#d8e8ff 0,#d8e8ff 10px,#8fb6f4 13px,#4a8ae8 46%,#2158c0 78%,#123a92 100%);border:1px solid rgba(120,170,255,.55)}
+.pill-good{color:#2a1c03;background:linear-gradient(180deg,#fff6e0 0,#fff6e0 10px,#ffe0a8 13px,#f2c47d 50%,#b4823c 100%);border:1px solid rgba(232,177,92,.42)}
+
+.divider{background:var(--metal-ramp);opacity:.7}
+.divider-accent{background:linear-gradient(90deg,rgba(120,170,255,.78),rgba(232,177,92,.55) 58%,rgba(238,246,255,.55))}
+.progress-bar > span{background:linear-gradient(180deg,#cfe3ff 0%,#4a8ae8 55%,#1b4aa8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.80),0 0 0 1px rgba(120,170,255,.30)}
+.deck-header,.deck-footer{color:var(--metal-2);border-color:var(--border)}
+.img-frame{border:1px solid rgba(226,244,255,.26);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.quiz-opt{background:rgba(255,255,255,.04);border-color:var(--border);color:var(--text-1)}
+.quiz-opt:hover{border-color:rgba(120,170,255,.55);background:rgba(120,170,255,.07)}
+.quiz-reveal{border-top:3px solid var(--accent);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(4,8,12,.9))}
+.notes-overlay{background:rgba(3,5,8,.92);color:var(--text-1)}
+
+/* 小构件：徽标/锚点/进度条，暗底上的棱镜边只留一条 */
+.tag-chip{background:var(--accent-2);color:#2a061c;box-shadow:0 3px 10px rgba(255,134,216,.25)}
+.cp-alert{background:var(--accent-3);box-shadow:0 3px 10px rgba(255,212,121,.25)}
+.cp-anchor{color:var(--accent);border-bottom:1px solid rgba(120,170,255,.45)}
+.cp-progress{background:rgba(255,255,255,.10)}
+.cp-progress span{background:linear-gradient(90deg,#9fd0ff,#4a8ae8 60%,#1b4aa8)}
+.cp-btn-2{background:rgba(255,255,255,.05);border:1px solid rgba(226,244,255,.26);color:var(--text-1)}
+
+/* 新生绿三处落点（总面积 ≤2%）：
+   ① 嫩芽标记：一枚实心小胶囊，写「新生 / 已发芽」这类人事，不写状态、不做成功色
+   ② 章节细线：1px，两端淡出，只在讲「植物 / 土壤 / 未来」的那一段用
+   ③ 卡面：把卡顶那条光谱换成一条绿线——这张卡本身就是全页唯一的活物 */
+.tag-sprout{display:inline-block;padding:4px 12px 6px;border-radius:999px;
+  font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.04em;
+  background:var(--accent-4);color:var(--accent-4-ink);
+  box-shadow:0 3px 12px rgba(43,176,106,.26),inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(4,34,15,.18)}
+.divider-sprout{background:linear-gradient(90deg,rgba(43,176,106,0) 0%,rgba(43,176,106,.85) 18%,rgba(43,176,106,.85) 62%,rgba(43,176,106,0) 100%)}
+.card-sprout{
+  background:linear-gradient(180deg,rgba(43,176,106,.16) 0 1px,rgba(43,176,106,.06) 2px,rgba(255,255,255,.03) 3px,rgba(7,12,9,.90) 42%,rgba(4,7,5,.94) 100%);
+  border-color:rgba(43,176,106,.45);
+  box-shadow:inset 0 1px 0 rgba(43,176,106,.85),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.65),0 24px 60px rgba(0,0,0,.55)}
+.card-sprout .lede,.card-sprout p{color:var(--text-2)}
+
+/* 三列卡：库里的底边是 3px 实心 accent，暗底上会变成一条荧光下划线；收到 1px 硬边 + 黑玻璃身 */
+.cols3 .c3{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.16) 0 1px,rgba(206,226,255,.07) 2px,rgba(24,38,50,.55) 38%,rgba(9,14,20,.72) 100%);border:1px solid rgba(226,244,255,.26);border-left:1px solid rgba(120,170,255,.30);border-bottom:1px solid rgba(236,248,255,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 24px rgba(120,180,255,.06),0 22px 48px rgba(0,0,0,.48)}
+.cols3 .c3::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,#ff6f91,#ffb968 20%,#f4ef8f 38%,#7fe4bd 56%,#6cc8ff 74%,#a98bff 100%)}
+.cols3 .c3::after{content:"";position:absolute;left:0;right:0;top:0;height:52%;pointer-events:none;background:linear-gradient(166deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 44%,rgba(255,255,255,0) 76%)}
+.cols3 .c3 p{color:var(--text-2)}
+
+
+/* ============ 材质样片（纹理板 / A 出口直接取用） ============
+   两张纹理都以独立类暴露：铜版颗粒是 480px 平铺，月面图是 cover。
+   ⛔ 颗粒别塞回 .deck 的 background-image 列表（会出瓦片光带，见 1.2.7x 排查）。
+*/
+.gh-grain{
+  background-color:var(--bg);
+  background-image:var(--gh-grain);
+  background-size:480px 480px;
+  background-repeat:repeat;
+}
+/* 收束页的整字彩虹与水线渐变在本作不成立：颜色只允许出现在 1px 边上，
+   md2deck 自动生成的「谢谢」若不拦，会把一整页变成光谱。这里就地压回实色。*/
+.gradient-text{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:var(--text-1);color:var(--text-1)}
+
+.gh-etch{
+  background-color:var(--bg);
+  background-image:
+    repeating-radial-gradient(circle at 64% 68%,rgba(246,241,232,0) 0 8px,rgba(246,241,232,.32) 8px 9px,rgba(0,0,0,0) 9px 19px),
+    repeating-linear-gradient(104deg,rgba(246,241,232,.08) 0 1px,rgba(0,0,0,0) 1px 4px);
+}
+
+/* ==== 预览板材质样片：四件机制真材质（预览页 gh-* 共用，勿在生成器里复制一份） ==== */
+.gh-plate{background-color:#05060a;
+  background-image:repeating-linear-gradient(38deg,rgba(246,241,232,.42) 0 1px,rgba(0,0,0,0) 1px 4px),
+    repeating-linear-gradient(-38deg,rgba(246,241,232,.42) 0 1px,rgba(0,0,0,0) 1px 4px);
+  background-size:62% 62%,62% 62%;background-position:14% 16%,86% 84%;background-repeat:no-repeat}
+.gh-grain{background-color:#080a0f;background-image:var(--gh-grain),radial-gradient(rgba(255,255,255,.16) .5px,rgba(0,0,0,0) .7px);background-size:96px 96px,3px 3px}
+.gh-reseau{background-image:var(--gh-reseau);background-size:96px 96px;background-color:#05060a}
+.gh-contour{background-color:#05060a;background-image:repeating-radial-gradient(circle at 62% 66%,
+  rgba(246,241,232,0) 0 5px,rgba(246,241,232,.34) 5px 6px,rgba(0,0,0,0) 6px 12px)}
+.gh-metal{background:var(--metal-ramp)}
+.gh-glass{background:
+  radial-gradient(circle at 34% 26%,rgba(210,232,255,.42),transparent 46%),
+  linear-gradient(150deg,rgba(120,170,255,.30),rgba(10,32,96,.55) 58%,rgba(232,177,92,.16));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.50),inset 0 -2px 0 rgba(120,170,255,.34),0 0 0 1px rgba(198,222,255,.25)}
+.gh-spectrum{background-color:#05060a;
+  background-image:linear-gradient(100deg,#ff6f91,#ffb968,#f4ef8f,#7fe4bd,#6cc8ff,#a98bff);
+  background-size:100% 34%;background-position:center;background-repeat:no-repeat}
+.gh-ink{background:#05060a;box-shadow:inset 0 0 0 1px rgba(231,234,237,.28)}
+/* 新生绿 · 地芽：黑盘里只长一道绿弧（月平线）和一粒芽。⛔ 绿不铺满整枚样片 */
+.gh-sprout{background-color:#05060a;background-image:
+  /* 芽：一粒带高光的绿点，悬在地平线之上 */
+  radial-gradient(circle at 50% 60%,#dcffea 0 2.2%,rgba(43,176,106,.95) 3.0% 4.2%,rgba(5,6,10,0) 5.2%),
+  /* 地平线：1 条约 1px 的硬绿弧，不带厚度、不带雾 */
+  radial-gradient(circle at 50% 138%,rgba(43,176,106,0) 0 44.6%,rgba(43,176,106,1) 44.9% 45.5%,rgba(5,6,10,0) 46.1%),
+  /* 芽上的一点绿空气：只在地平线以上，不往下铺 */
+  radial-gradient(circle at 50% 96%,rgba(43,176,106,.12),rgba(5,6,10,0) 34%)}

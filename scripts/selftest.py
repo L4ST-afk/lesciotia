@@ -6,6 +6,7 @@
 import json
 import os
 import py_compile
+import re
 import shutil
 import subprocess
 import sys
@@ -771,9 +772,16 @@ def main():
     # 装得下闸（2026-11-23 加）：17 族都得装得下；故意做一页字掉出画布的，必须红。
     fit_gate = os.path.join(HERE, 'check-fit.py')
     if os.path.isfile(fit_gate):
-        r = subprocess.run([sys.executable, fit_gate], capture_output=True, text=True, timeout=600)
-        if r.returncode != 0:
-            print('FAIL 装得下闸不过：%s' % (r.stdout.strip()[-400:]))
+        r = subprocess.run([sys.executable, fit_gate], capture_output=True, text=True, timeout=900)
+        if r.returncode == 3:
+            # 环境类（Chrome 两次无回话）：⛔ 不记判据红，但也不许当通过——单独出声
+            print('⚠ 装得下闸没量到（环境类）：%s' % (r.stdout.strip()[-300:] or '（无输出）'))
+            ok = False
+        elif r.returncode != 0:
+            # 失败消息必须带得出东西（2026-11-27）：原来这里只印 stdout 尾 400 字，
+            # 闸一旦抛异常（stdout 空）就只剩「装得下闸不过：」后面 0 字，等于没报。
+            why = (r.stdout.strip() or r.stderr.strip() or '（stdout 与 stderr 都为空）')
+            print('FAIL 装得下闸不过（exit=%s）：%s' % (r.returncode, why[-500:]))
             ok = False
         probe = os.path.join(os.path.dirname(HERE), 'assets', 'layouts', '_fitprobe.html')
         try:
@@ -787,9 +795,15 @@ def main():
             body += '</section></div></body></html>'
             with open(probe, 'w', encoding='utf-8') as fh:
                 fh.write(body)
-            r = subprocess.run([sys.executable, fit_gate, probe], capture_output=True, text=True, timeout=120)
-            if r.returncode == 0 or 'F1' not in r.stdout:
-                print('FAIL 装得下闸没拦住溢出的页：%s' % r.stdout.strip()[:300])
+            try:
+                r = subprocess.run([sys.executable, fit_gate, probe], capture_output=True, text=True, timeout=420)
+            except subprocess.TimeoutExpired:
+                print('FAIL 装得下闸负例没跑完（探针页 420 s 未回话，环境类）')
+                ok = False
+                r = None
+            if r is not None and (r.returncode == 0 or 'F1' not in r.stdout):
+                print('FAIL 装得下闸没拦住溢出的页：%s'
+                      % ((r.stdout.strip() or r.stderr.strip() or '（无输出，exit=%s）' % r.returncode)[:300]))
                 ok = False
             else:
                 print('PASS 装得下闸：17 族都装得下、溢出页必红')
@@ -818,13 +832,108 @@ def main():
                 _sh.copyfile(backup, victim)
                 os.remove(backup)
 
+    # 降级声明闸（2026-11-26 加）：每式都得声明「C 导不出时退成哪几页」，三种坏法各一条负例，
+    # 再真跑一次导出，确认降级会打印、会进 manifest 的六字段。
+    if os.path.isfile(os.path.join(HERE, 'check-layouts.py')):
+        import json as _j8
+        import shutil as _s8
+        famp = os.path.join(os.path.dirname(HERE), 'assets', 'layouts', '_families.json')
+        bakp = famp + '.l8bak'
+        lay8 = os.path.join(HERE, 'check-layouts.py')
+
+        def l8_red(mutate, needle, label):
+            """改一处归并表 → 闸必须红且点了名；无论结果如何都把原文件还原。"""
+            with open(famp, encoding='utf-8') as fh:
+                d = _j8.load(fh)
+            mutate(d)
+            with open(famp, 'w', encoding='utf-8') as fh:
+                _j8.dump(d, fh, ensure_ascii=False, indent=2)
+            try:
+                rr = subprocess.run([sys.executable, lay8], capture_output=True, text=True, timeout=60)
+                return (rr.returncode != 0 and needle in (rr.stdout + rr.stderr)), label
+            finally:
+                _s8.copyfile(bakp, famp)
+
+        def drop_one(d):
+            d['families']['cover']['c_fallback']['by_style'].pop('cover', None)
+
+        def bad_target(d):
+            d['families']['text']['c_fallback']['by_style']['text']['to'] = ['no-such-page']
+
+        def empty_target(d):
+            d['families']['end']['c_fallback']['by_style']['end']['to'] = []
+
+        try:
+            _s8.copyfile(famp, bakp)
+            l8_bad = []
+            for mutate, needle, label in ((drop_one, 'L8 cover', '缺声明'),
+                                          (bad_target, 'L8 text/text', '目标越界'),
+                                          (empty_target, 'L8 end/end', '空数组')):
+                good, _lab = l8_red(mutate, needle, label)
+                if not good:
+                    l8_bad.append(label)
+            if l8_bad:
+                print('FAIL 降级声明闸没拦住：%s' % '／'.join(l8_bad))
+                ok = False
+            else:
+                print('PASS 降级声明闸 L8：缺声明／目标越界／空数组三种都必红')
+        finally:
+            if os.path.exists(bakp):
+                _s8.copyfile(bakp, famp)
+                os.remove(bakp)
+
+        # 真降级：三式强行走 C，必须打印 ↓ 且 manifest.degradations 六字段齐
+        import tempfile as _tf8
+        with _tf8.TemporaryDirectory() as td8:
+            spec8 = os.path.join(td8, 'degrade.json')
+            with open(spec8, 'w', encoding='utf-8') as fh:
+                _j8.dump({'slides': [
+                    {'type': 'cover', 'title': '降级实测', 'subtitle': '三式强行走 C 出口'},
+                    {'type': 'section', 'title': '第一章 · 出处',
+                     'lede': '这一章交代这套梁架从哪来，为什么是十七族。'},
+                    {'type': 'data-todo', 'title': '待办',
+                     'items': ['对账三处字宽常量与实测值的差', '补图注里缺失的出处页码']},
+                    {'type': 'quiz-reveal', 'title': '揭晓',
+                     'items': ['答案是第二式，因为它保留了两栏骨架。']},
+                ]}, fh, ensure_ascii=False)
+            rr = subprocess.run([sys.executable, os.path.join(HERE, 'export-pptx.py'), spec8,
+                                 '-o', os.path.join(td8, 'degrade.pptx'), '--theme', 'century-sq',
+                                 '--allow-prose', '--json'], capture_output=True, text=True, timeout=180)
+            got8 = None
+            for line in (rr.stdout or '').splitlines():
+                if line.strip().startswith('{'):
+                    try:
+                        got8 = _j8.loads(line)
+                    except ValueError:
+                        pass
+            six = {'出口', '对象', '丢失项', '原因', '替代物', '版本'}
+            degs = (got8 or {}).get('degradations') or []
+            if rr.returncode != 0:
+                print('FAIL 降级导出跑不通：%s' % ((rr.stderr or rr.stdout).strip()[-300:]))
+                ok = False
+            elif len(degs) != 3:
+                print('FAIL 降级导出没记满三条（实得 %d）' % len(degs))
+                ok = False
+            elif not all(six <= set(x) for x in degs):
+                print('FAIL 降级声明六字段不齐：%s' % degs)
+                ok = False
+            elif not all(x['替代物'] and x['版本'] and x['丢失项'] for x in degs):
+                print('FAIL 降级声明有空字段：%s' % degs)
+                ok = False
+            elif '↓' not in (rr.stdout or ''):
+                print('FAIL 降级没打印到航海日志（人看不见＝静默降级）')
+                ok = False
+            else:
+                print('PASS 降级：三式强行走 C、打印 ↓、manifest 六字段齐（%s）'
+                      % '／'.join(x['替代物'] for x in degs))
+
     # 符号链接闸（2026-11-20 加）：库内任何符号链接都等于「只在你这台机器上能用」。
     # 实测教训：themes/upstream 曾是链接指向 ../html-ppt-skill/assets/themes，本机跑得通，
     # 单独打包后链接即断，36 个版式全取不到主题，build-deck.py 直接失败。
     root = os.path.dirname(HERE)
     links = []
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git", "node_modules")]
+        dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git", "node_modules", ".venv")]
         for name in dirnames + filenames:
             fp = os.path.join(dirpath, name)
             if os.path.islink(fp):
@@ -833,6 +942,140 @@ def main():
         print("FAIL 库内有符号链接 %d 个（打包分发后会断链）：%s"
               % (len(links), ", ".join(links[:6])))
         ok = False
+
+    # 断行真值源（2026-11-26，吸纳清单 P0-1）：metrics.json 必须与字体实测一致、
+    # 生成脚本必须幂等、三个出口脚本不许再手抄刻度。
+    metrics_gate = os.path.join(HERE, "measure-metrics.py")
+    metrics_path = os.path.join(os.path.dirname(HERE), "assets", "metrics.json")
+    if os.path.isfile(metrics_gate):
+        r1 = subprocess.run([sys.executable, metrics_gate, "--json"], capture_output=True,
+                            text=True, timeout=120)
+        r2 = subprocess.run([sys.executable, metrics_gate, "--json"], capture_output=True,
+                            text=True, timeout=120)
+        if r1.returncode != 0 or r2.returncode != 0:
+            print("FAIL 量字宽跑不起来：%s" % (r1.stderr.strip()[:200] or r2.stderr.strip()[:200]))
+            ok = False
+        elif r1.stdout != r2.stdout:
+            print("FAIL metrics.json 生成不幂等：连跑两次字节不同")
+            ok = False
+        else:
+            try:
+                m = json.loads(r1.stdout)
+            except Exception as e:
+                print("FAIL metrics.json 不是合法 JSON：%s" % e)
+                ok = False
+                m = {}
+            need = ("PX_PER_IN", "adv_cjk", "adv_latin_ratio", "adv_mono_ratio", "fonts")
+            lack = [k for k in need if k not in m]
+            disk = os.path.isfile(metrics_path)
+            if lack:
+                print("FAIL metrics.json 缺字段 %s" % ", ".join(lack))
+                ok = False
+            elif not disk:
+                print("FAIL 缺 assets/metrics.json：跑 scripts/measure-metrics.py")
+                ok = False
+            else:
+                r = subprocess.run([sys.executable, metrics_gate, "--check"],
+                                   capture_output=True, text=True, timeout=120)
+                if r.returncode != 0:
+                    print("FAIL metrics.json 与字体实测不符：%s" % r.stderr.strip()[:200])
+                    ok = False
+                else:
+                    print("PASS 断行真值源：metrics.json 幂等、字段齐、与字体实测一致")
+
+    # 出口侧不许再手抄刻度：三个脚本 + 模板（模板只许声明真值来源）
+    copied = []
+    for name in ("export-pptx.py", "pptx-to-html.py", "wash_bridge.py"):
+        fp = os.path.join(HERE, name)
+        if not os.path.isfile(fp):
+            continue
+        with open(fp, encoding="utf-8") as fh:
+            for i, line in enumerate(fh, 1):
+                # 只认「赋值/魔数」两种形态：注释里提到旧值不算手抄
+                if re.search(r"PX_PER_IN\s*=\s*120", line):
+                    copied.append("%s:%d" % (name, i))
+                elif re.search(r"\*\s*0\.55\b|/\s*72\.0\s*\*\s*0\.6\b", line):
+                    copied.append("%s:%d 仍是字宽魔数" % (name, i))
+    # 18.3px 这类「11pt 一字宽」换算往哪都能抄：py 与 html 一起查
+    for name in ("preview-template.html", "export-pptx.py", "pptx-to-html.py", "wash_bridge.py"):
+        fp = os.path.join(HERE, name)
+        if os.path.isfile(fp):
+            with open(fp, encoding="utf-8") as fh:
+                if "18.3px" in fh.read():
+                    copied.append("%s 出现手抄 18.3px" % name)
+    if copied:
+        print("FAIL 出口脚本仍手抄刻度：%s" % ", ".join(copied[:4]))
+        ok = False
+    else:
+        print("PASS 出口脚本共读 metrics.json：没有第二份手抄刻度")
+
+    # B 出口真读：gen-theme-preview.py 出片时把 metrics.json 注入模板占位块。
+    # 只声明来源不算接入 —— 这里必须看到注入块里有真数据、且占位没残留。
+    gen = os.path.join(HERE, "gen-theme-preview.py")
+    tpl = os.path.join(HERE, "preview-template.html")
+    if os.path.isfile(gen) and os.path.isfile(tpl):
+        with open(tpl, encoding="utf-8") as fh:
+            tpl_text = fh.read()
+        if "__LESCIO_METRICS_JSON__" not in tpl_text:
+            print("FAIL 预览模板缺 metrics 占位块：B 出口没接真值源")
+            ok = False
+        else:
+            themes = os.path.join(os.path.dirname(HERE), "assets", "themes")
+            name = None
+            if os.path.isdir(themes):
+                css = sorted(f for f in os.listdir(themes) if f.endswith(".css"))
+                name = css[0][:-4] if css else None
+            if name:
+                out = os.path.join(tempfile.gettempdir(), "lescio-preview-metrics.html")
+                r = subprocess.run([sys.executable, gen, name, "冒烟", "Smoke", out],
+                                   capture_output=True, text=True, timeout=240)
+                if r.returncode != 0 or not os.path.isfile(out):
+                    print("FAIL 预览出片失败：%s" % (r.stderr or r.stdout)[-200:])
+                    ok = False
+                else:
+                    with open(out, encoding="utf-8") as fh:
+                        page = fh.read()
+                    if "__LESCIO_METRICS_JSON__" in page:
+                        print("FAIL 预览页占位未被替换：metrics.json 没注入")
+                        ok = False
+                    elif '"adv_cjk"' not in page:
+                        print("FAIL 预览页注入块里没有 adv_cjk：注的是空壳")
+                        ok = False
+                    else:
+                        print("PASS B 出口接入：预览页注入 metrics.json（adv_cjk 在场）")
+                    os.remove(out)
+
+    # 字宽闸负例：把任一 adv_cjk 改 +1，check-fonts 必须红（F9b）
+    font_gate = os.path.join(HERE, "check-fonts.py")
+    if os.path.isfile(font_gate) and os.path.isfile(metrics_path):
+        backup = metrics_path + ".f9bak"
+        try:
+            shutil.copyfile(metrics_path, backup)
+            with open(metrics_path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            bumped = False
+            for rec in (data.get("fonts") or {}).values():
+                if isinstance(rec, dict) and rec.get("adv_cjk") is not None:
+                    rec["adv_cjk"] = round(float(rec["adv_cjk"]) + 1, 6)
+                    bumped = True
+                    break
+            if not bumped:
+                print("FAIL 字宽闸负例没做出来：metrics.fonts 里没有 adv_cjk 可比")
+                ok = False
+            else:
+                with open(metrics_path, "w", encoding="utf-8") as fh:
+                    json.dump(data, fh, ensure_ascii=False, indent=2, sort_keys=True)
+                r = subprocess.run([sys.executable, font_gate], capture_output=True,
+                                   text=True, timeout=120)
+                if r.returncode == 0 or "F9" not in (r.stdout + r.stderr):
+                    print("FAIL 字宽闸没拦住手改 adv_cjk +1：%s" % (r.stdout.strip()[-200:]))
+                    ok = False
+                else:
+                    print("PASS 字宽闸 F9：adv_cjk 被改 +1 必红")
+        finally:
+            if os.path.exists(backup):
+                shutil.copyfile(backup, metrics_path)
+                os.remove(backup)
 
     print("PASS 冒烟自检" if ok else "FAIL 冒烟自检")
     return 0 if ok else 1

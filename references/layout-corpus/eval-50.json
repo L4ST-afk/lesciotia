@@ -1,0 +1,2055 @@
+{
+ "source": "bvb6417/ppt-studio（结构事实，未复制表达）",
+ "fetched": "2026-11-26",
+ "n": 50,
+ "layouts": [
+  {
+   "id": "L01",
+   "name": "achievements",
+   "module": "layouts_ac.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "stats",
+     "type": "kpi"
+    },
+    {
+     "name": "images",
+     "type": "media"
+    },
+    {
+     "name": "headline",
+     "type": "text"
+    },
+    {
+     "name": "captions",
+     "type": "list"
+    }
+   ],
+   "media_ratio": "1:3",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "conclusion",
+    "figure",
+    "stat",
+    "statement"
+   ],
+   "depth": 4,
+   "variants": null,
+   "signature": [
+    "kpi",
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "data",
+   "expect_style": "data-stat",
+   "doc": "成果/进度: headline (centered ▪▪▪ line), a row of images (papers/certificates) with red stat n"
+  },
+  {
+   "id": "L02",
+   "name": "agenda",
+   "module": "layouts.py",
+   "n_slots": 3,
+   "slots": [
+    {
+     "name": "items",
+     "type": "list"
+    },
+    {
+     "name": "descs",
+     "type": "list"
+    },
+    {
+     "name": "image",
+     "type": "media"
+    }
+   ],
+   "media_ratio": "1:2",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": false,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list",
+    "media"
+   ],
+   "expect_family": "toc",
+   "expect_style": "toc",
+   "doc": "Table of contents. items default = deck sections. descs: optional one-line description per"
+  },
+  {
+   "id": "L03",
+   "name": "architecture",
+   "module": "layouts_rs.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "tiers",
+     "type": "list"
+    },
+    {
+     "name": "sides",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:4",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "vlabel"
+   ],
+   "depth": 1,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "diagram",
+   "expect_style": "arch",
+   "doc": "分层架构图: tiers top→bottom, each = vertical label tab (solid primary) + pale row"
+  },
+  {
+   "id": "L04",
+   "name": "awards",
+   "module": "layouts_pro.py",
+   "n_slots": 6,
+   "slots": [
+    {
+     "name": "columns",
+     "type": "table"
+    },
+    {
+     "name": "rows",
+     "type": "table"
+    },
+    {
+     "name": "banner",
+     "type": "text"
+    },
+    {
+     "name": "certificates",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "2:4",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "conclusion"
+   ],
+   "depth": 1,
+   "variants": null,
+   "signature": [
+    "list",
+    "table",
+    "text"
+   ],
+   "expect_family": "data",
+   "expect_style": "data-table",
+   "doc": "科研团队获奖 (重点研发): navy banner ('获得国家奖共[[12]]项，其中第一完成单位[[8]]项' — [[..]] in yellow), award"
+  },
+  {
+   "id": "L05",
+   "name": "band",
+   "module": "layouts2.py",
+   "n_slots": 2,
+   "slots": [
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "items",
+     "type": "list"
+    }
+   ],
+   "media_ratio": "0:2",
+   "has_conclusion": false,
+   "has_number": false,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "text",
+   "expect_style": "text-band",
+   "doc": "'拦腰型' layout: a full-width colored band states the core idea, 2-4 supporting blocks below."
+  },
+  {
+   "id": "L06",
+   "name": "band_cards",
+   "module": "layouts_rs.py",
+   "n_slots": 8,
+   "slots": [
+    {
+     "name": "cards",
+     "type": "list"
+    },
+    {
+     "name": "headline",
+     "type": "text"
+    },
+    {
+     "name": "text",
+     "type": "text"
+    },
+    {
+     "name": "kpis",
+     "type": "kpi"
+    },
+    {
+     "name": "pills",
+     "type": "list"
+    },
+    {
+     "name": "image",
+     "type": "media"
+    },
+    {
+     "name": "caption",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:7",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "card_box",
+    "card_title",
+    "pic_box",
+    "tag"
+   ],
+   "depth": 4,
+   "variants": null,
+   "signature": [
+    "kpi",
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "image-set",
+   "expect_style": "image-band",
+   "doc": "拦腰式: a full-width colored band carries the 总 (headline + 1–3 lines of text,",
+   "recheck": "若 image-set 分出「图带骑压」细式（rule 能认 440 高图带＋压带结论行）即改回自证",
+   "override": {
+    "prev": "data/data-stat",
+    "reason": "图带压卡：图带 440 + 结论行压带内 + 白卡骑压；本库 image-set 有 .ride，但金标取 image-band 更贴"
+   }
+  },
+  {
+   "id": "L07",
+   "name": "bands",
+   "module": "layouts_rs.py",
+   "n_slots": 3,
+   "slots": [
+    {
+     "name": "bands",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:3",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list"
+   ],
+   "depth": 1,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "text",
+   "expect_style": "text-band",
+   "doc": "横向色带 (国内外研究现状): 2–3 full-width bands stacked vertically; each = a big faded serif word at "
+  },
+  {
+   "id": "L08",
+   "name": "bullets",
+   "module": "layouts.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "points",
+     "type": "list"
+    },
+    {
+     "name": "image",
+     "type": "media"
+    },
+    {
+     "name": "lead",
+     "type": "text"
+    },
+    {
+     "name": "image_caption",
+     "type": "media"
+    }
+   ],
+   "media_ratio": "2:2",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "text",
+   "expect_style": "text",
+   "doc": "Key points list. points: list[str] ('**加粗小标题**：说明' recommended) or dicts {'text','icon'}.",
+   "recheck": "若 rule 加入「侧图为辅 ⇒ 不计入图族」的主次判据后重看",
+   "override": {
+    "prev": "image-set/image-set",
+    "reason": "要点为主、侧图为辅；规则看到侧图就判图族，金标仍按要点归 text"
+   }
+  },
+  {
+   "id": "L09",
+   "name": "cards",
+   "module": "layouts.py",
+   "n_slots": 2,
+   "slots": [
+    {
+     "name": "items",
+     "type": "list"
+    },
+    {
+     "name": "summary",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:2",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": "icon_top",
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "text",
+   "expect_style": "text",
+   "doc": "2-6 parallel points as cards. items: [{'icon': 'droplet'|'水', 'title': '...', 'text': '..."
+  },
+  {
+   "id": "L10",
+   "name": "chart_page",
+   "module": "layouts2.py",
+   "n_slots": 6,
+   "slots": [
+    {
+     "name": "chart",
+     "type": "chart"
+    },
+    {
+     "name": "points",
+     "type": "list"
+    },
+    {
+     "name": "kpis",
+     "type": "kpi"
+    },
+    {
+     "name": "chart_title",
+     "type": "text"
+    },
+    {
+     "name": "unit",
+     "type": "text"
+    },
+    {
+     "name": "summary",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:5",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "chart",
+    "kpi",
+    "list",
+    "text"
+   ],
+   "expect_family": "charts",
+   "expect_style": "chart-axis",
+   "doc": "Chart + key findings. chart: dict(kind='column'|'bar'|'line'|'area'|'pie'|'donut'|'stacked"
+  },
+  {
+   "id": "L11",
+   "name": "columns",
+   "module": "layouts_ac.py",
+   "n_slots": 2,
+   "slots": [
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:2",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list",
+    "axis",
+    "block_arrow",
+    "conclusion",
+    "header_shape",
+    "ribbon",
+    "statement",
+    "tag"
+   ],
+   "depth": 8,
+   "variants": null,
+   "signature": [
+    "text"
+   ],
+   "expect_family": "data",
+   "expect_style": "data-panels",
+   "doc": "'卡脖子问题' layout: statement + N navy header boxes, each over a light card (centered navy sub",
+   "why": "statement 下并列 N 栏（每栏小标题＋浅卡）；只抽到 statement/conclusion 两槽，判据落在版式名与「每栏自带标题」的骨架事实上"
+  },
+  {
+   "id": "L12",
+   "name": "compare",
+   "module": "layouts2.py",
+   "n_slots": 5,
+   "slots": [
+    {
+     "name": "left",
+     "type": "text"
+    },
+    {
+     "name": "right",
+     "type": "text"
+    },
+    {
+     "name": "rows",
+     "type": "table"
+    },
+    {
+     "name": "highlight",
+     "type": "text"
+    },
+    {
+     "name": "summary",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:4",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": "cards",
+   "signature": [
+    "table",
+    "text"
+   ],
+   "expect_family": "compare",
+   "expect_style": "compare",
+   "doc": "Two-way comparison. left/right: {'title','subtitle','points': [...], 'icon'}."
+  },
+  {
+   "id": "L13",
+   "name": "cover",
+   "module": "layouts.py",
+   "n_slots": 1,
+   "slots": [
+    {
+     "name": "image",
+     "type": "media"
+    }
+   ],
+   "media_ratio": "1:0",
+   "has_conclusion": false,
+   "has_number": false,
+   "has_source": false,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "media"
+   ],
+   "expect_family": "cover",
+   "expect_style": "cover",
+   "doc": "Cover page. variant: left | center | split | dark | image (auto by scenario/theme).",
+   "recheck": "若 rule 认出封面结构（单图＋大标题＋无正文）即为自证，删本条",
+   "override": {
+    "prev": "image/image-single",
+    "reason": "封面是结构页，不走图族；规则只看到单图"
+   }
+  },
+  {
+   "id": "L14",
+   "name": "cycle",
+   "module": "layouts_rs.py",
+   "n_slots": 5,
+   "slots": [
+    {
+     "name": "steps",
+     "type": "process"
+    },
+    {
+     "name": "center",
+     "type": "text"
+    },
+    {
+     "name": "center_sub",
+     "type": "text"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:5",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list",
+    "cycle"
+   ],
+   "depth": 2,
+   "variants": null,
+   "signature": [
+    "process",
+    "text"
+   ],
+   "expect_family": "ring",
+   "expect_style": "ring-cycle",
+   "doc": "闭环 / 循环: a ring of N arrow segments (labels along the ring) with a centre"
+  },
+  {
+   "id": "L15",
+   "name": "ending",
+   "module": "layouts.py",
+   "n_slots": 0,
+   "slots": [],
+   "media_ratio": "—",
+   "has_conclusion": false,
+   "has_number": false,
+   "has_source": false,
+   "components": [],
+   "depth": 0,
+   "variants": "thanks",
+   "signature": [
+    "empty"
+   ],
+   "expect_family": "end",
+   "expect_style": "end",
+   "doc": "Closing page. Default variant 'thanks' = just “谢谢” (no English line, no watermark, no info"
+  },
+  {
+   "id": "L16",
+   "name": "figure",
+   "module": "layouts2.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "image",
+     "type": "media"
+    },
+    {
+     "name": "caption",
+     "type": "text"
+    },
+    {
+     "name": "points",
+     "type": "list"
+    },
+    {
+     "name": "fig_no",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:3",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "image",
+   "expect_style": "image-single",
+   "doc": "Scientific figure page: figure kept in original colors on a white card, caption '图x ...' u"
+  },
+  {
+   "id": "L17",
+   "name": "figure_text",
+   "module": "layouts_ac.py",
+   "n_slots": 7,
+   "slots": [
+    {
+     "name": "image",
+     "type": "media"
+    },
+    {
+     "name": "caption",
+     "type": "text"
+    },
+    {
+     "name": "blocks",
+     "type": "list"
+    },
+    {
+     "name": "points",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "header",
+     "type": "table"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "2:5",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list",
+    "conclusion",
+    "figure",
+    "panel",
+    "statement",
+    "tag"
+   ],
+   "depth": 6,
+   "variants": null,
+   "signature": [
+    "list",
+    "media",
+    "table",
+    "text"
+   ],
+   "expect_family": "image",
+   "expect_style": "image-split",
+   "doc": "Figure panel + explanation. blocks: [{'tag': '算法算力', 'title': '...', 'text': '...'}] (chev",
+   "recheck": "若 rule 支持「无 heading 但有 caption/说明块 ⇒ image-split」后重看",
+   "override": {
+    "prev": "image/image-single",
+    "reason": "图占主位、说明分块；规则因无 heading 判单图，金标按图+文并列算 image-split"
+   }
+  },
+  {
+   "id": "L18",
+   "name": "framework",
+   "module": "layouts_pro.py",
+   "n_slots": 11,
+   "slots": [
+    {
+     "name": "center",
+     "type": "text"
+    },
+    {
+     "name": "ring",
+     "type": "text"
+    },
+    {
+     "name": "accents",
+     "type": "list"
+    },
+    {
+     "name": "arcs",
+     "type": "list"
+    },
+    {
+     "name": "left",
+     "type": "text"
+    },
+    {
+     "name": "right",
+     "type": "text"
+    },
+    {
+     "name": "banner",
+     "type": "text"
+    },
+    {
+     "name": "palette",
+     "type": "text"
+    },
+    {
+     "name": "highlight",
+     "type": "text"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:11",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "ring",
+   "expect_style": "ring-map",
+   "doc": "科研架构图 (hub, 佑泽学长 / 科研绘图 style): centre hexagon keyword; 4 ring nodes on a dashed circle (t"
+  },
+  {
+   "id": "L19",
+   "name": "history",
+   "module": "layouts_pro.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "events",
+     "type": "process"
+    },
+    {
+     "name": "banner",
+     "type": "text"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:4",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "figure"
+   ],
+   "depth": 1,
+   "variants": null,
+   "signature": [
+    "process",
+    "text"
+   ],
+   "expect_family": "process",
+   "expect_style": "process-timeline",
+   "doc": "发展历程 (重点实验室): navy pill title + one-line summary, a gradient arrow with navy year pills, o"
+  },
+  {
+   "id": "L20",
+   "name": "hub",
+   "module": "layouts2.py",
+   "n_slots": 3,
+   "slots": [
+    {
+     "name": "center",
+     "type": "text"
+    },
+    {
+     "name": "items",
+     "type": "list"
+    },
+    {
+     "name": "center_sub",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:3",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "ring",
+   "expect_style": "ring-hub",
+   "doc": "One core concept with 3-6 related aspects around it (surround layout — tolerant of uneven "
+  },
+  {
+   "id": "L21",
+   "name": "image_grid",
+   "module": "layouts2.py",
+   "n_slots": 1,
+   "slots": [
+    {
+     "name": "images",
+     "type": "media"
+    }
+   ],
+   "media_ratio": "1:0",
+   "has_conclusion": false,
+   "has_number": false,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "media"
+   ],
+   "expect_family": "image-set",
+   "expect_style": "image-set",
+   "doc": "2-8 pictures cropped to identical size (align + equal gaps), captions under each."
+  },
+  {
+   "id": "L22",
+   "name": "innovations",
+   "module": "layouts_ac.py",
+   "n_slots": 3,
+   "slots": [
+    {
+     "name": "items",
+     "type": "list"
+    },
+    {
+     "name": "image",
+     "type": "media"
+    },
+    {
+     "name": "caption",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:2",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "figure",
+    "header_shape",
+    "num_square",
+    "ribbon",
+    "statement"
+   ],
+   "depth": 5,
+   "variants": null,
+   "signature": [
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "text",
+   "expect_style": "text",
+   "doc": "创新点 / 项目特色: numbered rows (navy '01' square + navy tab label + text with [[red]] emphasis)",
+   "recheck": "同 bullets：图上/文主的判据一旦落地，本条重判",
+   "override": {
+    "prev": "image/image-single",
+    "reason": "创新点＝要点列表 + 配图；规则按配图判单图，金标按内容主体归 text"
+   }
+  },
+  {
+   "id": "L23",
+   "name": "kpis",
+   "module": "layouts.py",
+   "n_slots": 3,
+   "slots": [
+    {
+     "name": "items",
+     "type": "list"
+    },
+    {
+     "name": "lead",
+     "type": "text"
+    },
+    {
+     "name": "summary",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:3",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": "cards",
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "data",
+   "expect_style": "data-stat",
+   "doc": "2-5 headline numbers. items: [{'value': '1432', 'unit': 'km', 'label': '总干渠长度', 'desc': op",
+   "recheck": "若 rule 按槽位内容类型（数值卡 KPI 型）而非槽名判，本条重判",
+   "override": {
+    "prev": "text/text",
+    "reason": "KPI 三数卡；槽位叫 items 但内容是数值卡，金标归 data-stat"
+   }
+  },
+  {
+   "id": "L24",
+   "name": "lab_team",
+   "module": "layouts_pro.py",
+   "n_slots": 10,
+   "slots": [
+    {
+     "name": "stats",
+     "type": "kpi"
+    },
+    {
+     "name": "headline",
+     "type": "text"
+    },
+    {
+     "name": "leader",
+     "type": "text"
+    },
+    {
+     "name": "members",
+     "type": "list"
+    },
+    {
+     "name": "columns",
+     "type": "table"
+    },
+    {
+     "name": "rows",
+     "type": "table"
+    },
+    {
+     "name": "left_header",
+     "type": "text"
+    },
+    {
+     "name": "right_header",
+     "type": "text"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "2:8",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list",
+    "ribbon",
+    "stat"
+   ],
+   "depth": 3,
+   "variants": null,
+   "signature": [
+    "kpi",
+    "list",
+    "table",
+    "text"
+   ],
+   "expect_family": "image-set",
+   "expect_style": "image-set",
+   "doc": "实验室 / 团队人员构成 (重点研发): left = header strip, headline ('固定人员，共计[[168]]人…'), stat numbers with",
+   "recheck": "若 rule 认出 members:table 是成员表而非数据表，改回自证",
+   "override": {
+    "prev": "data/data-table",
+    "reason": "团队页＝成员表 + 数卡，本库 image-set 的 team 段接它；规则按 rows 判数据表"
+   }
+  },
+  {
+   "id": "L25",
+   "name": "layers",
+   "module": "layouts_ac.py",
+   "n_slots": 3,
+   "slots": [
+    {
+     "name": "levels",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:3",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list",
+    "block_arrow",
+    "conclusion",
+    "panel",
+    "statement"
+   ],
+   "depth": 5,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "diagram",
+   "expect_style": "arch",
+   "doc": "Layered architecture (e.g. 数字孪生水网: 感知层/数据层/模型层/应用层). levels (top -> bottom):"
+  },
+  {
+   "id": "L26",
+   "name": "leader",
+   "module": "layouts_pro.py",
+   "n_slots": 8,
+   "slots": [
+    {
+     "name": "name",
+     "type": "text"
+    },
+    {
+     "name": "photo",
+     "type": "media"
+    },
+    {
+     "name": "honors",
+     "type": "list"
+    },
+    {
+     "name": "points",
+     "type": "list"
+    },
+    {
+     "name": "awards",
+     "type": "list"
+    },
+    {
+     "name": "groups",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:7",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list",
+    "ribbon"
+   ],
+   "depth": 2,
+   "variants": null,
+   "signature": [
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "image-set",
+   "expect_style": "image-card",
+   "doc": "科研项目负责人 (重点研发): photo with a navy name band | honour strip (first honour in yellow), ➤ ach",
+   "recheck": "若 image-card 的槽位签名（人像＋履历要点）能被 rule 判出，改回自证",
+   "override": {
+    "prev": "image/image-split",
+    "reason": "负责人页＝人像 + 履历要点，金标归 image-card（左文右图卡）"
+   }
+  },
+  {
+   "id": "L27",
+   "name": "matrix",
+   "module": "layouts2.py",
+   "n_slots": 2,
+   "slots": [
+    {
+     "name": "items",
+     "type": "list"
+    },
+    {
+     "name": "highlight",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:2",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "data",
+   "expect_style": "data-panels",
+   "doc": "2x2 quadrant (SWOT, priority, etc.). items: 4 dicts {'title','text','icon'} ordered TL, TR"
+  },
+  {
+   "id": "L28",
+   "name": "milestones",
+   "module": "layouts_ac.py",
+   "n_slots": 5,
+   "slots": [
+    {
+     "name": "events",
+     "type": "process"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "highlight",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    },
+    {
+     "name": "stats",
+     "type": "kpi"
+    }
+   ],
+   "media_ratio": "0:5",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "axis",
+    "conclusion",
+    "stat",
+    "statement"
+   ],
+   "depth": 4,
+   "variants": null,
+   "signature": [
+    "kpi",
+    "process",
+    "text"
+   ],
+   "expect_family": "process",
+   "expect_style": "process-timeline",
+   "doc": "Milestone timeline: gradient axis with nodes, navy year pills, event boxes alternating abo"
+  },
+  {
+   "id": "L29",
+   "name": "need_cards",
+   "module": "layouts_pro.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "cards",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "converge",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:4",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "ribbon"
+   ],
+   "depth": 1,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "text",
+   "expect_style": "text-band",
+   "doc": "需求 / 背景四卡 (长江学者): 3–5 cards with a tab header (科学挑战 / 国家需求 / 国际竞争 / 技术发展), an image with a"
+  },
+  {
+   "id": "L30",
+   "name": "outcomes",
+   "module": "layouts_pro.py",
+   "n_slots": 5,
+   "slots": [
+    {
+     "name": "items",
+     "type": "list"
+    },
+    {
+     "name": "center",
+     "type": "text"
+    },
+    {
+     "name": "figures",
+     "type": "media"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:4",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list",
+    "figure"
+   ],
+   "depth": 2,
+   "variants": null,
+   "signature": [
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "data",
+   "expect_style": "data-stat",
+   "doc": "预期成果 (万人计划): a navy centre card (header + figure + caption) flanked by outline pills with ",
+   "recheck": "若 rule 区分「中心图＋外围条目」(ring-hub) 与数卡，本条重判",
+   "override": {
+    "prev": "ring/ring-hub",
+    "reason": "成果页＝中心图 + 外围条目，金标按数卡归 data-stat；规则判 ring-hub"
+   }
+  },
+  {
+   "id": "L31",
+   "name": "panels",
+   "module": "layouts_ac.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "panels",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    },
+    {
+     "name": "weights",
+     "type": "list"
+    }
+   ],
+   "media_ratio": "0:4",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "conclusion",
+    "panel",
+    "statement"
+   ],
+   "depth": 3,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "data",
+   "expect_style": "data-panels",
+   "doc": "Workhorse dense page: statement bar + N ribbon-headed panels (+ conclusion bar).",
+   "why": "ribbon 头面板组＋主句＋结论带；本库 2026-11-26 补 data-panels 接它（栏内 1–2 条、顶边分栏）"
+  },
+  {
+   "id": "L32",
+   "name": "problems",
+   "module": "layouts_ac.py",
+   "n_slots": 3,
+   "slots": [
+    {
+     "name": "items",
+     "type": "list"
+    },
+    {
+     "name": "lead",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:3",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list",
+    "conclusion",
+    "figure",
+    "header_shape",
+    "red_marker",
+    "ribbon",
+    "tag"
+   ],
+   "depth": 7,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "text",
+   "expect_style": "text-band",
+   "doc": "'问题一/问题二' layout. items: [{'label': '问题一', 'question': '...', 'image': path, 'caption': st"
+  },
+  {
+   "id": "L33",
+   "name": "process",
+   "module": "layouts2.py",
+   "n_slots": 2,
+   "slots": [
+    {
+     "name": "steps",
+     "type": "process"
+    },
+    {
+     "name": "summary",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:2",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": "chevron",
+   "signature": [
+    "process",
+    "text"
+   ],
+   "expect_family": "process",
+   "expect_style": "process-steps",
+   "doc": "Sequential steps (3-6). steps: [{'title','text','icon'}]. variant: chevron (arrow band + t"
+  },
+  {
+   "id": "L34",
+   "name": "process_matrix",
+   "module": "layouts_rs.py",
+   "n_slots": 6,
+   "slots": [
+    {
+     "name": "steps",
+     "type": "process"
+    },
+    {
+     "name": "cells",
+     "type": "list"
+    },
+    {
+     "name": "rows",
+     "type": "table"
+    },
+    {
+     "name": "phases",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:5",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "hbracket",
+    "vlabel"
+   ],
+   "depth": 2,
+   "variants": null,
+   "signature": [
+    "list",
+    "process",
+    "table",
+    "text"
+   ],
+   "expect_family": "process",
+   "expect_style": "process-roadmap",
+   "doc": "模块化递进图 / 技术路线矩阵: chevron header of steps whose color deepens left→right,"
+  },
+  {
+   "id": "L35",
+   "name": "profile",
+   "module": "layouts_ac.py",
+   "n_slots": 6,
+   "slots": [
+    {
+     "name": "name",
+     "type": "text"
+    },
+    {
+     "name": "groups",
+     "type": "list"
+    },
+    {
+     "name": "role",
+     "type": "text"
+    },
+    {
+     "name": "photo",
+     "type": "media"
+    },
+    {
+     "name": "direction",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:5",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "conclusion",
+    "vlabel"
+   ],
+   "depth": 2,
+   "variants": null,
+   "signature": [
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "image-set",
+   "expect_style": "image-card",
+   "doc": "个人基本情况: photo card left; right: 研究方向 row + grouped rows with vertical navy labels.",
+   "recheck": "同 leader：image-card 签名可判后重看",
+   "override": {
+    "prev": "image/image-split",
+    "reason": "个人简介＝人像 + 分组信息，金标归 image-card"
+   }
+  },
+  {
+   "id": "L36",
+   "name": "pyramid",
+   "module": "layouts2.py",
+   "n_slots": 1,
+   "slots": [
+    {
+     "name": "levels",
+     "type": "list"
+    }
+   ],
+   "media_ratio": "0:1",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": "pyramid",
+   "signature": [
+    "list"
+   ],
+   "expect_family": "diagram",
+   "expect_style": "arch",
+   "doc": "Hierarchy / layered architecture. levels (top -> bottom): [{'title','text'}] (3-5)."
+  },
+  {
+   "id": "L37",
+   "name": "quote",
+   "module": "layouts.py",
+   "n_slots": 1,
+   "slots": [
+    {
+     "name": "text",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:1",
+   "has_conclusion": false,
+   "has_number": false,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": "center",
+   "signature": [
+    "text"
+   ],
+   "expect_family": "quote",
+   "expect_style": "quote",
+   "doc": "Key message / golden quote page (金句页) — one sentence worth remembering."
+  },
+  {
+   "id": "L38",
+   "name": "references",
+   "module": "layouts2.py",
+   "n_slots": 1,
+   "slots": [
+    {
+     "name": "refs",
+     "type": "list"
+    }
+   ],
+   "media_ratio": "0:1",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list"
+   ],
+   "expect_family": "text",
+   "expect_style": "text",
+   "doc": "Numbered reference list (GB/T 7714 style strings). Two columns when > 8 entries.",
+   "override": {
+    "prev": "无解（原判「本库无此骨架」过严）",
+    "reason": "编号文献清单＝纯列表文本（单槽 refs/list），本库 text 族的要点式接得住；写作用 ref 参数落编号与悬挂缩进、>8 条分两栏。原先判「无骨架」过严：它不需要主句/结论带，也不属于目录"
+   }
+  },
+  {
+   "id": "L39",
+   "name": "risks",
+   "module": "layouts_pro.py",
+   "n_slots": 3,
+   "slots": [
+    {
+     "name": "risks",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:3",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": "cards",
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "text",
+   "expect_style": "text-band",
+   "doc": "风险分析 (万人计划 / 重点研发申报). risks: [{'name': '案例不足', 'summary': '忽略城市规模的影响',"
+  },
+  {
+   "id": "L40",
+   "name": "route",
+   "module": "layouts_ac.py",
+   "n_slots": 8,
+   "slots": [
+    {
+     "name": "target",
+     "type": "text"
+    },
+    {
+     "name": "questions",
+     "type": "list"
+    },
+    {
+     "name": "topics",
+     "type": "list"
+    },
+    {
+     "name": "left_image",
+     "type": "media"
+    },
+    {
+     "name": "right_image",
+     "type": "media"
+    },
+    {
+     "name": "labels",
+     "type": "list"
+    },
+    {
+     "name": "left_caption",
+     "type": "text"
+    },
+    {
+     "name": "right_caption",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "2:6",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "block_arrow",
+    "brace",
+    "figure",
+    "statement"
+   ],
+   "depth": 4,
+   "variants": null,
+   "signature": [
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "diagram",
+   "expect_style": "flow",
+   "doc": "技术路线: '科学目标' line, a top goal box, an up arrow, key questions (left) linked by braces to t",
+   "recheck": "若 rule 支持「双图＋问答节点 ⇒ diagram/flow」后重判",
+   "override": {
+    "prev": "image-set/image-set",
+    "reason": "技术路线＝双图 + 问答节点，金标归 diagram/flow（有向流程）"
+   }
+  },
+  {
+   "id": "L41",
+   "name": "schedule",
+   "module": "layouts_ac.py",
+   "n_slots": 3,
+   "slots": [
+    {
+     "name": "periods",
+     "type": "list"
+    },
+    {
+     "name": "tasks",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:3",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "statement"
+   ],
+   "depth": 1,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "process",
+   "expect_style": "process-gantt",
+   "doc": "Gantt-style research schedule. periods: ['2026', '2027', ...]; sub_periods: e.g. ['1-6月', "
+  },
+  {
+   "id": "L42",
+   "name": "section",
+   "module": "layouts.py",
+   "n_slots": 2,
+   "slots": [
+    {
+     "name": "desc",
+     "type": "text"
+    },
+    {
+     "name": "label",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:2",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": false,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "text"
+   ],
+   "expect_family": "section",
+   "expect_style": "section",
+   "doc": "Chapter divider. index: 1-based. variant: bignum (default) | nav (agenda with current high"
+  },
+  {
+   "id": "L43",
+   "name": "split",
+   "module": "layouts2.py",
+   "n_slots": 1,
+   "slots": [
+    {
+     "name": "panels",
+     "type": "list"
+    }
+   ],
+   "media_ratio": "0:1",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list"
+   ],
+   "expect_family": "split",
+   "expect_style": "split",
+   "doc": "'分割型' layout: 2-4 full-height panels, each {'title','points' | 'text','icon','tag'}."
+  },
+  {
+   "id": "L44",
+   "name": "table_page",
+   "module": "layouts2.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "columns",
+     "type": "table"
+    },
+    {
+     "name": "rows",
+     "type": "table"
+    },
+    {
+     "name": "note",
+     "type": "text"
+    },
+    {
+     "name": "summary",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "2:2",
+   "has_conclusion": true,
+   "has_number": false,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "table",
+    "text"
+   ],
+   "expect_family": "data",
+   "expect_style": "data-table",
+   "doc": "Styled table. style: header | three_line (academic) | minimal. note: small caption under t"
+  },
+  {
+   "id": "L45",
+   "name": "team",
+   "module": "layouts2.py",
+   "n_slots": 1,
+   "slots": [
+    {
+     "name": "members",
+     "type": "list"
+    }
+   ],
+   "media_ratio": "0:1",
+   "has_conclusion": false,
+   "has_number": false,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list"
+   ],
+   "expect_family": "image-set",
+   "expect_style": "image-set",
+   "doc": "Team / people cards: [{'name','role','desc','photo'(opt)}] (2-6). Without photo an initial",
+   "recheck": "若 rule 认出 members:list 全人像条目 ⇒ image-set/team，改回自证",
+   "override": {
+    "prev": "text/text",
+    "reason": "团队页只有 members 一组人像条目，无正文；本库 image-set 的 team 段接它"
+   }
+  },
+  {
+   "id": "L46",
+   "name": "text_image",
+   "module": "layouts.py",
+   "n_slots": 5,
+   "slots": [
+    {
+     "name": "heading",
+     "type": "text"
+    },
+    {
+     "name": "text",
+     "type": "text"
+    },
+    {
+     "name": "image",
+     "type": "media"
+    },
+    {
+     "name": "points",
+     "type": "list"
+    },
+    {
+     "name": "caption",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "1:4",
+   "has_conclusion": false,
+   "has_number": false,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "list",
+    "media",
+    "text"
+   ],
+   "expect_family": "image",
+   "expect_style": "image-split",
+   "doc": "One idea explained with a picture. heading: bold lead line; text: paragraph(s); points: op"
+  },
+  {
+   "id": "L47",
+   "name": "timeline",
+   "module": "layouts2.py",
+   "n_slots": 2,
+   "slots": [
+    {
+     "name": "events",
+     "type": "process"
+    },
+    {
+     "name": "highlight",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:2",
+   "has_conclusion": false,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": "axis",
+   "signature": [
+    "process",
+    "text"
+   ],
+   "expect_family": "process",
+   "expect_style": "process-timeline",
+   "doc": "Chronology / milestones. events: [{'date': '2002', 'title': '...', 'text': '...'}] (3-8)."
+  },
+  {
+   "id": "L48",
+   "name": "topics",
+   "module": "layouts_pro.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "topics",
+     "type": "list"
+    },
+    {
+     "name": "banner",
+     "type": "text"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:4",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "block_arrow"
+   ],
+   "depth": 1,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "text",
+   "expect_style": "text-band",
+   "doc": "课题分解 (重点研发): 2×2 topic panels (red '课题k' + title, then figure / points via the usual panel"
+  },
+  {
+   "id": "L49",
+   "name": "tree",
+   "module": "layouts_rs.py",
+   "n_slots": 5,
+   "slots": [
+    {
+     "name": "root",
+     "type": "text"
+    },
+    {
+     "name": "children",
+     "type": "text"
+    },
+    {
+     "name": "root_sub",
+     "type": "text"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:5",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [],
+   "depth": 0,
+   "variants": null,
+   "signature": [
+    "text"
+   ],
+   "expect_family": "diagram",
+   "expect_style": "arch",
+   "doc": "层级树 (课题分解 / 项目组织架构): root (deep) → level-2 nodes (primary) → stacked white"
+  },
+  {
+   "id": "L50",
+   "name": "versus",
+   "module": "layouts_rs.py",
+   "n_slots": 4,
+   "slots": [
+    {
+     "name": "ours",
+     "type": "list"
+    },
+    {
+     "name": "others",
+     "type": "list"
+    },
+    {
+     "name": "statement",
+     "type": "text"
+    },
+    {
+     "name": "conclusion",
+     "type": "text"
+    }
+   ],
+   "media_ratio": "0:4",
+   "has_conclusion": true,
+   "has_number": true,
+   "has_source": true,
+   "components": [
+    "arrow_list",
+    "vs_badge"
+   ],
+   "depth": 2,
+   "variants": null,
+   "signature": [
+    "list",
+    "text"
+   ],
+   "expect_family": "compare",
+   "expect_style": "compare",
+   "doc": "本文方法 vs 对比方法: ours = highlighted card (deep header, badge, ✓ rows with values"
+  }
+ ]
+}

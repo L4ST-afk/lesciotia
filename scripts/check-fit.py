@@ -26,6 +26,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import sys
 import tempfile
 from pathlib import Path
@@ -157,11 +158,26 @@ def chrome_dump(path: Path) -> str:
         url = 'http://127.0.0.1:%d/%s' % (port, rel)
         cmd = [CHROME, '--headless', '--disable-gpu', '--no-sandbox', '--allow-file-access-from-files',
                '--virtual-time-budget=6000', '--window-size=1920,1080', '--dump-dom', url]
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-        return p.stdout
+        # 2026-11-27：Chrome 偶发无回话（并发跑闸、机器忙时），第一次 120 s 超时后重试一次；
+        # 两次都无回话才判环境类（⛔ 不写成「余量不足」——那是把环境债记成代码红，
+        # 实测同一页后一次就好，报告却写成「1 个文件有余量不足」）。
+        for attempt in range(2):
+            try:
+                p = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+                return p.stdout
+            except subprocess.TimeoutExpired:
+                if attempt == 0:
+                    print('… Chrome 120 s 无回话，重试一次：%s' % rel, flush=True)
+                    time.sleep(2)
+                    continue
+                raise ChromeSilent(rel)
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+class ChromeSilent(RuntimeError):
+    """Chrome 两次都没回话：环境类，⛔ 不是「装不下」。"""
 
 
 def parse(dom: str):
@@ -218,9 +234,14 @@ def main():
         return 2
 
     targets = collect(args)
-    report, fails = [], 0
+    report, fails, env = [], 0, []
     for t in targets:
-        pages = run_one(t, args.theme)
+        try:
+            pages = run_one(t, args.theme)
+        except ChromeSilent as exc:
+            env.append(str(exc))
+            print('⚠ %s：Chrome 两次无回话（120 s×2），本页没量到——环境类，⛔ 不是装不下' % exc)
+            continue
         if pages is None:
             report.append({'file': disp(t), 'error': '没拿到报告（页面没跑起来？）'})
             fails += 1
@@ -246,8 +267,15 @@ def main():
                 print('   · 第%d段 %s' % (p['page'], p['title']))
                 for b in p['bad'][:5]:
                     print('      %s ←「%s」(%s)' % (b['why'], b['t'], b['c'][:28]))
-        print('\n装得下闸：%s' % ('可以交付' if not fails else '不许交付（%d 个文件有余量不足）' % fails))
-    return 0 if not fails else 1
+        if env:
+            print('\n⚠ 环境类：%d 页 Chrome 无回话、没量到（%s）——该页的「装得下」本轮**未证**，⛔ 不算通过'
+                  % (len(env), '、'.join(env)))
+        print('\n装得下闸：%s' % ('可以交付' if not fails and not env else
+                                 ('不许交付（%d 个文件有余量不足）' % fails if fails
+                                  else '未证（环境类：%d 页没量到）' % len(env))))
+    if fails:
+        return 1
+    return 3 if env else 0
 
 
 if __name__ == '__main__':

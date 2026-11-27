@@ -24,6 +24,7 @@
            浮层文案（磨砂不做折射 → Aqua 玻璃厚倒角强折射）、页眉 meta 与组件卡底纹。
 """
 import importlib.util
+import json
 import re
 import sys
 from pathlib import Path
@@ -1257,6 +1258,96 @@ _FONT_KEEP = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' \
 _FONT_MARGIN = '春夏秋冬东南西北年月日时天地人山水风花雪云光影色茶酒诗书画琴剑鹤鹿雀梅兰竹菊松荷'
 _FONT_RE = re.compile(r'data:font/(woff2|woff|ttf|otf);base64,([A-Za-z0-9+/=]+)')
 
+GUANGHAN_OVERRIDE = r'''
+/* ===================== 广寒大道 · 月球暗面预览版式（仅 guanghan-ave） ===================== */
+:root{--primary:var(--accent);--line-2:var(--metal-2);--line-4:var(--accent-2);--line-6:var(--accent-3);
+  --shadow:0 22px 54px rgba(0,0,0,.58)}
+body{background:#05060a}
+.lead{border-bottom-color:rgba(231,234,237,.16)}
+.lead .mono,.lead .meta{color:var(--metal-2)}
+.lead .meta code{color:var(--text-2)}
+.lead h1{color:var(--text-1)}
+.lead h1 small{color:var(--metal-2)}
+.board{background:linear-gradient(180deg,#080a0e 0%,#0b0e13 100%);border-color:rgba(231,234,237,.16);
+  box-shadow:0 26px 62px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.05)}
+.hair{background:rgba(231,234,237,.14)}
+.board-tag{color:var(--metal-2)}
+.board-tag span{background:var(--metal-ramp);color:#03121a}
+.sec-h{color:var(--metal-2)}
+/* 标题台：铜版版头，字压一条 2px 金属线 */
+.titlebar{border-color:rgba(231,234,237,.22);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.titlebar .mark,.spec-title .mark,.g-head .mark{background:var(--accent)}
+.titlebar h2,.spec-title h2,.g-head h2{color:var(--text-1);text-shadow:0 2px 20px rgba(0,0,0,.55)}
+.titlebar .en,.spec-title .en,.g-head .en{color:var(--metal-2);text-shadow:none}
+.titlebar .rule,.spec-title .rule,.g-head .rule{height:2px;background:var(--metal-ramp);box-shadow:none}
+/* 色板：暗底上不压饱和，比例条只做一条冷静的带 */
+.spec-bar{box-shadow:inset 0 0 0 1px rgba(231,234,237,.16),0 6px 14px rgba(0,0,0,.45)}
+.spec-bar i{filter:saturate(.92)}
+.spec-legend span{color:var(--text-2)}
+.spec-legend em{color:var(--text-3)}
+.mini i{border-color:rgba(231,234,237,.18)}
+/* 材质圆：统一镜面高光在深底上会炸成弹珠，压到一道弱弧 */
+.mat .disc{box-shadow:inset 0 0 0 1px rgba(231,234,237,.16)}
+.mat .disc::after{background:
+  radial-gradient(circle at 30% 20%,rgba(255,255,255,.14) 0,transparent 30%),
+  radial-gradient(circle at 72% 84%,rgba(0,0,0,.30) 0,transparent 55%)}
+.mat .n{color:var(--text-2)}
+/* 四件机制真材质：铜版墨膜 / 铜版颗粒 / 量测格网 / 等高圈 / 玻璃 / 金属 / 光谱边 / 底片 */
+/* 板底：草绿硬带在月球上没有意义，换成一条压边的金属细带 */
+.board::after{background:transparent;border-top:1px solid rgba(231,234,237,.20);box-shadow:none}
+/* 两块机制面板 */
+.panel{background:rgba(255,255,255,.03);border-color:rgba(231,234,237,.13)}
+.mod-scale .ms:nth-child(1) i{background:var(--accent)}
+.mod-scale .ms:nth-child(2) i{background:var(--accent-2)}
+.mod-scale .ms:nth-child(3) i{background:var(--accent-3)}
+.mod-scale .ms:nth-child(4) i{background:var(--metal-2)}
+.geo-grid i{background:#10141a;border-color:rgba(231,234,237,.12)}
+.geo-grid i.on{background:var(--accent);border-color:rgba(74,138,232,.55)}
+.geo-grid i.gl{background:rgba(174,182,190,.16);border-color:rgba(174,182,190,.50)}
+.cp-btn-2{color:var(--metal-2);background:rgba(255,255,255,.04);border:1.5px solid rgba(231,234,237,.28);box-shadow:none}
+.pill-ghost{color:var(--metal-2);background:rgba(255,255,255,.04);border:1.5px solid rgba(231,234,237,.26);box-shadow:none}
+.tag-chip{background:var(--accent-2);color:#2a1505;box-shadow:none}
+.cp-alert{background:var(--accent-3)}
+/* 第五色：图例多一列、材质多一格。新生绿面积 ≈2%，所以比例条不给它分段 */
+.spec-legend{grid-template-columns:repeat(5,1fr)}
+.mats{grid-template-columns:repeat(9,1fr);gap:6px}
+.mats .disc{width:76px;height:76px}
+.tag-sprout{box-shadow:none}
+.cp-anchor{color:var(--accent);border-bottom-color:rgba(120,170,255,.45)}
+/* 导览板：月平线 + 等高圈，替掉 CBD 天际线；面板本身必须转暗，模板底色是白日广场 */
+.guide-panel{background:rgba(10,13,18,.94);border:1px solid rgba(231,234,237,.16);
+  box-shadow:0 24px 50px rgba(0,0,0,.60)}
+/* 02 规格卡：主按钮那格用实心地球蓝（模板用的是描边 pill） */
+.spec-grid > .spec-cell:first-child .pill{background:var(--accent);color:var(--accent-ink);border-color:rgba(74,138,232,.9)}
+.guide-board{background:
+  repeating-radial-gradient(circle at 74% 84%,rgba(246,241,232,0) 0 44px,rgba(246,241,232,.10) 44px 45px,rgba(0,0,0,0) 45px 88px),
+  linear-gradient(180deg,#07090d 0%,#0a0d12 100%)}
+.skyline{display:none}
+.tile-corner{opacity:0}
+.g-head{border-bottom-color:rgba(231,234,237,.14)}
+.g-nav{border-bottom-color:rgba(231,234,237,.14)}
+.g-card{background:rgba(255,255,255,.035);border-color:rgba(231,234,237,.12)}
+.g-card .tag{background:var(--accent-2);color:#2a1505}
+.g-card p{color:var(--text-2)}
+.g-card .note{color:var(--text-3)}
+.g-glow{background:
+  radial-gradient(circle at 72% 16%,rgba(74,138,232,.22),transparent 58%),
+  radial-gradient(circle at 26% 74%,rgba(232,177,92,.10),transparent 60%)}
+.g-modal.glass{background:linear-gradient(150deg,rgba(16,20,27,.94),rgba(9,11,16,.92));
+  border:1px solid rgba(231,234,237,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 22px 44px rgba(0,0,0,.60)}
+.g-modal .x,.g-modal .sub{color:var(--text-2)}
+.g-modal p{color:var(--text-1)}
+.g-foot{color:var(--text-3)}
+/* 规格卡：金属细线，不做亮底 */
+.spec-title{border-color:rgba(231,234,237,.22)}
+.spec-cell{background:rgba(255,255,255,.03);border-color:rgba(231,234,237,.12)}
+.spec-cell .cap{color:var(--text-3)}
+.spec-cell.glass-cell::before{background:
+  radial-gradient(circle at 30% 40%,rgba(74,138,232,.34),transparent 55%),
+  radial-gradient(circle at 70% 62%,rgba(232,177,92,.22),transparent 55%)}
+'''
+
 
 def _visible_chars(s):
     body = re.sub(r'<style[^>]*>.*?</style>', ' ', s, flags=re.S)
@@ -1408,7 +1499,9 @@ def sync_palette(s, tokens, spec):
     if bar:
         block = bar.group(1)
         olds = re.findall(r'background:(#[0-9a-fA-F]{6});flex:(\d+)', block)
-        if len(olds) == len(spec):
+        # spec 可以比模板段数多（广寒大道：第五色新生绿面积 ≈0，不给比例条分宽度，
+        # 只在图例里出现）。按模板实际段数取 spec 的前 N 行，逐段换真值。
+        if len(olds) <= len(spec):
             new_block = block
             for (old_hex, flex), row in zip(olds, spec):
                 tok = row[0]
@@ -1531,6 +1624,10 @@ def main():
     elif theme == 'fuzhou-rd':
         # 福州路：石印小报版，环境层换成新闻纸 / 报头双线 / 报脚
         s = s[:k] + FUZHOU_OVERRIDE + '\n' + s[k:]
+    elif theme == 'guanghan-ave':
+        # 广寒大道：月球暗面版。共用同一张板（01 风格板 / 02 规格卡 / 03 导览板），
+        # 只把环境层换成铜版、量测格网、月平线与金属档
+        s = s[:k] + GUANGHAN_OVERRIDE + '\n' + s[k:]
     elif theme == 'longhua-si':
         # 龙华寺：香灰版，环境层换成棂格 / 檐口双线 / 白墙
         s = s[:k] + LONGHUA_OVERRIDE + '\n' + s[k:]
@@ -1557,6 +1654,14 @@ def main():
             ('--accent-2', 'Violet',  '紫玻璃 · 分类标签'),
             ('--accent-3', 'Coral',   '暖珊瑚 · 轻提示 / 卡顶'),
             ('--good',     'Green',   '绿化带 · 仅环境层'),
+        ]
+    elif theme == 'guanghan-ave':
+        PALETTE_SPEC = [
+            ('--accent',   '地球蓝', '主色 · 按钮 / 比例条 / 链接'),
+            ('--accent-2', '面罩金', '分类标签 / 轻提示'),
+            ('--accent-3', '云顶蓝', '辅助标注 / 卡顶细条'),
+            ('--metal-2',  '金属银', '分隔线 / 页脚 / 小标签'),
+            ('--accent-4', '新生绿', '仅指认新生 · 芽标 / 细线'),
         ]
     elif dark:
         PALETTE_SPEC = [
@@ -1619,6 +1724,17 @@ def main():
             ('--line-4',  'Line 4',  '分类标签 / 辅助标注'),
             ('--line-6',  'Line 6',  '轻警示 / 卡顶细条'),
         ]
+    if theme == 'guanghan-ave':
+        # 色板第五格：模板只有四枚 .lg，这里先插一枚占位块，交给 sync_palette 按第 5 行填真值。
+        # ⛔ 不要放进 gh_swaps——那一步在本函数之后，色值会停在占位色上。
+        _ph = ('<div class="lg"><div class="r1"><i style="background:#000000"></i><b>x</b></div>'
+               '<span>#000000</span><em>x</em></div>')
+        m_lg = re.search(r'<div class="spec-legend">(.*?)</div>\s*<div class="mini-row">', s, re.S)
+        if m_lg:
+            s = s[:m_lg.end(1)] + '\n          ' + _ph + s[m_lg.end(1):]
+        else:
+            print('WARN guanghan: spec-legend 未找到，第五格没插上', file=sys.stderr)
+
     s = sync_palette(s, tokens, PALETTE_SPEC)
     # 基底材质色排：只有给了 MINI_SPEC 的主题才重写（其余主题的模板值仍是世纪广场的，
     # 属已知未治项，见 references/theme-preview.md 的漂移清单）
@@ -1787,6 +1903,17 @@ def main():
             ('--ultra',     '群青'),
             ('--sage',      '鼠尾草'),
         ]
+    if theme == 'guanghan-ave':
+        MINI_SPEC = [
+            ('--bg',        '夜面黑'),
+            ('--bg-soft',   '舱内暗'),
+            ('--text-1',    '纸白'),
+            ('--text-2',    '月尘灰'),
+            ('--accent',    '地球蓝'),
+            ('--accent-2',  '面罩金'),
+            ('--accent-3',  '云顶蓝'),
+            ('--metal-2',   '金属银'),
+        ]
     if theme == 'fuzhou-rd':
         MINI_SPEC = [
             ('--bg',        '新闻纸'),
@@ -1838,6 +1965,64 @@ def main():
         ]
 
     s = sync_mini(s, tokens, MINI_SPEC)
+
+    if theme == 'guanghan-ave':
+        # ---- 广寒大道：同一张板，只换语汇与材质片 ----
+        gh_swaps = [
+            ('<code>assets/themes/century-sq.css</code><br>\n      磨砂玻璃版 · 2026-11-19',
+             '<code>assets/themes/guanghan-ave.css</code><br>\n      月球暗面 · 铜版 · 量测格网 · 2026-11-26'),
+            ('<span class="cap">SECONDARY / LINE 2</span>', '<span class="cap">SECONDARY / METAL</span>'),
+            ('<span class="cap">CATEGORY / LINE 4</span>', '<span class="cap">CATEGORY / VISOR GOLD</span>'),
+            ('<span class="cap">ALERT STRIPE / LINE 6</span>', '<span class="cap">STRIPE / CLOUD BLUE</span>'),
+            ('<span class="cap">SELECTED / FIXED YELLOW</span>', '<span class="cap">SELECTED / EARTH BLUE</span>'),
+            ('<span class="cap">FROSTED PANEL</span>', '<span class="cap">INK PANEL / 铜版墨膜</span>'),
+            ('<span class="tag-chip">Categories</span>',
+             '<span class="tag-chip">Categories</span>\n            <span class="tag-sprout">新生</span>'),
+            ('<div class="sub">子标题 · FROSTED GLASS</div>', '<div class="sub">子标题 · 铜版墨线</div>'),
+            # 材质片：八个通用 .d-* 换成铜版墨膜 / 颗粒 / 格网 / 等高圈 / 玻璃 / 金属 / 光谱边 / 底片
+            ('<div class="disc d-concrete"></div><div class="n">Raw Concrete</div>',
+             '<div class="disc gh-plate"></div><div class="n">铜版墨膜</div>'),
+            ('<div class="disc d-marble"></div><div class="n">Polished Marble</div>',
+             '<div class="disc gh-grain"></div><div class="n">铜版颗粒</div>'),
+            ('<div class="disc d-steel"></div><div class="n">Brushed Steel</div>',
+             '<div class="disc gh-reseau"></div><div class="n">量测格网</div>'),
+            ('<div class="disc d-frost"></div><div class="n">Frosted Glass</div>',
+             '<div class="disc gh-contour"></div><div class="n">等高圈</div>'),
+            ('<div class="disc d-tile"></div><div class="n">Matte Tile</div>',
+             '<div class="disc gh-glass"></div><div class="n">棱镜玻璃</div>'),
+            ('<div class="disc d-square"></div><div class="n">Matte Square</div>',
+             '<div class="disc gh-metal"></div><div class="n">金属银</div>'),
+            ('<div class="disc d-lawn"></div><div class="n">Green Lawn</div>',
+             '<div class="disc gh-spectrum"></div><div class="n">光谱边</div>'),
+            ('<div class="disc d-day"></div><div class="n">Soft Daylight</div></div>',
+             '<div class="disc gh-ink"></div><div class="n">夜面黑</div></div>\n'
+             '          <div class="mat"><div class="disc gh-sprout"></div><div class="n">新生绿 · 地芽</div></div>'),
+            # 导航：当前项地球蓝实心，其余金属线幽灵
+            ('<span class="pill pill-accent">首页</span>\n        <span class="pill pill-accent">广场</span>\n        <span class="pill pill-accent">餐饮</span>\n        <span class="pill pill-accent">服务</span>\n        <span class="pill pill-accent">公园</span>\n        <span class="pill pill-accent">植被</span>\n        <span class="pill pill-accent">休憩</span>\n        <span class="pill">关于我们</span>',
+             '<span class="pill pill-accent">首页</span>\n        <span class="pill pill-ghost">基地</span>\n        <span class="pill pill-ghost">矿物</span>\n        <span class="pill pill-ghost">玻璃</span>\n        <span class="pill pill-ghost">量测</span>\n        <span class="pill pill-ghost">隔热</span>\n        <span class="pill">关于我们</span>'),
+            ('<div class="k">PLAZA</div>\n          <h3>Century Sq</h3>\n          <p>导览面板示例页。标题台用磨光大理石，卡片用清水混凝土；正文按标题—正文—注释三级排布，行距与留白服从模度。</p>',
+             '<div class="k">LUNAR BASE</div>\n          <h3>月面基地</h3>\n          <p>导览面板示例页。标题台压一条金属细线，卡片坐墨膜底；正文按标题—正文—注释三级排布，行距与留白服从模度。</p>'),
+            ('<span class="tag">Category</span>\n          <h3>植被与休憩</h3>\n          <p>分类标记固定用 4 号线紫；草坪与瓷砖只作底部环境层，低透明度暗示材质，不盖住文字。</p>',
+             '<span class="tag">Category</span>\n          <h3>矿物与玻璃</h3>\n          <p>分类标记固定用面罩金；铜版颗粒与量测格网只作底部环境层，低透明度暗示材质，不盖住文字。</p>'),
+            ('<p>6 号线玫红仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>',
+             '<p>云顶蓝仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>'),
+            ('<div class="sub">FROSTED GLASS / 磨砂浮层</div>\n        <p>半透明雾面、轻微背景模糊、淡天光蓝调；边缘只有柔和高光，不做厚倒角与强折射。</p>',
+             '<div class="sub">PLATE & GRID / 铜版与格网</div>\n        <p>不透明墨底、1px 金属细边、零方向柔影；层次靠四角排线的疏密，不靠影的方向，也不铺彩色雾。</p>'),
+            ('<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实广场公告</div>',
+             '<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实月面公告</div>'),
+            ('<span class="pill">Submit</span>', '<span class="pill">提交</span>'),
+            ('<div class="tile-corner l cp-tile"></div>\n    <div class="tile-corner r cp-tile"></div>',
+             '<div class="tile-corner l"></div>\n    <div class="tile-corner r"></div>'),
+            ('世纪广场', '广寒大道'),
+            ('CENTURY SQ', 'GUANGHAN AVE'),
+        ]
+        for old, new in gh_swaps:
+            if old not in s:
+                print(f'WARN guanghan swap miss: {old[:64]}', file=sys.stderr)
+                continue
+            s = s.replace(old, new, 1)
+        # 导览导航条：钢面换成金属线版条
+        s = s.replace('<div class="g-nav cp-steel">', '<div class="g-nav">', 1)
 
     if theme == 'longhua-si':
         # ---- 龙华寺：香灰 · 塔檐 · 白墙。只换「语义标签 / 材质片 / 导览语汇 / 页眉事实 / 天际线」----
@@ -2495,6 +2680,14 @@ def main():
     else:
         DEFAULT_OUTDIR.mkdir(parents=True, exist_ok=True)
         outp = DEFAULT_OUTDIR / f'{theme}-theme-preview.html'
+    # 断行真值注入：模板里的 __LESCIO_METRICS_JSON__ 占位换成 assets/metrics.json 全文。
+    # 不注入就退化为 null（LESCIO.width 返回 null），不会算出假宽度。
+    if "__LESCIO_METRICS_JSON__" in s:
+        # 缺 assets/metrics.json 就硬失败：B 出口静默降级会让闸门查不到真值漂移
+        # （与 scripts/metrics.py「缺文件即抛」同一口径）。
+        import metrics as mx
+        s = s.replace("__LESCIO_METRICS_JSON__",
+                      json.dumps(mx.M, ensure_ascii=False, sort_keys=True))
     s = apply_mod_scale(s, theme)
     if subset:
         s = subset_fonts(s)

@@ -28,8 +28,10 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 
 W, H = 1600, 900          # 栅格，与 B 出口一致
-PX_PER_IN = 120
-EMU_PER_PX = 914400 / PX_PER_IN
+# 刻度真值在 assets/metrics.json（scripts/measure-metrics.py 生成），⛔ 别再写 120
+import metrics as mx  # noqa: E402
+PX_PER_IN = mx.PX_PER_IN
+EMU_PER_PX = mx.EMU_PER_IN / PX_PER_IN
 
 NS = 'http://schemas.openxmlformats.org/drawingml/2006/main'
 

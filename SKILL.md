@@ -1,11 +1,11 @@
 ---
 name: 来雪亭Lesciotia
-version: 1.2.76
+version: 1.2.94
 description: "把内容做成一份 deck：一份大纲、一套风格系统、三种交付形态（影像件／网页件／可改件）——A 影像 deck（逐页 AI 生图 → pptx/pdf，不能改字）、B 网页 deck（单文件 HTML，键盘翻页 + 演讲者模式 + 逐字稿）、C 可改件（原生 PPTX，文本与形状都能改）。当用户要做 PPT、slides、slide deck、presentation、keynote、幻灯片、演示文稿、教学演示、培训材料、pitch deck、发布会 deck、技术分享 slides、周报/复盘 deck、科普长图或小红书图文，或要求「把这份文档/文章/笔记做成 X 页」、「逐页改某一页」、「加演讲者视图/讲稿」、「要可编辑的 pptx」时使用；用户要求给某个主题做预览页、theme preview、风格总览板、看某主题长什么样时也使用。Keywords: ppt, pptx, slides, slide deck, deck, presentation, keynote, slideshow, 幻灯片, 演示文稿, 教学演示, 讲稿, 演讲者模式, theme preview, 主题预览, style board, 风格板。"
 metadata:
   vaccineOrigin: local
   vaccineVersion: e8d93bf0731f
-  version: "1.2.76"
+  version: "1.2.77"
   created: "2026-11-10"
   sources:
     - "html-ppt (MIT, © lewis)（历史来源：2026-11-23 起本库代码件与整册已全部自写，无复制件）"
@@ -33,13 +33,13 @@ metadata:
 
 | 词 | 管什么 | 对应目录 | 数量 |
 |---|---|---|---|
-| **梁架** | 骨架：信息怎么排、几栏、什么顺序 | `assets/layouts/` + `assets/layouts.css` | 17 族 / 39 式（族页给式，`layouts.css` 给结构；每段 `data-style` 与 `_families.json` 的 `styles` 对账） |
+| **梁架** | 骨架：信息怎么排、几栏、什么顺序 | `assets/layouts/` + `assets/layouts.css` | 17 族 / 41 式（族页给式，`layouts.css` 给结构；每段 `data-style` 与 `_families.json` 的 `styles` 对账） |
 
 梁架闸 `scripts/check-layouts.py`：族↔文件、段落数↔式数、旧名不得复活、文档不得再用旧名、族页不许指外网。
-| **瓦作** | 表面：配色、字体、材质 | `assets/themes/` | 9 |
+| **瓦作** | 表面：配色、字体、材质 | `assets/themes/` | 10 |
 | **落雪** | 用户投进来的原始素材 | 无（输入侧） | — |
 
-**梁架**取木构承重骨架义，且能拆出具体式样（三架梁、五架梁），对上 17 族、39 式：一族一文件，族页里一段一式；**同骨架的变体不再单列成段，而是同段的一个参数**（`g2/g3`、`mark=pc/diff`、`chrome`、`media`…），注记写在段的 `.params` 行。
+**梁架**取木构承重骨架义，且能拆出具体式样（三架梁、五架梁），对上 17 族、41 式：一族一文件，族页里一段一式；**同骨架的变体不再单列成段，而是同段的一个参数**（`g2/g3`、`mark=pc/diff`、`chrome`、`media`…），注记写在段的 `.params` 行。
 **瓦作**取屋面工艺义（瓦、脊、滴水），是覆盖全部 17 个梁架的表面层——雪落在瓦上，不落在梁架上。
 **落雪**取「雪从外来、落进亭中才成景」这一层：素材是别人的，本 skill 负责把料落成一页页。
 
@@ -49,12 +49,16 @@ metadata:
 
 把内容炼成一份 deck。**一份 plan，三条渲染路径**：大纲、逐页记录、风格映射共享；出口只决定「最后长成什么文件」。
 
-**主题预览（2026-11-20 内化，2026-11-24 补齐九份）**：九个主题各有一份预览页在 `examples/previews/<slug>-theme-preview.html`（`century-sq` 世纪广场、`century-ave` 世纪大道、`guanglan-rd` 广兰路、`friendship-bldg` 友好大厦、`qiu-r` 虬江、`panyu-rd` 番禺路、`fuzhou-rd` 福州路、`wanhang-fy` 万航渡、`longhua-si` 龙华寺），均为自包含单文件（字体 data URI，可直接发人）。生成脚本 `scripts/gen-theme-preview.py` + 模板 `scripts/preview-template.html` 已放进 skill，自定位、不依赖工作区：
+**主题预览（2026-11-20 内化，2026-11-24 补齐九份，2026-11-26 增第十份）**：十个主题各有一份预览页在 `examples/previews/<slug>-theme-preview.html`（`century-sq` 世纪广场、`century-ave` 世纪大道、`guanglan-rd` 广兰路、`friendship-bldg` 友好大厦、`qiu-r` 虬江、`panyu-rd` 番禺路、`fuzhou-rd` 福州路、`wanhang-fy` 万航渡、`longhua-si` 龙华寺、`guanghan-ave` 广寒大道），均为自包含单文件（字体 data URI，可直接发人）。生成脚本 `scripts/gen-theme-preview.py` + 模板 `scripts/preview-template.html` 已放进 skill，自定位、不依赖工作区：
 
 ```bash
 python3 scripts/gen-theme-preview.py <主题名> <中文名> <英文名> [--dark|--aero]
 # 世纪广场不加标志；世纪大道 --dark；广兰路 --aero；⛔ 两者互斥
+python3 scripts/gen-theme-preview.py guanghan-ave 广寒大道 "GUANGHAN AVE"   # 广寒大道：走统一板，不加 --aero / --dark
+python3 scripts/make-guanghan-tiles.py          # 重出广寒底板：四角铜版排线 plate / 量测格网 reseau
 ```
+
+**广寒大道（2026-11-26，`guanghan-ave`，广兰路的暗色姊妹）**：从 `guanglan-rd` fork，同是 Frutiger Aero，但按「月球没有空气」重做了一遍——没有空气折射，暧昧的渐变压成硬边，明暗之间只有一刀线；背景是黑白铜版印刷感的月面坑洼（CSS 亮缘＋偏移暗缘＋四角铜版排线 `plate.png`＋量测格网 `--gh-reseau`（内联 SVG 等距平铺：节距 96、无旋转、无中心双倍；réseau plate 的十字只用来校畸变，无亮核无芒，与「十字星」不是一回事）；⛔ 不放任何月面照片——地形只用等高圈与排线暗示）。金属只取色、不铺图：从 MLI 镀铝聚酰亚胺隔热箔的反光里取三档银灰 `--metal-1 #E7EAED` / `--metal-2 #AEB6BE` / `--metal-3 #5B636C` 与 `--metal-ramp`，进色板，只落在分隔线、页脚、小标签、色板样片这类 1px 面积上；⛔ 箔片照片不作背景、不做贴图（曾贴过封面 560×720 一块，已否决）。色系取舱外照片的地球蓝（`#4A8AE8`）、面罩金（`#E8B15C`）、云顶蓝（`#A9CFF5`）、金属银（`#AEB6BE`），外加一档**新生绿**（`--accent-4 #2BB06A`）：蓝是月面上唯一能看见的「别处」，金是面罩里那点反光，绿不属于月球——它是人带上去的植物，也是这套色里唯一会生长、会变色的东西。⛔ 颜色只走 1px 边与条内填充，不铺成大面积渐变。新生绿另有单独的面积口径：**≤2%，只许指认不许铺面**——三个落点是 `.tag-sprout`（嫩芽标记）、`.divider-sprout`（章节细线）、`.card-sprout`（卡顶换绿线的「活物卡」）与材质样片 `.gh-sprout`（黑盘里一道绿地平线加一粒芽）；⛔ 不进背景、不成雾、不参与渐变、不做状态色（成功/警告另有 `--good` / `--warn`）。明度压到 L\* 64（比面罩金暗 12 级、比云顶蓝暗 18 级），转灰后仍分得开。两条硬约束：① 铜版颗粒必须走 `.deck::before` 独立一层（塞进 `background-image` 列表会在瓦片缝上留 40px 光带）；② 底纹是程序生成的真位图，走 `--gh-grain` / `--gh-plate` / `--gh-reseau` 三个 token（`scripts/make-guanghan-tiles.py` 可重出），纹理器按 `png-token` 登记（只登记不上板），⛔ 别当普通截图格重复出图。预览板走统一的 `gen-theme-preview.py`（`guanghan-ave` 分支只换环境层与语汇：暗底、铜版、量测格网、月平线、金属档；01/02/03 分区、色板、规格卡、材质样片的骨架与其他九件完全一致）。材质片用主题自有的 `.gh-*` 九类（墨膜/颗粒/格网/等高圈/棱镜玻璃/金属银/光谱边/夜面黑/新生绿地芽），⛔ 模板的通用 `.d-*` 一个不留；色板与导览语汇已登记进 `check-preview-sync.py`，不再按 WARN 跳过。
 
 完整制作方法与验收判据见 `references/theme-preview.md`（三种 flavor 判据、生成链路、新主题接入 checklist、踩坑）。改完预览必跑 `scripts/check_doc_claims.py` 与 `scripts/selftest.py`。
 主题预览还能截成「风格切片」放主页：`python3 scripts/gen-theme-slices.py` 读九份预览板、隐藏字体授权提示条（`.fb/.lh/.py-fontnote`）、按固定框 380,8–1520,700 裁出板头＋色板＋材质，缩到 900 宽写进 `docs/themes/<slug>.png`；⛔ 预览板版面一变就得同步改裁切框，否则切片会带进下一节。
@@ -94,7 +98,7 @@ python3 scripts/gen-theme-preview.py <主题名> <中文名> <英文名> [--dark
 ## 为什么会有这个 skill（生成背景）
 
 1. **出生背景**：库里那份四维风格系统的 slide-deck 效果不错（下载量最高），但它缺场景页序、演讲者视图、可编辑交付、交付前质检四块；库里另有五个 skill 各补一块——于是收敛成一个入口。改写与许可说明见 `ATTRIBUTION.md`，正文不再逐个点名来源。
-2. **样本来源**：B 出口资产 9 主题——**9 件自建实体**（`century-sq` / `century-ave` / `guanglan-rd` / `friendship-bldg` / `qiu-r` / `panyu-rd` / `fuzhou-rd` / `longhua-si` / `wanhang-fy`），本库是唯一正本；**2026-11-23 起上游主题全数删除**（36 → 28 → 0）；要临时换气质，从 `references/palette-atlas.md` 的六组起手式抄 token，不落成文件；17 族版式（39 式）、三类场景页序、C 出口的外部引擎与三套硬纪律。取自与维护的边界见 `assets/themes/README.md`。
+2. **样本来源**：B 出口资产 9 主题——**9 件自建实体**（`century-sq` / `century-ave` / `guanglan-rd` / `friendship-bldg` / `qiu-r` / `panyu-rd` / `fuzhou-rd` / `longhua-si` / `wanhang-fy`），本库是唯一正本；**2026-11-23 起上游主题全数删除**（36 → 28 → 0）；要临时换气质，从 `references/palette-atlas.md` 的六组起手式抄 token，不落成文件；17 族版式（41 式）、三类场景页序、C 出口的外部引擎与三套硬纪律。取自与维护的边界见 `assets/themes/README.md`。
 3. **未言明的偏好**：要的不是「再来一个模板库」，而是「一次 plan、按需长成三种文件」——所以收敛成一份 `pages/NN.md` 作正本，三个出口都从它派生。
 4. **失败样本**：见下条。
 5. **压缩损失**：上游的 WebGL 背景、37 份规则卷、FX 特效模块（`fx-runtime.js` 及其依赖的 `fx/`，2026-11-14 已连同空壳一并删除）、外部引擎的几何库都没并进来；要这些能力按下方分流表转走上游。
@@ -172,7 +176,7 @@ python3 scripts/gen-theme-preview.py <主题名> <中文名> <英文名> [--dark
 
 `{baseDir}` = 本 SKILL.md 所在目录。全部是 python3 / bash，**不需要 bun、不需要 npm**。
 
-二十四支脚本按用途分五组（建件／出图／七道判据闸／维护闸／字体），**完整清单、依赖、退出码语义**只在
+四十二支脚本按用途分五组（建件／出图／七道判据闸／维护闸／字体），**完整清单、依赖、退出码语义**只在
 [`references/scripts-inventory.md`](references/scripts-inventory.md)（唯一清单；⛔ 别在这里抄第二份）。
 
 两个可选后端（都**装了才用、没装就报降级**，不写进依赖）：`skia-pathops` 让曲线布尔沿曲线真裁（`curves: require` 时缺它就报错），
@@ -324,6 +328,13 @@ python3 scripts/check-prose.py pages/ --emit-spec deck.json   # 派生 spec 给 
 `export-pptx.py` 出件前自动跑同一份闸，红即拒（`--allow-prose` 才放行）。⛔ 别把它放进渲染后——文字不对，
 渲得再准也没用。
 
+**第十条只提醒不判红（P10 平页，2026-11-27）**：一页有要点、却既没有 `lede`、也没有数字、
+也没有证言带/结论带时，闸门出一句警告——「这页只有一个角色，扫读没有落点」。⛔ 它不进 exit：
+spec 里没有字号与字重，判不了视觉上是不是真平，硬判会把合法的纯清单页误红。真想让一页「立起来」，
+照 `references/design-guidelines.md` 的页内层级三条走：文字靠**对比**（放大一个数字 / 一句 lede 单列）、
+形状靠**叠加**（三层为限，底层承载、中层分区、顶层只放标题）、图片靠**溢出**（抠底主体探出色块，
+image 族的 `fig-pop`）。
+
 **先判型，再写**：五型配方（汇报/提案/讲解/复盘/发布）在 `scripts/pick-recipe.py`，由触发词＋结构信号判（中/英/日都认，中文命中计 2、外文计 1），
 两型都对就分段写、不混段。判据管「够不够密」，配方管「像不像这一型」：
 
@@ -363,13 +374,13 @@ python3 scripts/check_doc_claims.py                                    # 文档�
 
 ## References
 
-全部 59 份，文件名即 `references/` 下的路径，按用途分组：
+全部 63 份，文件名即 `references/` 下的路径，按用途分组：
 
-- **流程**：`references/workflow.md` / `references/prose-gate.md`（成稿闸九条）/ `references/prose-recipes.md`（五型配方）/ `references/analysis-framework.md` / `references/archetypes.md` / `references/confirmation.md` / `references/confirmation-more.md` / `references/outline-template.md` / `references/outline-slide-templates.md` / `references/page-record.md`
+- **流程**：`references/naming.md`（名称与读音、典故与未核声明）/ `references/workflow.md` / `references/prose-gate.md`（成稿闸九条）/ `references/prose-recipes.md`（五型配方）/ `references/analysis-framework.md` / `references/archetypes.md` / `references/confirmation.md` / `references/confirmation-more.md` / `references/outline-template.md` / `references/outline-slide-templates.md` / `references/page-record.md`
 - **出口**：`references/path-a-image.md` / `references/path-b-html.md` / `references/path-c-editable.md` / `references/effects-lens.md`（可选：玻璃透镜位移场）
 - **风格与四维**：`references/styles-unified.md` / `references/styles-blueprint.md` / `references/styles-corporate.md` / `references/styles-minimal.md` / `references/styles-notion.md` / `references/styles-bold-editorial.md` / `references/styles-editorial-infographic.md` / `references/styles-intuition-machine.md` / `references/styles-scientific.md` / `references/styles-dark-atmospheric.md` / `references/styles-pixel-art.md` / `references/styles-vintage.md` / `references/styles-watercolor.md` / `references/styles-sketch-notes.md` / `references/styles-hand-drawn-edu.md` / `references/styles-chalkboard.md` / `references/styles-vector-illustration.md` / `references/styles-fantasy-animation.md` / `references/styles-curio-cabinet.md` / `references/dimensions-texture.md` / `references/dimensions-mood.md` / `references/dimensions-typography.md` / `references/dimensions-density.md` / `references/dimensions-presets.md`
-- **设计与文案**：`references/design-guidelines.md` / `references/design-visual.md` / `references/layouts.md` / `references/style-audit.md`（外面真件的字号与几何实测）/ `references/chart-grammar.md`（数据形状→图型判据） / `references/palette-atlas.md`（备选配色起手式） / `references/content-rules.md` / `references/base-prompt.md`
-- **交付与维护**：`references/taste-deck.md` / `references/qa-checklist.md` / `references/presenter.md` / `references/modification-guide.md` / `references/preferences-schema.md` / `references/theme-preview.md` / `references/palette-check.md` / `references/theme-to-export.md` / `references/theme-bitmap.md` / `references/theme-bitmap-mask.md` / `references/theme-marble-veins.md` / `references/theme-full-decks.md` / `references/scripts-inventory.md`
+- **设计与文案**：`references/design-guidelines.md` / `references/design-visual.md` / `references/layouts.md` / `references/layout-corpus.md`（50 版式结构语料，择族规则回归金样本）/ `references/style-audit.md`（外面真件的字号与几何实测）/ `references/chart-grammar.md`（数据形状→图型判据） / `references/palette-atlas.md`（备选配色起手式） / `references/content-rules.md` / `references/base-prompt.md`
+- **交付与维护**：`references/taste-deck.md` / `references/qa-checklist.md` / `references/pptx-hygiene.md`（可改件体检 H1–H10） / `references/geometry-exits.md`（几何三出口对账 G1–G16） / `references/presenter.md` / `references/modification-guide.md` / `references/preferences-schema.md` / `references/theme-preview.md` / `references/palette-check.md` / `references/theme-to-export.md` / `references/theme-bitmap.md` / `references/theme-bitmap-mask.md` / `references/theme-marble-veins.md` / `references/theme-full-decks.md` / `references/scripts-inventory.md`
 
 常用几份的用途：
 
@@ -384,6 +395,8 @@ python3 scripts/check_doc_claims.py                                    # 文档�
 | `references/path-c-editable.md` | 交外部引擎、回读核验、引擎门与降级 |
 | `references/taste-deck.md` | deck 适用版反 AI 腔禁型（16 照用／7 换说法／6 不适用） |
 | `references/qa-checklist.md` | 交付前 13 条（通用 11 + 出口 2） |
+| `references/pptx-hygiene.md` | 可改件结构残留体检 10 条（H1–H10）与 `check-pptx-hygiene.py` 用法、三态退出码 |
+| `references/geometry-exits.md` | 几何三出口对账 16 条（G1–G16）、坐标系换算表、降级声明 schema 六字段、`check-shape-parity.py` 用法与四态退出码 |
 | `references/theme-bitmap-mask.md` | 第三角色掩膜的规格：一图两用（金脉 `::after` / 白脉 `::before` 转 180°）、`file://` 必内联 |
 | `references/theme-marble-veins.md` | 脉的排列组合：`--alt` 四旋钮（裁切/旋转/缩放/对比）、三主题配对表、两条做不通的路 |
 

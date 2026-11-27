@@ -26,8 +26,10 @@ import re
 import sys
 from pathlib import Path
 
-PX_PER_IN = 120.0          # 与 export-pptx 同一把尺：1600 px 对应 13.333 in
-EMU_PER_IN = 914400
+# 同一把尺：1600 px 对应 13.333 in，真值在 assets/metrics.json，⛔ 不要手抄 120
+import metrics as mx  # noqa: E402
+PX_PER_IN = mx.PX_PER_IN
+EMU_PER_IN = mx.EMU_PER_IN
 
 
 def emu_px(v) -> float:

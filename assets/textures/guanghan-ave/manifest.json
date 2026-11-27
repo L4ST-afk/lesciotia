@@ -1,0 +1,99 @@
+{
+  "theme": "guanghan-ave",
+  "source": "../themes/guanghan-ave.css",
+  "source_sha256": "b6f55a1352811a0e5b0aa4410b589e18690d36d38a1f19a8853631c5aaf3ea35",
+  "generated": "2026-11-27T14:42:37",
+  "renderer": "chrome-headless",
+  "palette": [
+    "#03121A",
+    "#04220F",
+    "#05060A",
+    "#090B11",
+    "#2BB06A",
+    "#4A8AE8",
+    "#5B636C",
+    "#8B98A6",
+    "#A9CFF5",
+    "#AEB6BE",
+    "#B6C2CE",
+    "#E7EAED",
+    "#E8B15C",
+    "#F1F5F8",
+    "#FF7A8A",
+    "#FFC857"
+  ],
+  "files": [
+    {
+      "file": "mat-gh-grain.png",
+      "kind": "material-class",
+      "class": "gh-grain",
+      "w": 320,
+      "h": 320,
+      "sha256": "708ead125560ceee159374348f4e6ee6bc55838eed0e44fb1a1971e7ea13d73d"
+    },
+    {
+      "file": "mat-gh-ink.png",
+      "kind": "material-class",
+      "class": "gh-ink",
+      "w": 320,
+      "h": 320,
+      "sha256": "a6d81ae7ccc6b5630402022a17e1904bd71ac54260b758ed8c20d8f606456a81"
+    },
+    {
+      "file": "mat-gh-sprout.png",
+      "kind": "material-class",
+      "class": "gh-sprout",
+      "w": 320,
+      "h": 320,
+      "sha256": "a46e60256b1e3bd33259a32aa45c24dd8ae8f47d0dba3d1579f1aa5b73241c75"
+    },
+    {
+      "file": "mat-glass.png",
+      "kind": "material-class",
+      "class": "glass",
+      "w": 320,
+      "h": 320,
+      "sha256": "8bd48fb9d50bea90ccc979f59657df5cdc353f129ab354f295add5b6eb54b8c6"
+    },
+    {
+      "file": "tex-gh-reseau.png",
+      "kind": "svg-token",
+      "token": "gh-reseau",
+      "tile_w": 96,
+      "tile_h": 96,
+      "w": 192,
+      "h": 192,
+      "sha256": "2aeae909bcc2a3b7fc582afadbb6f09fb509d5b8546ec05f494a20219e7d32bc"
+    },
+    {
+      "file": "grain.png",
+      "kind": "png-token",
+      "token": "gh-grain",
+      "tile_w": 480,
+      "tile_h": 480,
+      "w": 480,
+      "h": 480,
+      "sha256": "e9ee5ca4e6cf99caa792ff9280a8ce286a10a4e7eae22ef7b3ee5aa61cfa0e7c"
+    },
+    {
+      "file": "plate.png",
+      "kind": "png-token",
+      "token": "gh-plate",
+      "tile_w": 1600,
+      "tile_h": 900,
+      "w": 1600,
+      "h": 900,
+      "sha256": "dce9606a6e47c3a1e89b059f6af8d04aef4a8822733d25b63a22b7e9a422fa75"
+    },
+    {
+      "file": "board.png",
+      "kind": "board",
+      "w": 1128,
+      "h": 928,
+      "sha256": "8836da3edc469f23ef50478e357e28ca336e5fd01e5d2ee94b82f484c1eab0f3"
+    }
+  ],
+  "unknown_material_like": [
+    ".gh-reseau"
+  ]
+}

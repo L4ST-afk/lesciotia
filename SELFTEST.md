@@ -2468,3 +2468,263 @@ C 侧 4 页，两条降级逐条打印（甘特→表格、模块格→列表）
 
 **已验证**：Chrome 计算样式探针读 `--bar-radius` 与 `border-radius` 均为 `8px`（不是 999px、不是 0）；
 世纪广场/世纪大道两页各出「默认胶囊 / 圆角矩形」对照，同页仅角部变化，材质、渐变、数值色不动。
+
+## 1.2.77 · 第十件瓦作「广寒大道」
+
+**来源**：用户给了一张黑底白 K、白噪点、横向 RGB 色散的参考图，要求从 `guanglan-rd` fork 一版暗色
+Frutiger Aero，命名「广寒大道 Guanghan Ave」——名字既是广兰路的语音姊妹（Guanglan/Guanghan），
+也预判了新一轮登月之后月面上真会出现这条路。矿物比例取自 CNSA《月背土壤，成分揭秘!》：
+斜长石 32.6% / 辉石 33.3% / 玻璃 29.4%，底色取月壤暗、主色取月面反射的冰蓝。
+
+**设计判据**：月球没有空气 ⇒ 没有空气折射。所有用于制造「暧昧」的柔光渐变一律压成硬边：
+明暗交界是一刀线，高光在 16px 处折一次；品红/琥珀只允许出现在 1px 棱镜边上（按钮、卡片、比例条各一条），
+⛔ 不许铺成大面积渐变，更不许把「谢谢」做成整字彩虹。注意：收束页不是 md 写的，是
+`md2deck.py` 自动生成、且固定带 `.gradient-text`；所以拦法只能是主题里覆写
+`.gradient-text{background:none;-webkit-text-fill-color:var(--text-1)}`，⛔ 不要以为删掉 md 标记就够了
+（删了也不会消失，页是脚本生成的）。
+
+**两条工程坑（都已在 CSS 注释里钉住）**
+1. 铜版颗粒不能写进 `background-image` 多图层列表：Chrome 在 480px 瓦片缝上留约 40px 亮带。
+   必须走 `.deck::before` 独立一层（`z-index:0`、`pointer-events:none`）。
+2. `background: var(--token) 0 0/480px 480px repeat` 这种「token + position/size」shorthand 在 var 参与时
+   被整条丢弃；位置/尺寸/重复必须拆成三个显式列表，层数与列表项一一对应（曾因 9 层配 8 个 size 出现横带）。
+
+**新产物**：`assets/themes/guanghan-ave.css`、`assets/textures/guanghan-ave/{grain.png,moon-etch.jpg,board.png,manifest.json}`、
+`examples/previews/guanghan-ave-theme-preview.html`（1.2.81 起走统一 `gen-theme-preview.py`，自建版式与模板已删）。纹理器新增 `png-token` 类型：真位图原图只登记、不上材质板，
+避免与材质截图格重复（板上仍是 3 格）。
+
+3. 截图抢跑：`render-png.sh` 原预算 4000ms，大图（月面 510KB + 颗粒）还没解码就截，圆盘位置空白；
+   已把默认预算提到 8000ms。⛔ 不要因一次空白截图就改 CSS。
+
+**闸门读数**：`check-theme-textures` 10 主题 0 提醒；`check-preview-sync` 10 主题 0 FAIL；
+`check-theme-colors` 10 主题；`check_doc_claims` 486 项全过（themes=10 / references=62）。
+
+## 1.2.78 · 去掉具象月球，补铜版墨膜砖
+
+用户判定：**不要有具象化的月球**。据此删掉封面右下那块月面照片圆盘（`moon-etch.jpg` 及其 `--gh-moon` token、`.gh-moon` 类、`mat-gh-moon.png`），
+改成纯 CSS 的等高圈＋排线：环形山只以线的疏密暗示，不出现任何天体照片或球体高光。
+
+随后用户要求背景「更多这种铜版黑白分明感，可以生成 tile」。落成 `assets/textures/guanghan-ave/plate.png`（1024、RGBA、32KB）：
+细砂目按低频云团聚散：墨是 4–6px 的硬边碎屑，不是实心斑块（会看成石头），也不拉成条（会看成下雨）；覆盖率 2.6%、alpha 240 已烘进图，CSS 不再调 opacity。
+`.deck::before` 铺两层（墨膜 900px + 细点 480px），长手写法列表，另加 `radial-gradient` 遮罩把版面中央压到 32%、四缘 100%。
+
+**两条坑**
+1. ⛔ 不要用 2×2 镜像拼砖来「去接缝」：镜像会把噪声折成对称的蝴蝶/人脸状斑，一眼就看得出。周期噪声（FFT 带通，边界天然回绕）才是正解。
+2. ⛔ 多层底板仍不能写 `background` shorthand；`background-image/size/position/repeat` 四个显式列表，项数与层数一一对应。
+
+**随后两轮补充**
+- 十字星：`stars.png`（1024、26 颗、四向细芒＋亮核）。⛔ 画星要按 3×3 环绕坐标各画一次，否则贴边的星被裁掉，平铺时露出直缝。
+- 铜版排线：`plate.png` 改成 1600×900 整幅一张，四角各长一片交叉排线（104° 与 14° 互压），中腹留黑；⛔ 全屏碎屑会看成下雪，⛔ 平铺砖会露出重复的团。`.deck::before` 三层（星 1200 / 排线 cover / 细点 480）。
+- ⛔ 背景不铺彩色雾：`prism.png` 在暗底上发脏，已删除；棱镜只留 1px 边。
+- 色系：按舱外照片取地球蓝 `#4A8AE8`（压 `#05060A` 5.1:1）、面罩金 `#E8B15C`、云顶蓝 `#A9CFF5`；卡片与三列卡顶边各压 1px 全光谱，按钮加一层极薄光谱外晕。
+- 两张砖都可复现：`python3 scripts/make-guanghan-tiles.py`。
+
+**闸门读数**：`check-theme-textures` 10 主题 0 提醒（plate / stars 登记为 png-token）；`check-preview-sync` 10 主题 0 FAIL；
+`check-theme-colors` 10 主题 `with_fail=0 / comp_fills=0`；`check_doc_claims` 486 项全过。
+
+## 1.2.81 · 断行真值源 metrics.json（P0-1，2026-11-26）
+
+**问题**：字宽换算常量以前散在三处手抄——`export-pptx.py` 的 `PX_PER_IN = 120.0`、
+`pptx-to-html.py` 的同名常量、`wash_bridge.py` 的 `120`，外加两个更隐蔽的字宽魔数
+（拉丁 0.55 em、等宽 0.6 em）。改一处漏两处，断行「这版看着对、那版差半字」。
+
+**做法**：真值只留一份 `assets/metrics.json`，由 `scripts/measure-metrics.py` 用
+fontTools 读随包字体实测生成（`--check` 模式只比对不写、不一致 exit 1）。
+`scripts/metrics.py` 是三出口共用的唯一入口：定位文件、校验必备字段、缺文件或缺字段
+**硬失败**并给出生成命令（静默回落魔数＝把真值源又变回手抄，闸门从此查不出漂移）。
+
+三出口共读这一份：
+
+- **C 出口** `export-pptx.py`：`PX_PER_IN`、`ADV_CJK`、`ADV_MONO_RATIO` 一律取自
+  metrics；中文一字宽 = `size/72 * PX_PER_IN * ADV_CJK`（不再隐式 1em）。
+- **B 出口** `scripts/preview-template.html`：模板只留 `__LESCIO_METRICS_JSON__` 占位块，
+  `gen-theme-preview.py` 出片时把整份 JSON 注入（`file://` 打开也能读到，不靠 fetch）；
+  模板与脚本注释里只许出现「真值在哪」的说明，⛔ 不许出现手抄换算（含「11pt 约 18.3 像素」这类）。
+- **回解出口** `pptx-to-html.py` / `wash_bridge.py`：刻度与换算同读 metrics。
+
+**幂等**：产物不含时间戳、键序固定（`sort_keys`）、浮点统一 `round(6)`。
+连跑三次 md5 一致（实测 `78ce0e79…`）。
+
+**闸门**：`check-fonts.py` 新增 **F9**——F9a 主题 `@font-face` 声明的字体文件必须在
+`metrics.fonts` 登记；F9b 登记的 `adv_cjk` 必须与字体重新实测一致（容差内）——
+把任一 `adv_cjk` 改 +1 该闸必红（selftest 内置负例：改回即消）。
+
+**验收条款（本卡，2026-11-26 实测）**：
+
+1. `assets/metrics.json` 存在且为合法 JSON，含 `adv_cjk`、`PX_PER_IN`、字距对
+   （`line_height_em` / `line_spacing`）三类字段。
+2. `python3 scripts/measure-metrics.py` 能生成该文件，且连跑两次输出字节一致（幂等）；
+   `--check` 与盘上文件一致时 exit 0。
+3. `export-pptx.py` 与 `scripts/preview-template.html` 不再含手抄字宽常量，均改读 metrics.json
+   （selftest「无第二份手抄刻度」判据：扫 `PX_PER_IN = 120`、`* 0.55`、`/ 72.0 * 0.6`、`18.3px` 四类形态）。
+4. `check-fonts.py` 的 F9：主题声明的字体必须存在于 metrics（F9a）；任一 `adv_cjk` 改 +1 后该闸必红（F9b）。
+5. `cd skills/来雪亭Lesciotia && python3 scripts/selftest.py` 全绿（含「B 出口注入真值、占位无残留」与「F9 负例」两条）。
+## 1.2.93 — 读数拆六项：未识别单列、自证分三档、why/override 拆字段
+
+- **起因**：1.2.92 把「自证／裁定」拆开后，外部评审（loomy 通道 GLM-5.3-Flash，本机 388 s）指出两处口径漏洞，复核后一条成立、一条不成立：
+  - **成立且比它估的严重**：`if r is None: hit += 1` 把「规则压根没判出」记进自证。它说「当前语料无条目落入」，实测 **5 条**——`architecture` `layers` `schedule` `section` `split`。这 5 条不是规则判对，是人给了金标。
+  - **不成立**：它说「判向不符且无注释」没有分支。代码里 `else → soft += 1` 就是这一支，实测 0 条，是口径完整。
+- **改法一（未识别单列）**：`rule()` 返回 None 而金标有解 ⇒ 计入 `unrecognized`，**不计命中**；md 增「未识别清单」一节。读数因此从 `50/50（自证 38＋裁定 12）` 变为 `45/50（自证 33＋裁定 12）、未识别 5`。
+- **改法二（自证分三档）**：自证内分 `plain` 30 ／`why_note` 2（`columns` `panels`）／`calibrated` 1（`references`）。GLM 判：命中度量的是「当前规则与金标是否一致」，注释是元信息，**带注不改计法**，只改复核优先级——校准注的自证是判据改动后的结果，可信度打折但不从命中数里剔。
+- **改法三（拆字段）**：`why_diff` 一字段两义，拆成 `why`（接法说明：这条版式凭什么由本族式接住）与 `override`（改判说明：`{prev, reason}`，人把规则判向或原金标压过）。迁移 15 条：12 裁定 ＋ `references` → `override`（`prev` 冻结迁移时的判向，`references` 记「原判本库无此骨架，过严」），`columns` `panels` → `why`。另清掉 3 个空字符串 `why_diff` 键（`L05` `L32` `L48`，此前是空占位）。
+- **⛔ 判据是判向，不是注释**：裁定清单引言写明「收录规则判向 ≠ 金标者；写过注释但规则同向的 3 条不在此列」。⛔ 也别反读成「凡有注释就豁免」——注释不改变计法。
+- **读数**：命中 45/50（自证 33 ＝ 无注 30＋接法注 2＋校准注 1；人工裁定 12）、未识别 5、无解 0、误配 0、分歧 0。`--regen-md` 幂等（连跑两次 md5 相同）。
+- **顺手修掉一处真·空失败消息**（本轮自检自己撞上的，正是禅院塔刚立的 §2.398）：`selftest` 跑 `check-fit`，Chrome 偶发 120 s 无回话 → `TimeoutExpired` 抛出、stdout 为空 → 屏幕上只剩「FAIL 装得下闸不过：」后面 0 字；同一份代码重跑又是绿的。
+  - `check-fit.py`：`chrome_dump` 第一次超时后**重试一次**；两次都无回话才抛 `ChromeSilent`，计入「环境类」，只印 `⚠ <页>：Chrome 两次无回话（120 s×2）`，退出码 **3**（⛔ 不写成「余量不足」——那是把环境债记成代码红）。有真溢出的仍 exit 1。
+  - `selftest.py`：`rc=3` 印 `⚠ 装得下闸没量到（环境类）`；真红时把 stdout／stderr 都取来、都没有就写「（stdout 与 stderr 都为空）」，⛔ 不再留 0 字；负例探针超时也单独写明。
+  - 实测：单跑 `check-fit` 连过（`可以交付`，rc=0），不再时红时绿。
+
+## 1.2.92 — 覆盖闸读数拆五项：自证 / 人工裁定 分开报
+
+- **起因**：1.2.91 两次翻船后复核发现，报出去的「命中 50/50、无解 0、误配 0、分歧 0」里，**12 条不是规则自证**——规则判 A、金标写 B，靠 `why_diff` 压过规则计为命中。混在同一个数里，读者无从知道 24% 的结论是人判的（外部评审席 perch 判「必须本轮补」的正是这条口子，它给的改法是「豁免降为普通注记」；实测那样读数会从 50/50 掉成 **38/50、分歧 12**，所以改成拆项而不是降级）。
+- **改法**：`read_out()` 把「规则与金标一致」与「规则不符但挂了 why_diff」分成 `hit` / `manual` 两个计数，打印与 md 抬头都写成 `命中 50/50（自证 38 ＋ 人工裁定 12）`；`--json` 多一个 `manual` 字段；md 新增「人工裁定清单」一节，逐条列 金标 vs 规则 ＋ 理由首句 ＋ 复核条件。
+- **复核条件**：`why_diff` 条目可带 `recheck`（一句「什么时候该回头重判」）。12 条老裁定已逐条补上（例：`cover`「若 rule 认出封面结构（单图＋大标题＋无正文）即为自证，删本条」）。缺 `recheck` 只告警不拦，但清单里显示 `⚠ 无复核条件`——⛔ 不硬红：硬红会把「有裁定」变成「有裁定且写得出条件」的两道门，人就会去写一句空话。
+- **⛔ 不许再报「50/50 全覆盖」**：正确说法是「50/50，其中自证 38、人工裁定 12」。`rule()` 判偏的 12 条是真债，清单里每条都写了解它的判据条件。
+- **读数**：不变 50/50、无解 0、误配 0、分歧 0；变的是口径与可见性。
+
+## 1.2.91 — tree 判进 arch（`shape=tree`）· 清单 v3 收尾
+
+- **判据**：`rule()` 在 `band_block` 之前新增 `{'root','children'} ⊆ names` 且 `types ⊆ {'text'}` ⇒ `('diagram','arch')`。⛔ 判据只写这两条：`names & band_block` 对 tree 恒真（root/children 本来就在排除表里），拿它凑强度是自欺。⛔ 不动 matrix / bands / pyramid。
+- **金标**：`tree` 由「无解」改 `diagram/arch`。**原判为什么错**：闸门按「规则返回 None ⇒ 记缺口」计数，tree 一直没有 `why_diff`，因此它当了很久的「没有骨架」；实际 root→二级→子项就是 arch 的「分层块＋色阶主次」，只是把等宽横带改成缩进递窄。
+- **⛔ 没补 why_diff**：改判后再挂 `why_diff`，会让闸门在「规则与金标不符」时也按命中计（1.2.86 那套口径的副作用），等于给错判开一条免罚口子；原判缘由记在本节与卡里。
+- **参数**：`layouts.css` 加 `.arch.tree`（缩进＋递窄 100/92/84/76%，每级右缩 4%）；`diagram.html` 的 arch 段与 `_families.json` 的 diagram 族各补一句。**渲染限制写死**：`children` 槽型是 text ⇒ 只画单列子项，⛔ 不画连线／箭头（画不出多分支，⛔ 假装能画；线在 C 侧最先丢，一丢就散成三行）。族数 17、式数 41 不变。
+- **读数**：49/1/0/0 → **50/50、无解 0、误配 0、分歧 0**（清单 v3 的四条缺口＋五条无解全部结清）；`--regen-md` 重写 `layout-corpus.md`。
+- **外部判据来源**：元宝与 DeepSeek 两席判接（`diagram/arch`＋`shape=tree`），Gemini 判 abstain。分歧实质是「择式层认不认得出」vs「渲染层画不画得出」，本库择式只看槽名槽型，故取前者，渲染限制落进参数说明。
+- **C 侧**：arch 仍走既有降级（C 的 table 页型），缩进递窄丢失，无额外降级条。
+- **顺手修的隐患**：`--regen-md` 原先只重写表与无解清单，md 抬头那段手写读数（「命中 43/50、无解 7」）一直停在旧值——本章节把读数写成 50/0/0/0，md 抬头却写 43/7，两处自相矛盾（评审席正是抓着这条判 fail 的）。现 `regen_md()` 复用同一份 `read_out()`，抬头读数、无解那句、族式数、以及「怎么用」第 2 条的括注一律按本次读数重写；幂等（连跑两次 md 逐字相同）。⛔ 后续不要手写这几个数。
+
+## 1.2.90 — pyramid 判进 arch（`shape=pyramid`）
+
+- **判据**：`rule()` 在 `band_block` 之前新增 `names == {'levels'}` 且 `types == {'list'}` ⇒ `('diagram','arch')`。⛔ 必须带 `types == {'list'}`：只有 `levels` 而槽型是 text 的只是「说明型层级」，画不成块，留在缺口；也⛔ 不动 `band_block`（`levels` 仍在排除表里，改它会让 text-band 与 arch 互相抢）。
+- **金标**：`pyramid` 由「无解」改 `diagram/arch`，删原 `why_diff`。原话「层级金字塔本库无骨架（diagram 只有 flow/arch）」判错了：arch 就是「分层块＋色阶主次」的骨架，金字塔只是把等宽横带改成逐层收窄，属排布参数。
+- **参数**：`layouts.css` 加 `.arch.pyramid`（tier 逐层收窄并居中，宽度 100/84/68/52%，第 4 层起维持最窄；`.tname` 收窄到 120px 居中）；`diagram.html` 的 arch 段补 params 行、`_families.json` 的 diagram 族补 `params`。⛔ 不画梯形斜边（clip-path 在 C 侧必丢，斜边一丢就退化成普通分层块）、⛔ 不新配色。族数 17、式数 41 不变。
+- **读数**：48/2/0/0 → **49/1/0/0**（无解只剩 `tree`）、误配 0、分歧 0；`--regen-md` 重写 `layout-corpus.md`。
+- **C 侧**：arch 仍走既有降级（C 的 table 页型），收窄形与斜边缺失，无额外降级条。
+
+## 1.2.89 — bands 判进 text-band（`band=strip`）
+
+- **判据**：`rule()` 在 text-band 分支之后新增 `types ⊆ {'text','list'}` 且 `{'bands'} ⊆ names` 且带 `statement|conclusion` ⇒ `('text','text-band')`；⛔ 不动 `band_block` 成员——把 `bands` 从排除表里删掉会让 `panels/levels` 一类也连带改判。
+- **金标**：`L07 bands` 由「无解」改 `text/text-band`，删原 `why_diff`。原话「分层带是并列横向带，不是『一句主句+要点+结论』」判错了：这条版式自带 statement 与 conclusion 两个带位，骨架就是三段式，横带只是中段参数。
+- **参数**：`layouts.css` 加 `.vb-strip` 一组（通栏色带 2–3 条，左大号褪色衬线词 `.vb-word`＋右一句说明；靠 `--surface-2` 底色与留白，⛔ 不画边框线）；`text.html` 的 text-band params 与 `_families.json` 的 text 族 params 各补一句 `band=strip`。⛔ 不新增 section，族数 17、式数 41 不变。
+- **读数**：47/3/0/0 → **48/2/0/0**（无解只剩 `pyramid tree`）、误配 0、分歧 0；`--regen-md` 重写 `layout-corpus.md`。
+- **C 侧**：`text-band` 仍走既有降级（C 的 bullets 页型），横带与褪色大词一并丢失，无额外降级条。
+
+## 1.2.88 — matrix 判进 data-panels（`layout=quadrant`）
+
+- **判据**：`rule()` 新增 `{'items','highlight'} ⊆ names` 且 `types ⊆ {'text','list'}` ⇒ `('data','data-panels')`；位次排在 `names & {'items','descs'}` 兜底之前，否则永远走不到。没有 `highlight` 的普通四列卡片仍走 text 兜底（不误吞）。
+- **金标**：`L27 matrix` 由「无解」改 `data/data-panels`，删掉原 `why_diff`——原话「二维矩阵本库无骨架」判错了：四格＋点亮一格就是多栏面板的象限参数，不需要另立双轴骨架。⛔ 只改 rule 不改金标读数不动（本卡起算 46/4→46/4 实测；1.2.85 那次是 45/5→45/5，别混用）。
+- **参数**：`layouts.css` 加 `.dp-quad`（2×2 两列 + 十字大间距，象限靠留白认、⛔ 不靠新配色；highlight 仍用 `.dp-panel-accent`）；`data.html` 的 data-panels params 补 `layout=quadrant`；`_families.json` 的 data 族 params 同步一句。族数 17、式数 41 不变，⛔ 不新增 section（L2 段数＝式数）。
+- **读数**：命中 47/50、无解 3（`bands pyramid tree`）、误配 0、分歧 0；`--regen-md` 重写 `layout-corpus.md`，⛔ 不手改表。
+- **C 侧**：仍走 data-panels 既有降级（C 的 bullets 页型），丢失项为「象限排布与分栏关系」，无额外降级条。
+
+## 1.2.87 — 页内层级三条 + 图族放主体溢出（pop）+ P10 平页提醒
+
+- **来源与取舍**：《领导：你这PPT没有层次感……》（跟学个P／小木，2026-11-26）讲的是视觉层级——文字靠对比、形状靠叠加、图片靠溢出。本库梁架管结构、瓦作管 token，照搬会并行出第二套样式，所以只收三样。
+- **判据**：`references/design-guidelines.md` 的「Visual Hierarchy Principles」后接「页内层级：对比 / 叠加 / 溢出」，三元素一条一格，各给判据与反例；写死两条口径——承载块最多叠三层（底层承载／中层分区／顶层只放标题），色阶深浅只表达主次、⛔ 不当配色偏好。
+- **只收四招**：文字对比只写案例里有实证的四条（放大关键数据／加粗／字号字重成对对比／封面换字体）。⛔ 不替原文凑「八种方法」：第 5–8 条在本库没有对应字号/字重令牌，写了也落不成样式。
+- **参数**：`layouts.css` 新增 `.fig-pop`（`overflow:visible` + `translateY(-4%) scale(1.06)` + `drop-shadow` + `::before` 垫身后色块），`image.html` 的 image-single 补 params。族数 17、式数 41 不动；L7 绿（`fig-pop` 有样式）。⛔ 只对透明底图有效：JPG 溢出＝一个白方块探出去。
+- **成稿闸**：P10 平页——有要点却无 lede、无数字、无 statement/conclusion ⇒ **只出警告、不进 exit**。实测：纯清单页红 0／警告 1 exit 0；有 lede 时不响；有数字时不响；`--strict` 才会当红。
+- **读数与 C 侧**：语料闸仍 46/50、无解 4、误配 0、分歧 0（本卡不碰语料）；C 出口不认 `fig-pop`，按普通图导，降级条数与不带 pop 时同数。
+- **修掉的旧账**：`image.html` 的 image-single 与 image-split 两节原先把「满幅图：加压字与 scrim」那行 params 复制粘贴过去（说的不是本节），一并改成各自的参数说明。
+
+## 1.2.86 — references 判进 text/text（ref 参数）
+
+- **判据**：`rule()` 末尾加显式分支 `names == {'refs'} and types == {'list'} and len(slots)==1 ⇒ ('text','text')`。现状本来就判 text/text（走到最后那条单槽兜底），这条是把它写成可读的判据，⛔ 不是改结果；⛔ 也不是判 quote（quote 要槽名 text）。
+- **金标**：`references` 由「无解」改 `text/text`，`why_diff` 写明「编号文献清单＝纯列表文本，不需要主句/结论带，原先判无骨架过严」。
+- **段参数**：`text` 段补 `ref` 参数——`ol.ref-list` 编号＋悬挂缩进，`>8` 条加 `.ref-list--two-col` 分两栏；样式落 `layouts.css` 的 `.ref-list*`。
+- **成稿闸**：P4 给文献页另立尺子（`ref: true` ⇒ 单条 ≤90 字、不判句读）。⛔ 不加这条，合法参考文献条目一律红（实测 39/47 字的条目被判「上限 19」）。
+- **读数**：命中 46/50、无解 4（`bands matrix pyramid tree`）、误配 0、分歧 0。
+- **C 侧**：走 text 式既有声明，如实降 C 的 bullets 页型（丢失「两栏/三栏降为单列」），无额外降级。
+
+## 1.2.85 — data-panels（多栏面板）
+
+- **新式**：`data` 族第四式 `data-panels`。并列 2–4 栏，每栏＝小标题＋1–2 条；栏间靠留白与一条 3px 顶边区分，⛔ 不画竖线（竖线在 C 侧降级时最先丢）。末栏可加 `.dp-panel-accent`。栏数走 `g2/g3/g4`，不另立式。
+- **择式规则**：`check-recipe-coverage.py` 的 `rule()` 新增两判据——① 版式名 `columns` 且槽型 ⊆ {text,list}；② 有 `panels` 槽并带 `weights` 或 `statement|conclusion`。⛔ 单凭 `panels` 槽名会误吞上游 `split`（它唯一的槽就叫 panels），所以必须带第二个骨架事实。
+- **语料读数**：命中 45/50、无解 5（`bands matrix pyramid references tree`）、误配 0、分歧 0。`panels`/`columns` 两条金标由「无解」改为 `data/data-panels`，`why_diff` 写明判据。
+- **C 侧**：`c_fallback.by_style['data-panels']` → C 的 bullets 页型，丢失项为「栏与栏的分栏关系」。
+- **闸门**：check-layouts 17 族/41 式；preview-sync、fonts 全绿；selftest 16 PASS。
+
+## 1.2.84 · text 族补 text-band（证言带 + 结论带，P1）
+
+**起因**：语料闸（1.2.83）指出无解 12 条，其中 `band / bands / problems / topics / need_cards / risks`
+是同一族缺口——本库 text 族只有要点，**没有「一句主句压在上、一句结论收在下」的三段式**，
+所以任何「证言带 + 要点 + 结论带」的页面都接不住。
+
+**做法**（B/C/闸三处同步，缺一处就红）：
+1. `assets/layouts/text.html` 加一段 `data-style="text-band"`：证言带（`.vb-stmt`，左侧竖线压住一句主句，比正文大一档）
+   ＋ 要点区（沿用 `card`）＋ 结论带（`.vb-conc`，底部整条答「所以呢」）。⛔ 证言带写多句就退化成 `lede`，
+   结论带写多句就退化成要点。
+2. `assets/layouts.css` 补 `.vb-stmt / .vb-src / .vb-conc` 三条样式（L7 要求用到的 class 都有定义）。
+3. `_families.json`：text 族 `styles` 追加 `text-band`，并给它补 `c_fallback`（C 无证言带与结论带 ⇒ 退 C 的 bullets 页型（要点清单），
+   主句并入首行 lede、结论带退成末条要点，强调层级丢失）。
+4. `check-recipe-coverage.py` 的 `rule()` 加一路：纯文字/清单 + 有 `statement|conclusion` ⇒ `text/text-band`；
+   排除表（`tiers/sides/levels/bands/root/children/panels/arcs/accents/ring/center/periods/tasks/cells/phases`）
+   是各自有骨头的形状，它们带 statement 只是顺带写了句主句。
+
+5. `scripts/check-prose.py` 两处跟着改（不改就是「B 侧能写、C 侧出不了片」）：
+   P8 的正文取词加上 `statement`/`conclusion`（否则三段式好页被判 12 字空页）；
+   P0 必填槽位对 `text-band` 改判「title + statement + items/points + conclusion」四样，
+   缺一样照样红（放宽槽名，不放宽牙齿）。
+   负例实跑：缺证言带 / 缺论据 两页各 exit 1 并点名，好稿 exit 0。
+
+**C 侧降级实跑（六字段原文）**：`export-pptx.py /tmp/tb2.spec.json --json` exit 0，
+打印 `↓ 第 2 页「text-band」降级为 bullets（丢失…）`，manifest 记
+`{出口:C, 对象:text/text-band, 丢失项:C 无证言带与结论带…, 原因:C 侧页型只有 13 类…, 替代物:bullets, 版本:1.2.84}`
+——条款 4「C 可降级但须打印并留六字段」在此式上有了 live 证据，不是交接单自述。
+
+**读数**：`check-layouts` 17 族 / **40 式** 0 红（L2 段数==styles、L8 c_fallback 都过）；
+`check-recipe-coverage` **命中 43/50、无解 7、误配 0、分歧 0**（上一版 38/12）；`selftest` 16 PASS / 0 FAIL。
+
+**倒退防护**：`--regen-md` 重写语料表后仍须 43/50；无解若因新式回涨，说明 rule 的排除表写宽了。
+
+
+## 1.2.83 · 50 版式结构语料（P0-3，2026-11-26）
+
+**起因**：本库 17 族 39 式是自己长出来的，**有没有缺口**一直靠感觉。ppt-studio 的 50 版式铺得比我们宽，
+正好当探针：只取抽象结构（槽位多少与什么类、图:文配比、结论带、页码/脚注），照出本库接不住的那几页。
+
+**做法**：
+1. `scripts/layout-corpus-extract.py --src <仓库>` 用 AST 读 50 个版式函数的签名与调用面，抽结构事实；
+   **旋钮参数（`cols`/字号/对齐/叠压）必须剔除**——首轮没剔除时 `up:agenda` 因为 `cols` 被判成
+   `image-split`，26 处分歧里 11 处是这么来的。
+2. 冻结成 `references/layout-corpus/eval-50.json`（唯一正本），`references/layout-corpus.md` 的表
+   由 `check-recipe-coverage.py --regen-md` 生成，⛔ 不手改表；上游版式名一律写 `up:<名>`，
+   否则梁架闸 L4 会把它当「复活旧 stem」（首轮就是这样红了 3 条）。
+3. `scripts/check-recipe-coverage.py` 的 `rule()` 从结构签名独立判族（不看版式名、不看金标），
+   与金标比对，分四种读数：**命中 / 无解 / 误配 / 分歧**。
+
+**读数（本卡实测）**：`命中 38/50、无解 12、误配 0、分歧 0`（exit 0）。
+无解 12 条：`band bands columns matrix need_cards panels problems pyramid references risks topics tree`；
+其中四条指向同一族缺口「证言带 + 多栏面板 + 结论带」，补一次可消 5 条。
+
+**分歧口径**：确实「结构像、骨架不同」的（如上游 `up:bullets` 带侧图，归 `text` 还是 `image-split`），
+在 JSON 写 `why_diff` 一句理由，闸门按「已判过」记命中并留在语料里；没理由的分歧照旧报红。
+`误配` 只认硬错（金标写的族/式不存在、族与式不配套、无理由的分歧），这一类 exit 1。
+
+**幂等**：`--regen-md` 连跑两次 md5 一致；语料无时间戳。
+
+
+## 1.2.82 · C 侧降级声明 c_fallback（P0-2）
+
+**起因**：B 有 17 族 39 式，C 只有 13 类页型（`cover/bullets/kpi/end/comparison/timeline/table/quote/figure/figures/code/chart/wash`）。
+B 写得出来、C 写不出来的式，原先只有两条路：导出器硬失败，或者人手工改 spec——两条都不是「知情交付」。
+
+**做法**（三件同源，⛔ 不许各写一份）：
+1. `assets/layouts/_families.json` 每族加 `c_fallback{to,note,by_style{<式>:{to,note}}}`，39 式逐式声明退成哪几页、丢了什么。
+   族级 `to/note` 是兜底（本族第一式），`by_style` 是每式的真声明。
+2. `scripts/page_types.py` 成为**页型名单唯一正本**；`export-pptx.py` 启动断言 `tuple(PAGES)==PAGE_TYPES`（漂移即炸），
+   梁架闸只 import 这件（不带 python-pptx，闸不会因为「装不上 pptx」而假红）。
+3. `export-pptx.py` 先把 spec 摊成「降级计划」再出片：B 式名命中 `c_fallback` ⇒ 按 `to` 依次试渲染，
+   字段缺就机械搬家（`_degrade_fill`：`lede/points/list/…` → `items`），目标装不下就换下一个；
+   **打印 `↓ 第 n 页「式」降级为 …（丢失/原因/版本）`**，并把六字段写进 `manifest.degradations`
+   （出口 C／对象 族/式／丢失项／原因／替代物／版本）。⛔ 没有声明的 B 式名直接报错并给出「先声明」的出路。
+
+**闸门**：`check-layouts.py` 新增 **L8**（缺声明／`to` 越界／`to` 空数组／`note` 空，四种都红）；
+`selftest.py` 各配一条负例（`cover` 删条、`text/text` 改 `no-such-page`、`end/end` 改 `[]`），
+另加一条真降级：`section`＋`data-todo`＋`quiz-reveal` 三式强行走 C ⇒ 打印 ↓、`degradations` 三条六字段齐。
+
+**读数**：`check-layouts` 17 族 39 式 0 红（`c_fallback` 39 条）；`check-preview-sync` 10 主题 0 FAIL；
+`check-fonts` 10 主题 FAIL 0；`selftest` exit 0（12 PASS / 0 FAIL）。
+
+**顺带校正**：`_families.json` 的 note 原写「17 族 / 35 式」，实测 `styles` 合计 **39 式**（charts 6 + image-set 5 + process 4 …），
+已把 note 改成 39 并注明校正来源。⛔ 以后数式只看 `styles` 长度，别信注释。

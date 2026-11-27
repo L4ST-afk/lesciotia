@@ -6,7 +6,7 @@
 <link rel="stylesheet" id="theme-link" href="../../assets/themes/guanglan-rd.css">
 <link rel="stylesheet" href="../../assets/animations/animations.css">
 </head><body class="single">
-<!-- 梁架「data」（数据）：3 式，一段一式。择式先看这一页，别背旧名。 -->
+<!-- 梁架「data」（数据）：4 式，一段一式。择式先看这一页，别背旧名。 -->
 <div class="deck">
 
     <section data-style="data-stat" class="slide is-active" data-title="KPIs">
@@ -51,5 +51,38 @@
     <li><span class="b"></span><span class="t">LICENSE / README 作者信息核对</span><span class="tag">#legal</span></li>
   </ul>
 <p class="params">数字格数 <code>n</code>：n=1 即单数字 Highlight</p></section>
+
+<section data-style="data-panels" class="slide is-active" data-title="Panels · 多栏面板">
+  <p class="kicker">Panels · 多栏面板</p>
+  <h2 class="h2">并列三栏，各自立住</h2>
+  <p class="dp-lede">一栏一个判断，别把同一句话拆成三份说。</p>
+  <div class="grid g3 dp-grid">
+    <div class="card dp-panel">
+      <p class="eyebrow">01 · 现状</p>
+      <h4>先说清现在站在哪</h4>
+      <ul class="dp-list">
+        <li>一条事实，指得出处</li>
+        <li>一个数，带口径</li>
+      </ul>
+    </div>
+    <div class="card dp-panel">
+      <p class="eyebrow">02 · 症结</p>
+      <h4>卡住的是哪一环</h4>
+      <ul class="dp-list">
+        <li>只写一处，不铺三处</li>
+        <li>要能被下一栏接住</li>
+      </ul>
+    </div>
+    <div class="card dp-panel dp-panel-accent">
+      <p class="eyebrow">03 · 下一步</p>
+      <h4>读者该做什么</h4>
+      <ul class="dp-list">
+        <li>一个动作，有时限</li>
+        <li>一句话可复述</li>
+      </ul>
+    </div>
+  </div>
+<p class="params">栏数 <code>n=2–4</code>（<code>g2/g3/g4</code>）；每栏只放 1–2 条，超了就拆页；缺小标题⛔ 别用这一式，走 <code>data-stat</code>；<b>四格带一格高亮</b>（SWOT／优先级）用 <code>layout=quadrant</code>：<code>.grid.g2.dp-quad</code> 四格按 左上→右上→左下→右下 排，靠十字大间距立骨架，highlight 那格加 <code>.dp-panel-accent</code></p></section>
+
 
   </div></body></html>

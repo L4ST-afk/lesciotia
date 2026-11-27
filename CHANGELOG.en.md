@@ -4,6 +4,33 @@
 
 This file starts on 2026-11-24. The five earlier commits are backfilled from their commit messages.
 
+## Unreleased (2026-11-27 — disk reclaim: read-only cache inventory + baseline gate repair)
+
+- **New `scripts/cache-report.py`**: zero-dependency, read-only inventory reporting kind / path / size / rebuild evidence / reclaim risk, all computed live from disk (⛔ deletes nothing, keeps no second count as truth). Ignore coverage uses `git check-ignore` when git is present, silently falls back to .gitignore text matching otherwise with one diagnostic line; `--repo` prints the repo-wide pycache view (sorted per skill, broken down by cpython tag). Reclaim commands are printed as suggestions only — executed by a human, never by the script.
+- **Inventory findings**: `.venv` (~52M) has a rebuild source in SELFTEST.md §0's pip list, and SELFTEST explicitly requires the venv outside the skill dir — the in-dir copy is legacy, reclaim suggested pending human confirmation. `.inksong-cmp` (~17M) has no generating script referencing it, so regenerability is unproven: size noted, not reclaimed. ⛔ assets/examples untouched.
+- **Script inventory catch-up**: `references/scripts-inventory.md` adds 7 scripts previously mentioned only in prose (measure-metrics / metrics / page_types / layout-corpus-extract / check-recipe-coverage / delivery_tier / make-guanghan-tiles) plus cache-report; header count aligned with disk (42). SKILL.md synced.
+- **References 62→63**: `references/layout-corpus.md` registered.
+- **Borrow-list v3 false-dangling fix**: 19 planned-but-unbuilt landing paths rewritten as "bare filename + (planned)" with a legend (full path = built and checkable); ⛔ the `check_doc_claims.py` criteria themselves unchanged. Doc gate now 512/512 green (25 red at dispatch baseline).
+- **Evidence**: `internal-reviews/20261127-disk-reclaim-三席调研与落地.md` (all three seats verified independently: sailor / captain / mate). Per task card `skills-disk-reclaim-p1`; changes stay in the working tree for human sign-off, ⛔ no auto-commit.
+
+## Unreleased (2026-11-27 — delivery-tier routing: no toolchain, plain-text tier)
+
+> Basis: voyage card github-mirror-skills-refit-p1 — structural-analogy survey and graceful-degradation refit (2026-11-27).
+
+- **Gap**: deck verification had two tiers — `check-fit.py` uses headless Chrome to measure whether type falls off the canvas, and `export-pptx.py` uses python-pptx to produce an editable file; meanwhile `check-deck-sync.py` / `check_doc_claims.py` / `build-deck.py` are pure standard library. There was no router between them: without python-pptx, `selftest.py` stalls in the morph fixture section, and the plain-text tier was never picked up automatically.
+- **New `scripts/delivery_tier.py`**: probes Chrome (`CHROME_BIN` → platform defaults → PATH) and whether `python-pptx` imports. Both present → render tier; either missing → plain-text tier, with one line saying "enhancement not enabled: missing X" and the three `RENDER_ONLY` items listed under `lost`.
+- **Pillow reported separately**: the render tier needs Chrome plus python-pptx, while Pillow is optional within optional — without it a deck still ships, only the line breaks are not locked. Folding it into the main criterion would turn "can ship" into "cannot ship".
+- **One set of truth**: both tiers emit only gate name, exit code and last summary line; the plain-text tier never produces an out-of-canvas pixel count or a break position.
+- **Three outcomes reported apart**: `pass` / `findings` / `incomplete` — "could not run" never impersonates "found something".
+- **What is lost**: fit F1–F4 (type past the canvas edge or clipped by a rounded corner), editable PPTX and morph same-name objects, and locked line breaks.
+- **Untouched**: the semantics of the existing gates, the artifacts under `examples/`, and the 25 prose-reconciliation findings from `check_doc_claims.py` (separate case).
+
+## Unreleased (2026-11-25 — editable-file structural check)
+
+- **Added `references/pptx-hygiene.md`**: eight structural-residue checks for native PPTX on the C exit (H1 shape effects / H2 text effects / H3 out-of-bounds and zero size / H4 empty text boxes / H5 font-size scatter / H6 font whitelist / H7 paragraph residue / H8 bold-italic), counter-example first, each with "how a misread goes wrong / how to check / what to do when it fails". The ideas were taken from the shape-and-text tidying routines inside the decompiled OKPlus 15, but every criterion and every line of wording is rewritten in this library's own terms rather than copying its form logic.
+- **Added `scripts/check-pptx-hygiene.py`**: read-only, three exit states (0 no FAIL / 1 has FAIL / 2 missing dependency, unreadable file, or a full-page-bitmap deck judged not applicable); `--fix -o` removes only `effectLst` and zeroes paragraph spacing and indents, leaving geometry, sizes and fonts untouched; `--strict` counts WARN as failure. Measured on `examples/pptx/wash-sample.pptx` (4 pages, 960×540pt): originally FAIL 0 · WARN 10, `--fix` removed 4 `effectLst`, `--strict` exits 1, missing file exits 2.
+- **Wired into the gates**: script inventory 30→31, references 60→61, a check command added to the C section of `qa-checklist.md`, and both counts in `SKILL.md` kept in step.
+
 ## Unreleased (2026-11-24 — repository skeleton alignment)
 
 - **Added `AGENTS.md`**: commit identity, branches and worktrees, public-file boundaries, keeping both languages in step, and the pre-push check — the same skeleton as the other repositories in this series.

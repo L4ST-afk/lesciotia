@@ -12,6 +12,10 @@
   L7 结构类有样式：族页里用到的 class，必须在 base.css / layouts.css / 主题里真有定义
      （这条是补欠账来的：flow / arch / steps / gal / cmp 这些类名一直没样式，
        打开族页就是一列竖排文字，肉眼很难发现，闸能一天扫完）
+  L8 每式都有 c_fallback：归并表里每一式（families[*].styles）都要声明「C 导出不了时退成哪几页」，
+     目标必须在 scripts/page_types.py 的页型名单里，且配一句丢失项说明。
+     （2026-11-26 加：C 只有 13 类页型，B 有 39 式。没有这张表，导出器只能静默降级或硬失败——
+       两样都不是「知情交付」。）
 
 用法：python3 scripts/check-layouts.py [--json]
 """
@@ -20,6 +24,9 @@ import json
 import pathlib
 import re
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from page_types import PAGE_TYPES  # noqa: E402  C 页型名单唯一正本（导出器同读）
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LAY = ROOT / 'assets' / 'layouts'
@@ -112,8 +119,47 @@ def main():
         if miss:
             bad('L7 %s 用了没样式的类：%s（补 assets/layouts.css 或改用已有类）' % (k, miss))
 
+    # L8：每式都要有 c_fallback（降级声明），目标不许越界、不许空、说明不许空
+    allowed = set(PAGE_TYPES)
+    for k in sorted(fam):
+        v = fam[k]
+        styles = list(v.get('styles') or [])
+        cf = v.get('c_fallback')
+        if not isinstance(cf, dict):
+            bad('L8 %s 没有 c_fallback（每式都要声明「C 导出不了时退成哪几页」）' % k)
+            continue
+        if not cf.get('to'):
+            bad('L8 %s 的族级 c_fallback.to 为空' % k)
+        elif not set(cf['to']) <= allowed:
+            bad('L8 %s 的族级 c_fallback.to 越界：%s（C 只有 %s）'
+                % (k, sorted(set(cf['to']) - allowed), '/'.join(sorted(allowed))))
+        if not (cf.get('note') or '').strip():
+            bad('L8 %s 的族级 c_fallback.note 为空（缺一句丢失项说明）' % k)
+        by = cf.get('by_style') or {}
+        if not isinstance(by, dict):
+            bad('L8 %s 的 c_fallback.by_style 不是对象' % k)
+            continue
+        missing = sorted(set(styles) - set(by))
+        extra = sorted(set(by) - set(styles))
+        if missing:
+            bad('L8 %s 有式没写 c_fallback：%s' % (k, missing))
+        if extra:
+            bad('L8 %s 的 by_style 里有不存在的式：%s' % (k, extra))
+        for style in styles:
+            e = by.get(style)
+            if not isinstance(e, dict):
+                continue  # 缺条已在上面点过名，不重复报
+            if not e.get('to'):
+                bad('L8 %s/%s 的 c_fallback.to 为空（空数组等于「悄悄不出片」）' % (k, style))
+            elif not set(e['to']) <= allowed:
+                bad('L8 %s/%s 的 c_fallback.to 越界：%s'
+                    % (k, style, sorted(set(e['to']) - allowed)))
+            if not (e.get('note') or '').strip():
+                bad('L8 %s/%s 的 c_fallback.note 为空（缺一句丢失项说明）' % (k, style))
+
     summary = {'families': len(fam), 'styles': sum(len(v.get('styles') or v['of']) for v in fam.values()),
-               'problems': len(problems), 'verdict': 'pass' if not problems else 'blocked'}
+               'problems': len(problems), 'verdict': 'pass' if not problems else 'blocked',
+               'c_fallback': sum(len(v.get('c_fallback', {}).get('by_style') or {}) for v in fam.values())}
     for x in problems:
         print('✗ ' + x)
     if a.json:
