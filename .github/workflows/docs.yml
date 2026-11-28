@@ -34,7 +34,7 @@ jobs:
       - name: 文档断言对账（README 的数字与名字逐条对回磁盘）
         run: python3 scripts/check_doc_claims.py
 
-      - name: 梁架闸（17 族 / 39 式）
+      - name: 梁架闸（17 族 / 41 式）
         run: python3 scripts/check-layouts.py
 
       - name: 整册与主题同步
