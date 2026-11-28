@@ -11,7 +11,7 @@
 > the frame is raised first, the tilework laid after;
 > the material settles in, and the page is made.
 
-The line is from Wen Tianxiang's *Returning North to Rest at Zhongchuan Temple*; in 1964 Guo Moruo took this imagery to name the pavilion. The Latin name `Lesciotia` is a sound frame, used only as a retrieval anchor and not parsed for meaning.
+The line is from Wen Tianxiang's *Returning North to Rest at Zhongchuan Temple*. Laixue Pavilion takes its name from this imagery, and Guo Moruo inscribed its name. See `references/naming.md` for textual variants and dates that remain unverified. The Latin name `Lesciotia` is a sound frame, used only as a retrieval anchor and not parsed for meaning.
 
 One manuscript, three things you can hand over — named by what the recipient gets, not by a letter:
 
@@ -21,15 +21,15 @@ One manuscript, three things you can hand over — named by what the recipient g
 
 They are three shells over the same manuscript and the same palette tokens, not three separate tools. What each one cannot do is listed under “three shells” in the Chinese README.
 
-17 layout families (39 styles), 9 themes, 5 complete decks — all offline. Each theme is named after a real Shanghai place — a road, a plaza, a river, a building or a temple (some happen to be Metro station names too): the palette is tuned to that image rather than sampled from photographs. The HTML target needs only Python 3's standard library; the PPTX target adds `python-pptx`.
+17 layout families (41 styles), 9 themes, 5 complete decks — all offline. Each theme is named after a real Shanghai place — a road, a plaza, a river, a building or a temple (some happen to be Metro station names too): the palette is tuned to that image rather than sampled from photographs. The HTML target needs only Python 3's standard library; the PPTX target adds `python-pptx`.
 
-The name comes from Laixue Pavilion on Jiangxin Island, Wenzhou — north-east corner of the islet, facing Mount Luofu. For the reading, see the pinned pronunciation in `SKILL.md`.
+The name comes from Laixue Pavilion on Jiangxin Island, Wenzhou, facing Mount Luofu across the water. For the reading, see the pinned pronunciation in `SKILL.md`.
 
 ## Three layers
 
 | Word | What it governs | Directory | Count |
 |---|---|---|---|
-| **Frame** | Skeleton: how information is ordered, how many columns, in what sequence | `assets/layouts/` | 17 families / 39 styles |
+| **Frame** | Skeleton: how information is ordered, how many columns, in what sequence | `assets/layouts/` | 17 families / 41 styles |
 | **Tilework** | Surface: palette, type, material | `assets/themes/` | 9 |
 | **Snow** | The raw material the user brings in | none (input side) | — |
 
@@ -195,7 +195,7 @@ Three things it does not do, stated plainly: it does not change font family (go 
 
 ## Frame: 36 styles merged into 17 families
 
-The old version laid out 36 single pages, one file each, so picking a layout meant scanning a 36-row table. Most were one skeleton with a different column count or drawing: two-column / three-column / bullets are the same card grid, chart-bar/line/pie/radar are the same canvas. They are now 17 families / 39 styles, **one file per family, one style per section** (`charts` shows bar, line, pie and radar in a single page, plus a countable dot matrix, waterfall and dumbbell):
+The old version laid out 36 single pages, one file each, so picking a layout meant scanning a 36-row table. Most were one skeleton with a different column count or drawing: two-column / three-column / bullets are the same card grid, chart-bar/line/pie/radar are the same canvas. They are now 17 families / 41 styles, **one file per family, one style per section** (`charts` shows bar, line, pie and radar in a single page, plus a countable dot matrix, waterfall and dumbbell):
 
 `cover` `section` `end` `text` `quote` `code` `compare` `charts` `image` `image-set` `process` `diagram` `data` `toc` `ring` `split` `quiz`
 
@@ -327,7 +327,7 @@ python3 scripts/selftest.py; echo "EXIT=$?"
 | `SKILL.md` | Main entry: routing, command surface, size budget |
 | `references/` | Per-topic volumes (layouts, themes, naming, paths, QA) |
 | `assets/themes/` | 9 tileworks (theme CSS), such as `qiu-r.css` |
-| `assets/layouts/` | 17 frame families (39 styles, one style per section) |
+| `assets/layouts/` | 17 frame families (41 styles, one style per section) |
 | `assets/full-decks/` | 5 complete decks |
 | `assets/textures/` | material images exported from the 9 tileworks (derived, `board.png` plus `mat-*.png`/`tex-*.png`) |
 | `assets/textures-src/` | source bitmaps and registry (`registry.json`); derived tiles land in `assets/textures/<theme>/` and are guarded by `scripts/check-bitmap-assets.py` |

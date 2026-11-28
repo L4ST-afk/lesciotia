@@ -81,7 +81,7 @@ python3 {baseDir}/scripts/check-pptx-hygiene.py out.pptx --bleed 24 --strict # �
 python3 {baseDir}/scripts/check-pptx-hygiene.py out.pptx --fix -o clean.pptx # 写新文件，别原地改
 ```
 
-退出码三态（与 `禅院塔` 的约定同）：`0` 无 FAIL、`1` 有 FAIL、`2` 没跑成（缺 python-pptx / 读不开 / 判定为整页贴图件不适用）。⛔ 不许只看输出空不空。
+退出码三态（与其余出口的约定同）：`0` 无 FAIL、`1` 有 FAIL、`2` 没跑成（缺 python-pptx / 读不开 / 判定为整页贴图件不适用）。⛔ 不许只看输出空不空。
 
 `--fix` 只动两类：删 `effectLst`（含 `rPr` 的）、把段落残留归零。几何、字号、字体、粗斜体**一律不自动改**——那些改了会变设计。
 

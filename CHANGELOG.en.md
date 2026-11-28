@@ -4,6 +4,13 @@
 
 This file starts on 2026-11-24. The five earlier commits are backfilled from their commit messages.
 
+## Unreleased (2026-11-29 — naming sources tightened, English counts aligned)
+
+- **`references/naming.md` sources rewritten**: the poem's title now follows the 2018 Liu Wenyuan critical edition (Zhonghua Book Company); the *Sibu Congkan* Ming reprint titles it *Zhi Wenzhou*, with a "Yangzi/Yangtse" variant — both readings kept side by side, none merged. "Rebuilt and inscribed in 1964" and "renovated in 2020" are downgraded to unverified; only the attested parts remain (the name comes from Wen Tianxiang's imagery, inscribed by Guo Moruo; the 2020 east-garden renewal only shows the pavilion sits inside the "Luofu snow shadow" landscape). SKILL.md and both READMEs follow the new wording.
+- **English counts aligned**: `README.en.md` now reads 41 styles (three places), matching disk (17 families / 41 styles) and the Chinese edition.
+- **`references/borrow/` leaves the public tree**: the adoption list names review channels, video IDs and usage scenes — internal working notes. Kept in the master, excluded from the mirror and from the rsync list. `.gitignore` regains `.DS_Store` and `.inksong-cmp/` (back-ports the 2026-11-28 mirror fix).
+- **Wording cleanup only**: review-channel and internal-project names in SELFTEST.md, `references/geometry-exits.md` and `references/pptx-hygiene.md` are now neutral; no criterion wording was touched.
+
 ## Unreleased (2026-11-27 — disk reclaim: read-only cache inventory + baseline gate repair)
 
 - **New `scripts/cache-report.py`**: zero-dependency, read-only inventory reporting kind / path / size / rebuild evidence / reclaim risk, all computed live from disk (⛔ deletes nothing, keeps no second count as truth). Ignore coverage uses `git check-ignore` when git is present, silently falls back to .gitignore text matching otherwise with one diagnostic line; `--repo` prints the repo-wide pycache view (sorted per skill, broken down by cpython tag). Reclaim commands are printed as suggestions only — executed by a human, never by the script.

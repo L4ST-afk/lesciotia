@@ -45,8 +45,29 @@ OFL 原文，2 款只有「免费商用」的使用授权（不等于允许再�
 | `friendship-bldg` | 摇醒青年黑 | ⛔ **不随包**（子集已删除，目录只剩声明 PDF） | `摇醒青年黑1.0` | 永久免费商用（摇醒实验室），⚠️ **但嵌入/衍生被标禁止，见下** | 自行下载安装；未装则标题回落宋骨黑体 |
 | `longhua-si` | 霞鹜文楷 Regular（标点数字回落） | `assets/fonts/lxgw/LXGWWenKai-Subset.woff2` | `LXGW WenKai` | SIL OFL 1.1 | **随包提供，无需下载** |
 | 全部主题 | 宋骨黑体 Medium | `assets/fonts/songgu/SongguHei-Subset.woff2` | `宋骨黑体` | SIL OFL 1.1 | 奇文云海 chivaltype.com |
+| `guanghan-ave` | 寒蝉无机体 WideMedium（标题首选） | `assets/fonts/chill/ChillInorganic-WideMedium-Subset.woff2` | `寒蝉无机体 WideMedium` / `ChillInorganic Wide` | SIL OFL 1.1（© 2023 ChillTanHei，无 Reserved Font Name） | **随包提供，无需下载**（4337 字形 / 631 KB） |
 | 全部主题 | 素材集市智造黑 1.02 | `assets/fonts/素材集市智造黑1.02.ttf` | `Sucaijishi Smart` | SIL OFL 1.1 | 素材集市 |
 | `wanhang-fy` | 万航渡喜脉体 Bold | `assets/fonts/ximai/WanhangXimaiBold-Subset.woff2` | `Wanhang Ximai` | SIL OFL 1.1（本库派生件） | **随包提供，无需下载** |
+
+## 广寒大道的标题：寒蝉无机体，正文宋骨黑
+
+`guanghan-ave` 是**一主题两款字**：标题走寒蝉无机体 WideMedium（宽体、无衬线、横画收刀硬切），正文走宋骨黑体 Medium。
+
+```
+--font-display: 'ChillInorganic Wide','寒蝉无机体 WideMedium','ChillInorganic_WideMedium','SongguHei','宋骨黑体',…
+--font-sans:    'SongguHei','宋骨黑体','ChillInorganic Wide','Lato',…
+```
+
+- 标题链把 `local()` 的**中文族名放前**：用户机器上装了原字时直接命中系统字体，不下载 631 KB；
+  没装则用随包子集，两者的字形一致（子集未改轮廓）。
+- 正文链把宋骨黑体放最前，且 `@font-face` 声明 `font-weight:400 700` 覆盖 Medium 单字重，
+  避免浏览器给 500 字面做**合成假粗**。
+- 寒蝉无机体原名 `寒蝉无机体 WideMedium`，PostScript 名 `ChillInorganic_WideMedium`；
+  `@font-face` 的 family 写作 `ChillInorganic Wide`（不带下划线与空格族名，CJK 混排下更稳）。
+- 授权：SIL OFL 1.1，**无 Reserved Font Name**，允许子集化与随包嵌入；原文见
+  `assets/fonts/chill/LICENSE.txt`。
+- 子集范围：GB2312 一级 3755 汉字 + ASCII 95 + 常用中文标点 27，合计 4337 字形、631 KB；
+  子集外的繁体/生僻字回落宋骨黑体，**字重会从宽体变回窄体**，这是可接受的降级。
 
 ## 龙华寺的标题：爨八体 + 标点回落霞鹜文楷
 

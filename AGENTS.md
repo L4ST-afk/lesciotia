@@ -28,5 +28,5 @@
 本仓装了 `pre-push`：推的时候自动跑一次对外体检（文件 + 提交身份），不过就不推。⛔ 拿 `--no-verify` 绕过去；绕了请自己补跑一次：
 
 ```bash
-node <对外体检工具>/fluensand.js outward ~/GitHub/lesciotia --git
+node <对外体检工具>/fluensand.js outward ~/gitty/lesciotia --git
 ```
