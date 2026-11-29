@@ -927,6 +927,42 @@ def main():
                 print('PASS 降级：三式强行走 C、打印 ↓、manifest 六字段齐（%s）'
                       % '／'.join(x['替代物'] for x in degs))
 
+    # data-stat 降级只搬字段，不把数字单位搬进标签或丢掉。
+    try:
+        import importlib.util as _deg_ilu
+        _deg_spec = _deg_ilu.spec_from_file_location(
+            'lescio_export', os.path.join(HERE, 'export-pptx.py'))
+        _deg = _deg_ilu.module_from_spec(_deg_spec)
+        _deg_spec.loader.exec_module(_deg)
+        _deg_cases = [
+            ('周活 12K → 96K', ['12K', '周活 → 96K']),
+            ('一年 8 倍，不靠补贴', ['8倍', '一年，不靠补贴']),
+            ('付费转化 4.7%', ['4.7%', '付费转化']),
+            ('客单价 ￥128 元', ['￥128元', '客单价']),
+            ('覆盖 100 万元', ['100万元', '覆盖']),
+            ('效率提升 12pp', ['12pp', '效率提升']),
+            ('团队 8 人', ['8人', '团队']),
+        ]
+        _deg_bad = []
+        for _text, _want in _deg_cases:
+            _got = _deg._degrade_fill({'type': 'data-stat', 'items': [_text]},
+                                      'data-stat')['items'][0]
+            if _got != _want:
+                _deg_bad.append((_text, _want, _got))
+        try:
+            _deg._degrade_fill({'type': 'data-stat', 'items': ['没有数字']}, 'data-stat')
+            _deg_bad.append(('没有数字', 'ValueError', '未拦截'))
+        except ValueError:
+            pass
+        if _deg_bad:
+            print('FAIL data-stat 降级单位保留：%s' % _deg_bad)
+            ok = False
+        else:
+            print('PASS data-stat 降级：倍／中文计量单位／K／pp 保留，无数字仍显式失败')
+    except Exception as e:
+        print('FAIL data-stat 降级单位回归跑不起来：%s' % e)
+        ok = False
+
     # 符号链接闸（2026-11-20 加）：库内任何符号链接都等于「只在你这台机器上能用」。
     # 实测教训：themes/upstream 曾是链接指向 ../html-ppt-skill/assets/themes，本机跑得通，
     # 单独打包后链接即断，36 个版式全取不到主题，build-deck.py 直接失败。

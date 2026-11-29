@@ -40,7 +40,7 @@
 | `refs` | 三出口 | 有数字时必 | P5 判「数字无出处」 | 数据来源/素材路径。spec 里叫 `source` |
 
 **必填的最小集**：`type` + `title`（所有页型）；要论据的页型再加 `points`。
-B 出口再加 `layout`，A 出口再加 `visual`。
+B 出口再加 `layout`，A 出口再加 `visual`。派生前跑 `check-page-contract.py`，判据见 `page-contract.md`；它另查 NN/slug、字段可解析性、梁架族/式、C 降级与 refs 本地文件，不替代下面的成稿闸。
 
 缺 `type` / `title` / `points` 时 `check-prose.py` 报 **P0** 红（2026-11-23 补的真闸；
 此前这里写「缺必填 P8 会红」是句假话——P8 只查字数，缺 `title` 会用 H1 兜底，

@@ -1598,6 +1598,25 @@ def _degrade_fill(nd: dict, style: str) -> dict:
             break
     if nd.get('type') == 'quote' and 'text' not in nd:
         nd['text'] = nd.get('lede') or nd.get('title') or ''
+    if style == 'data-stat':
+        # B 的 points 是整句；C 的 KPI 需要 (数字, 标签) 两槽。
+        # 只机械拆第一枚数字，不编数、不润色；拆不出就显式失败。
+        unit = (r'(?:[万亿](?:元|人|次|个|项|天|年|月|家|单|条|页|倍)?'
+                r'|[KMB%％]|pp|元|人|次|个|项|天|年|月|家|单|条|页|倍)')
+        items = []
+        for item in nd.get('items') or []:
+            if isinstance(item, (list, tuple)) and len(item) == 2:
+                items.append([str(item[0]), str(item[1])])
+                continue
+            text = str(item)
+            match = re.search(rf'[¥￥$€£]?\d[\d,.]*\s*(?:{unit})?', text, re.I)
+            if not match:
+                raise ValueError(f'data-stat 要点缺可拆数字：{text}')
+            label = (text[:match.start()] + text[match.end():]).strip(' ：:，,→-—')
+            label = re.sub(r'\s*→\s*', ' → ', label)
+            label = re.sub(r'\s+([，,。；;：:])', r'\1', label)
+            items.append([re.sub(r'\s+', '', match.group(0)), label])
+        nd['items'] = items
     return nd
 
 

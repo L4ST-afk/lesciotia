@@ -55,6 +55,12 @@ Round 2（仅当风格选了「自定义维度」）：再批量问 texture / mo
 
 `--pages-only` 到此为止；`skip_pages_review` 跳过 Step 6。
 
+先跑逐页契约闸，再跑成稿闸：前者判「这些页能不能按所选出口派生」，后者判「文字能不能出片」。契约判据、选版顺序与异常分支见 `page-contract.md`。
+
+```bash
+python3 scripts/check-page-contract.py pages/ --exit B   # 按实际出口重复 --exit
+```
+
 ## Step 5.5 · 成稿闸（每次出片前）
 
 逐页记录写完就自查文字密度——**直接喂正本，不用手抄 spec**：

@@ -459,7 +459,7 @@ Chrome/Chromium 的 `--headless --screenshot`（`scripts/render-png.sh` 就用�
 | `scripts/export-pptx.py` | 主生成器：一份 spec → 原生 PPTX；加 `--html` 同源并出网页件 |
 | `scripts/pptx-to-html.py` | 逆流：别人给的 `.pptx` → 单文件 HTML（读形状，不抓渲染） |
 | `scripts/retext-pptx.py` | 往返：只换文字节点，几何指纹不变就放行 |
-| `scripts/check-*.py` | 12 道离线闸门：`check-wash`（两份壳同一份声明）、`check-theme-colors` / `check-theme-textures`（瓦作与材质图）、`check-fit`（装得下，F1–F4）、`check-layouts`（梁架族/式/旧名/离线/vendor）、`check-prose`（成稿密度）、`check-morph`（过渡配对）、`check-deck-sync` / `check-preview-sync`（整册与预览板同步）、`check-bitmap-assets`（位图源与派生件）、`check-fonts` / `check-installed-fonts`（随包与已装字体） |
+| `scripts/check-*.py` | 13 道离线闸门：`check-wash`（两份壳同一份声明）、`check-theme-colors` / `check-theme-textures`（瓦作与材质图）、`check-fit`（装得下，F1–F4）、`check-layouts`（梁架族/式/旧名/离线/vendor）、`check-prose`（成稿密度）、`check-morph`（过渡配对）、`check-deck-sync` / `check-preview-sync`（整册与预览板同步）、`check-bitmap-assets`（位图源与派生件）、`check-fonts` / `check-installed-fonts`（随包与已装字体）、`check-page-contract`（逐页契约与 A/B/C 降级路由） |
 | `scripts/check_doc_claims.py` | 文档对账闸：md 里写的数字与名字逐条对回磁盘（锚点消失也算红） |
 | `scripts/selftest.py` | 自检套件：装完先跑它，`EXIT=0` 即完整 |
 | `SELFTEST.md` | 逐项判据与各闸门的单独跑法 |

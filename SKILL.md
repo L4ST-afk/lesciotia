@@ -233,6 +233,7 @@ python3 scripts/check-theme-colors.py assets/themes --md theme-colors.md      # 
 - [ ] Step 3: 出大纲 outline.md（含 STYLE_INSTRUCTIONS）
 - [ ] Step 4: 评审大纲（条件）
 - [ ] Step 5: 出逐页记录 pages/NN.md（A 出口再派生 prompts/）
+- [ ] Step 5.4: 逐页契约闸 check-page-contract.py（按出口校验，红一条不派生）
 - [ ] Step 5.5: 成稿闸 check-prose.py（红一条不出片）
 - [ ] Step 6: 评审逐页记录（条件）
 - [ ] Step 7: 渲染（按出口走 A / B / C 的 path 文档）
@@ -312,6 +313,8 @@ slide-deck/{slug}/
 
 ## 成稿闸（Prose Gate）
 
+成稿前先跑 `python3 scripts/check-page-contract.py pages/ --exit B`（按实际出口重复 `--exit`）：逐页契约、选版顺序、异常分支与影响面验证见 `references/page-contract.md`。它只判能不能派生，不替代下面的文字判据。
+
 用户给的常是一段口语；本库不生成文字，但要一个不签字的判官。九条判据（套话/标题空转/首句复述/单条超长/
 数字无出处/术语无注/一页多主张/太空或太糊/问叹滥用）见 `references/prose-gate.md`：
 
@@ -374,9 +377,9 @@ python3 scripts/check_doc_claims.py                                    # 文档�
 
 ## References
 
-全部 63 份，文件名即 `references/` 下的路径，按用途分组：
+全部 64 份，文件名即 `references/` 下的路径，按用途分组：
 
-- **流程**：`references/naming.md`（名称与读音、典故与未核声明）/ `references/workflow.md` / `references/prose-gate.md`（成稿闸九条）/ `references/prose-recipes.md`（五型配方）/ `references/analysis-framework.md` / `references/archetypes.md` / `references/confirmation.md` / `references/confirmation-more.md` / `references/outline-template.md` / `references/outline-slide-templates.md` / `references/page-record.md`
+- **流程**：`references/naming.md`（名称与读音、典故与未核声明）/ `references/workflow.md` / `references/prose-gate.md`（成稿闸九条）/ `references/prose-recipes.md`（五型配方）/ `references/analysis-framework.md` / `references/archetypes.md` / `references/confirmation.md` / `references/confirmation-more.md` / `references/outline-template.md` / `references/outline-slide-templates.md` / `references/page-record.md` / `references/page-contract.md`（逐页契约、选版与影响面验证）
 - **出口**：`references/path-a-image.md` / `references/path-b-html.md` / `references/path-c-editable.md` / `references/effects-lens.md`（可选：玻璃透镜位移场）
 - **风格与四维**：`references/styles-unified.md` / `references/styles-blueprint.md` / `references/styles-corporate.md` / `references/styles-minimal.md` / `references/styles-notion.md` / `references/styles-bold-editorial.md` / `references/styles-editorial-infographic.md` / `references/styles-intuition-machine.md` / `references/styles-scientific.md` / `references/styles-dark-atmospheric.md` / `references/styles-pixel-art.md` / `references/styles-vintage.md` / `references/styles-watercolor.md` / `references/styles-sketch-notes.md` / `references/styles-hand-drawn-edu.md` / `references/styles-chalkboard.md` / `references/styles-vector-illustration.md` / `references/styles-fantasy-animation.md` / `references/styles-curio-cabinet.md` / `references/dimensions-texture.md` / `references/dimensions-mood.md` / `references/dimensions-typography.md` / `references/dimensions-density.md` / `references/dimensions-presets.md`
 - **设计与文案**：`references/design-guidelines.md` / `references/design-visual.md` / `references/layouts.md` / `references/layout-corpus.md`（50 版式结构语料，择族规则回归金样本）/ `references/style-audit.md`（外面真件的字号与几何实测）/ `references/chart-grammar.md`（数据形状→图型判据） / `references/palette-atlas.md`（备选配色起手式） / `references/content-rules.md` / `references/base-prompt.md`

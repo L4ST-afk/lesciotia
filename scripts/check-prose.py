@@ -77,6 +77,8 @@ BAND_STYLES = {'text-band'}
 # ⛔ 改这张表就是改契约（§2.18）：export-pptx.py 吃的是 items / source。
 FIELD_ALIAS = {'points': 'items', 'refs': 'source'}
 
+FAMILIES_PATH = Path(__file__).resolve().parent.parent / 'assets' / 'layouts' / '_families.json'
+
 PAGE_HEAD_RE = re.compile(r'^#\s+(\d+)\s*·\s*(.+?)\s*$')
 PAGE_FIELD_RE = re.compile(r'^-[ \t]*\*\*([a-z_]+)\*\*:[ \t]*(.*)$')
 PAGE_ITEM_RE = re.compile(r'^[ \t]+(?:\d+\.|[-*])[ \t]+(.+?)[ \t]*$')
@@ -136,6 +138,18 @@ def load_pages(path):
         if d:
             slides.append(d)
     return {'slides': slides}, [f.name for f in files]
+
+
+def selected_b_style(page):
+    style = str(page.get('style') or '').strip()
+    if style:
+        return style
+    layout = str(page.get('layout') or '').strip()
+    if not layout:
+        return ''
+    families = json.loads(FAMILIES_PATH.read_text(encoding='utf-8'))['families']
+    styles = (families.get(layout) or {}).get('styles') or []
+    return str(styles[0]) if styles else ''
 
 
 red, warn = [], []
@@ -313,12 +327,23 @@ def main():
         return 2
 
     if a.emit_spec:
+        # C 导出器按 type 查 c_fallback。pages/ 的 B 写法把族名放在 layout、
+        # 式名放在 style；未写 style 时按该族第一式，派生时保留原 type 供回源。
+        # 不在这里猜目标页型：export-pptx.py 仍只认 _families.json 的声明。
+        emitted = []
+        for page in slides:
+            d = dict(page)
+            selected_style = selected_b_style(d) if names else ''
+            if selected_style and d.get('type') != selected_style:
+                d['source_type'] = d.get('type')
+                d['type'] = selected_style
+            emitted.append(d)
         out = Path(a.emit_spec)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps({'slides': slides}, ensure_ascii=False, indent=2) + '\n',
+        out.write_text(json.dumps({'slides': emitted}, ensure_ascii=False, indent=2) + '\n',
                        encoding='utf-8')
         print('已派生 spec：%s（%d 页，来自 %s）'
-              % (out, len(slides), 'pages/' if names else src.name), file=sys.stderr)
+              % (out, len(emitted), 'pages/' if names else src.name), file=sys.stderr)
 
     for i, d in enumerate(slides, 1):
         check_page(d, i)

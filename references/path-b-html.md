@@ -31,7 +31,7 @@
 ## B1 · 定主题与版式
 
 1. 主题：按 `styles-unified.md` 的「主题选择速查」挑；拿不准就打开 `assets/themes/<name>.css` 看 `:root` 色板，别凭名字猜。
-2. 版式：按页的 `type` 与 `points` 数量挑（见下表）。`pages/NN.md` 的 `layout` 字段写的就是文件名 stem。
+2. 版式：按页的 `type` 与 `points` 数量挑（见下表）。`pages/NN.md` 的 `layout` 字段写的就是文件名 stem。先查 `_families.json`，再看族页真实段与 `.params`，最后判「沿用式 / 同段参数 / 新增式 / 不换」；同骨架只差参数时不另开式。完整顺序、异常分支与逐页契约闸见 `page-contract.md`。
 
 | 这页要干什么 | layout（族） | 族内用哪一式 |
 |---|---|---|

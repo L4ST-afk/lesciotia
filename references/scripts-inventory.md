@@ -1,4 +1,4 @@
-# 脚本清单（42 支：41 支 .py ＋ render-png.sh）
+# 脚本清单（43 支：42 支 .py ＋ render-png.sh）
 
 > 从 `SKILL.md` 的「## 脚本」下沉（2026-11-23，评审#09：主文件承载了整张表且计数与磁盘不符）。
 > 本卷是脚本的唯一清单；⛔ 新增/删除脚本必须同步本卷，`scripts/check_doc_claims.py` 的
@@ -25,7 +25,8 @@
 | `scripts/check-layouts.py` | **梁架闸**：L1 族↔文件一一对应、L2 族页每段 `<section data-style>` 的集合＝`_families.json` 的 `styles`（段数与式数同时对数）、L3 旧名不得复活成文件、L4 文档里不再把旧名当版式名、L5 族页不许指外网脚本、L6 引用的 vendor 文件必须在、**L7 族页用到的 class 必须在 base.css / layouts.css / 主题里真有样式**；`--json` 出摘要 | 标准库 |
 | `scripts/check-fit.py` | **装得下闸**：起只读 HTTP 服务、请求 `.html` 时注入探针，用 headless Chrome 逐段量 F1 越出画布 / F2 自身被裁 / F3 横向溢出 / F4 被父盒裁；`.notes`/`.overview`/`.deck-header`/装饰层不量，有可滚动祖先的元素就地放过；`--theme` 换主题复量；⛔ 不许改回「复制到临时目录 + 软链 assets」那一版（探针写穿 symlink 会脏族页源码） | Google Chrome / Chromium |
 | `scripts/pick-recipe.py` | **体裁判型与提示词配方**：五型（汇报/提案/讲解/复盘/发布），中/英/日三语触发词（中文×2、外文×1，词边界匹配）＋结构信号打分，头名与次名差 ≤2 判「两型都对」（分段写不混段）；`--detect` 判草稿或 spec、`--show <key>` 出该型提示词（角色+硬要求+禁词+四问+骨架）、`--list`、`--json` | 标准库 |
-| `scripts/check-prose.py` | **成稿闸**：九条判据查文字密度——套话词表、标题空转、lede 复述标题、单条 ≥20 字或多句读、数字无 `source`、缩写首现无括注、一页多主张、正文 <30 或 >260 字（阈值随正文字号 32px 重算）、问叹超页数；`--strict` 警告也算红，`--suggest` 闸后判型，`--json` 出摘要 | 标准库 |
+| `scripts/check-prose.py` | **成稿闸**：九条判据查文字密度——套话词表、标题空转、lede 复述标题、单条 ≥20 字或多句读、数字无 `source`、缩写首现无括注、一页多主张、正文 <30 或 >260 字（阈值随正文字号 32px 重算）、问叹超页数；`--strict` 警告也算红，`--suggest` 闸后判型，`--json` 出摘要；`--emit-spec` 把 pages 的 B 族/式写法显式派生成 C 可消费的 `type=style`，保留 `source_type` 回源 | 标准库 |
+| `scripts/check-page-contract.py` | **逐页契约闸**：成稿前先按 A/B/C 分别校验 NN/slug、页头、字段可解析性、A 画面、B 梁架族与式、C 页型和逐式降级、refs 本地文件；`--exit` 可重复，`--json` 带正本 SHA-256 与逐页 C 路由；只读，不生成第二份 spec，不替代成稿/渲染/几何闸 | 标准库 |
 | `scripts/check-wash.py` | **瓦作翻译闸**：验 spec 的 `fill` / `boolean` / `path` 能不能翻——`conic-gradient`、`repeating-*`、`union`、`polygon()`、未定义 token、自交折线一律红；`--html` 再加一道「两处声明是否同一串」的漂移比对；不给 spec 时只报瓦作里的「已知不换算」清单（INFO，不红） | 标准库 + wash_bridge |
 | `scripts/check-morph.py` | **morph 结构闸**：`p159:morph` 是否在 `mc:AlternateContent/p159:Choice` 内、`Ignorable` 是否带 `p159`、`p14:dur` 是否在 schema 范围、**与下一页的同名形状数**（0 个 ⇒ 实际退化成 fade，红）；末页声明 morph 只出注记。⛔ 播放效果不判（本机无播放器，闸里明写「未核验」） | 标准库 + python-pptx |
 | `scripts/retext-pptx.py` | **往返改字**（已有 pptx → 只改文字/备注 → 还是那份 pptx）：`--dump` 抽非空文本框清单（`slide/id/name/text/paras/runs/geom` 指纹）、`--edits` 照清单改、`--verify` 调 officecli；改完逐形状比 `spPr/style/bodyPr` 的 sha（`_sp_hash`），几何一变就报错 | python-pptx；可选 officecli |

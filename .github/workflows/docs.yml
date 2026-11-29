@@ -1,6 +1,6 @@
 name: docs
 
-# 来雪亭的十二道离线闸门里，能不靠浏览器、不靠 python-pptx 全部跑完的都在这里。
+# 来雪亭的十三道离线闸门里，能不靠浏览器、不靠 python-pptx 全部跑完的都在这里。
 # check-fit 要起只读 HTTP 服务并注入探针量版面，本仓 CI 不跑（没有 Chrome 时它量不出真读数）；
 # export-pptx 依赖 python-pptx，同理不进 CI。
 on:
@@ -61,6 +61,11 @@ jobs:
 
       - name: 成稿闸 · 正例必须过
         run: python3 scripts/check-prose.py examples/prose/good-spec.json
+
+      # 逐页契约闸只吃调用方给的 pages/，仓内没有常驻 pages 正本；
+      # 这里跑它的 14 条正反例夹具，判「闸还在判」，与成稿闸的正反例同一纪律。
+      - name: 逐页契约闸 · 正反例必须成立
+        run: python3 -m unittest tests.test_page_contract
 
       # 反例必须被拦下：闸不会红就是摆设。跑成 0 才是失败。
       - name: 成稿闸 · 反例必须红

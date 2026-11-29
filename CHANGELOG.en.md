@@ -4,6 +4,13 @@
 
 This file starts on 2026-11-24. The five earlier commits are backfilled from their commit messages.
 
+## Unreleased (2026-11-29 — page contract and layout/change routing)
+
+- **Added `scripts/check-page-contract.py` and `references/page-contract.md`**: one `pages/` source is checked separately for A/B/C: NN/slug continuity, parseable fields, A visuals, B families/styles, C page types and per-style fallbacks, and local refs. Reports carry a source SHA-256 and per-page C routes. Read-only; no second spec, and no substitute for prose, rendering or geometry gates.
+- **Look up before adding a layout**: families registry → real family sections and parameters → coverage gate → existing style / parameter / new style. Missing assets, image-backend failure, C fallback and overflow take separate routes rather than a generic error page.
+- **Verify by blast radius**: single-page edits, page insertion/removal/moves, whole-deck theme changes, argument changes and tool failures each have a minimum regression scope. Rework uses stable keys; repeatable failures become structural checks and negative fixtures, not a second layout-pitfall source.
+- **Regression**: 14 positive/negative cases in `tests/test_page_contract.py`; script inventory 42→43 and References 63→64.
+
 ## Unreleased (2026-11-29 — naming sources tightened, English counts aligned)
 
 - **`references/naming.md` sources rewritten**: the poem's title now follows the 2018 Liu Wenyuan critical edition (Zhonghua Book Company); the *Sibu Congkan* Ming reprint titles it *Zhi Wenzhou*, with a "Yangzi/Yangtse" variant — both readings kept side by side, none merged. "Rebuilt and inscribed in 1964" and "renovated in 2020" are downgraded to unverified; only the attested parts remain (the name comes from Wen Tianxiang's imagery, inscribed by Guo Moruo; the 2020 east-garden renewal only shows the pavilion sits inside the "Luofu snow shadow" landscape). SKILL.md and both READMEs follow the new wording.
