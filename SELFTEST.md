@@ -2559,6 +2559,17 @@ fontTools 读随包字体实测生成（`--check` 模式只比对不写、不一
    （selftest「无第二份手抄刻度」判据：扫 `PX_PER_IN = 120`、`* 0.55`、`/ 72.0 * 0.6`、`18.3px` 四类形态）。
 4. `check-fonts.py` 的 F9：主题声明的字体必须存在于 metrics（F9a）；任一 `adv_cjk` 改 +1 后该闸必红（F9b）。
 5. `cd skills/来雪亭Lesciotia && python3 scripts/selftest.py` 全绿（含「B 出口注入真值、占位无残留」与「F9 负例」两条）。
+## 1.2.94 批 — 逐页契约闸 check-page-contract（2026-11-30 实测）
+
+- **起因**：成稿闸判的是「一页写得好不好」，判不了「同一份 `pages/` 正本按 A/B/C 三个出口派生时，页有没有被静默漏掉、字段有没有写坏、B 式在不在族里、C 退成什么页型」。于是派生之前的这一层没有闸。
+- **入口**：`python3 scripts/check-page-contract.py pages/ --exit B`（按实际出口重复 `--exit`，可加 `--json`）。退出码 0 全过／1 有契约错误／2 没跑成；报告带正本 SHA-256 与逐页 C 路由。只读，不生成第二份 spec。
+- **实测（本机 macOS / python3.14）**：
+  - `python3 -m unittest tests.test_page_contract` → `Ran 14 tests … OK`（正反例各半；夹具只写临时目录，不碰库内正本）。
+  - `python3 scripts/selftest.py` → exit 0，含「成稿闸吃正本：`pages/` 直接判、派生 spec 能出件」一条。
+  - 离线九闸逐条 rc=0：`check_doc_claims`／`check-layouts`／`check-deck-sync`／`check-preview-sync`／`check-fonts`／`check-bitmap-assets`／`check-theme-textures`／`check-theme-colors`／`check-prose`（正例过、`bad-spec.json` 如期判红）。
+- **CI**：`.github/workflows/docs.yml` 新增「逐页契约闸 · 正反例必须成立」，跑的是那 14 条夹具——仓内没有常驻 `pages/` 正本，所以不拿空目录冒充通过；与「成稿闸 · 反例必须红」同一条纪律。2026-11-30 01:01 的 `docs` 两 job 实跑全绿，该步骤在列。
+- **体量**：`SKILL.md` 422 行（软限 400，硬限 500 未破）；`references/page-contract.md` 72 行。旧账两件未动：`references/theme-preview.md` 221 行、`analysis-framework.md` 218 行，均超 200 行硬限。
+
 ## 1.2.93 — 读数拆六项：未识别单列、自证分三档、why/override 拆字段
 
 - **起因**：1.2.92 把「自证／裁定」拆开后，外部评审（一条跨厂评审通道，本机 388 s）指出两处口径漏洞，复核后一条成立、一条不成立：
