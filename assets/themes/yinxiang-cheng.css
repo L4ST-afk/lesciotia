@@ -1,0 +1,314 @@
+/* theme: yinxiang-cheng - 音像城 Audio & Video Ctr ｜ 荧屏厅 · 磷光 · 水光
+   命名：不是一条路，是一类楼——「音像城」是八九十年代起各地都有的影音器材大楼：
+         一层卖电视、二层卖音响、顶层堆着没人要的空白带。名字是公共的商场业态名，
+         不指向某一家、不指向某一座城市，可长期作主题代号；英文写作 AUDIO & VIDEO CTR，
+         「Ctr」是招牌上的缩写，不是 Center 的正式拼法。
+         对外写法（与万航渡的「纸绘动画印象」同一句式）：
+         「音像城 ｜ 荧屏厅印象（Audio & Video Ctr · Screen Hall）」——
+         前段是楼，后段是这一层的所在；⛔ 不自称官方、不写任何品牌名。
+   视觉来源：天明渡 Aurora 网页 GUI 的「荧屏」态（2026-11-30 定稿的那一版）——
+         深海底色、水面焦散、亮部溢出（bloom）、扫描线、暗角、玻璃卡、棱镜细边、
+         以及最重要的：**字自己带磷光**。把它从一块 GUI 拆成一套可排版的瓦作，
+         所以本作不画任何具体器材：⛔ 不画显像管、不画喇叭、不画遥控器，
+         只保留那些让人一眼认出「这是一屋子通电的屏幕」的物理现象。
+   四条物理现象（母题，全部可用 CSS 复算）：
+     ① 磷光（phosphor）：字在暗处不是「白」，是**青白带晕**——三层 text-shadow，
+        3px 给锐度、10px 给弥散、22px 给空气感；关掉荧屏态就没有这层光（GUI 里就是这么分的）。
+     ② 扫描线（scanlines）：1px 亮线 / 3px 节距，α ≤ .05；只作环境层，⛔ 不压正文行。
+     ③ 水光（caustics）：屏幕背后是水面——两块大半径、低 α 的青绿焦散从下缘漫上来，
+        这是本作唯一允许的大面积「渐变」，因为它有物理来由（水把光打散）。
+     ④ 棱镜（prism）：玻璃货架的倒角在暗处散一道 1px 光谱。⛔ 只做 1px 边与顶线，
+        不做彩虹渐变面、不做彩虹字——那是广寒大道的语法，本作不需要。
+   纪律：
+     ① 光是加法不是涂料：所有光都靠 shadow / radial-gradient 低 α 叠加，⛔ 不用高饱和大色块。
+     ② 暗是底不是黑：底色取 #04070c（带一点青），纯黑会把磷光衬成荧光棒。
+     ③ 琥珀是钨丝（主）、青是磷光（次）、紫是棱镜（提示）：主色是「屋里的灯」——按钮、比例条、
+        1px 主边归它；屏自己的光只做次级标签与字光色源，⛔ 两枚都不做正文色。
+     ④ 字光跟「荧屏开关」走、水光不跟（只打折）——这条是从 GUI 里带出来的口径，
+        落到纸面就是：标题/正文不带光时靠字重与字距撑层级，不靠加亮。
+   字体：标题与数字走扇尾胄黑 16（点阵出身的硬边黑体，像荧屏丝印），正文走人偶仿宋 16（同上游的仿宋，深底上细横显瘦，靠行距不靠加粗），标签与读数走等宽。两款均 SIL OFL 1.1，随包内化子集。
+   骨架承 guanghan-ave.css / guanglan-rd.css：token 名、组件选择器、六档字号与 CJK 行盒补偿沿用，只换视觉。 */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800;900&display=swap');
+
+/* 标题：扇尾胄黑 16（ShanWeiZhouHei 16）。
+   来源：X68000 时代平木敬太郎原字（Font Silo）→ Homemade Font Factory 转 TrueType
+        → yzdnn 2026 年重制，name 表 13/14 写明 SIL OFL 1.1。随包内化子集，
+        GB2312 全字 + ASCII + 常用标点，6751 字形 / 358 KB。
+   ⚠️ 它是「16 点阵出身的黑体」：横竖都带方头、收笔平切，放大到 36–44px 仍是硬边，
+      正好对上荧屏丝印的味道；⛔ 不要给它加 text-stroke 或倾斜——一加就变成另一种字。
+   正文：人偶仿宋 16（RenOuFangSong 16），同一上游（平木敬太郎 Font Silo）的仿宋，
+        yzdnn 2026 重制，同样 OFL 1.1。仿宋的细横与波磔在深底上会显瘦，
+        所以正文只给 500 字重、行距 1.75，不靠加粗补墨。 */
+/* ⚠️ 族名用 name 表里的拉丁名，不用中文别名：local() 与 font-family 必须同名，
+   否则浏览器静默跳过 local()、也匹配不到 @font-face（字体闸 F4/F7 就是这么判的）。 */
+@font-face{
+  font-family:'ShanWeiZhouHei 16';
+  src:local('ShanWeiZhouHei 16'),local('ShanWeiZhouHei-16'),
+      url('../fonts/shanwei/ShanWeiZhouHei16-Subset.woff2') format('woff2');
+  font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{
+  font-family:'RenOuFangSong 16';
+  src:local('RenOuFangSong 16'),local('RenOuFangSong-16'),
+      url('../fonts/renou/RenOuFangSong16-Subset.woff2') format('woff2');
+  font-weight:400 700;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#04070c;
+  --bg-soft:#070c14;
+  --surface:rgba(255,255,255,.045);
+  --surface-2:rgba(255,255,255,.085);
+  --border:rgba(150,200,235,.16);
+  --border-strong:rgba(150,200,235,.32);
+  --text-1:#e7f3ff;             /* 磷光青白：压 #04070c 16.8:1 */
+  --text-2:#a3bdd2;             /* 压 #04070c 8.2:1，图注与副标题 */
+  --text-3:#7d94a8;             /* 压 #04070c 5.4:1，读数与页脚仍读得清 */
+
+  /* 磷光三层：锐度 / 弥散 / 空气感。只给「荧屏开」的场合（.crt-on / 标题台 / 卡片主标题） */
+  --phosphor:0 0 3px rgba(190,225,255,.55),0 0 10px rgba(110,170,245,.30),0 0 22px rgba(70,120,210,.16);
+  --phosphor-sm:0 0 3px rgba(190,225,255,.35),0 0 7px rgba(110,170,245,.16);
+  /* 扫描线：1px 亮线 / 3px 节距。⛔ 别把节距压到 2px——1080p 上是摩尔纹，纸面上是噪点 */
+  --scanlines:repeating-linear-gradient(180deg,rgba(180,225,255,.055) 0 1px,rgba(0,0,0,0) 1px 3px);
+  /* 水光：两块低 α 的焦散，从下缘漫上来。是本作唯一的大面积渐变 */
+  --caustics:radial-gradient(120% 70% at 24% 108%,rgba(90,210,235,.16) 0%,rgba(60,150,200,.07) 42%,rgba(0,0,0,0) 70%),
+             radial-gradient(90% 60% at 82% 96%,rgba(120,200,255,.10) 0%,rgba(40,90,160,.05) 48%,rgba(0,0,0,0) 74%);
+  /* 暗角：屏幕边框的压边，四角 -22% 亮度，中心留净 */
+  --vignette:radial-gradient(130% 100% at 50% 46%,rgba(0,0,0,0) 46%,rgba(0,0,0,.32) 82%,rgba(0,0,0,.52) 100%);
+  /* 棱镜 1px：只做边与顶线 */
+  --prism:linear-gradient(90deg,#ff6f91 0%,#ffb968 18%,#f4ef8f 34%,#7fe4bd 52%,#6cc8ff 70%,#a98bff 100%);
+
+  /* 比例条：黑玻璃槽 + 磷光凝胶条（与 GUI 的进度胶囊同源） */
+  --bar-track:linear-gradient(180deg,rgba(190,225,255,.20) 0%,rgba(190,225,255,.07) 44%,rgba(0,0,0,.45) 100%);
+  --bar-rim:rgba(255,255,255,.42);
+  --bar-rim-bottom:rgba(255,255,255,.18);
+  --bar-well:rgba(0,0,0,.62);
+  --bar-fill:linear-gradient(180deg,rgba(255,232,196,.96) 0%,rgba(240,176,104,.94) 16%,rgba(224,138,52,.92) 52%,rgba(168,88,20,.95) 84%,rgba(96,48,8,.97) 100%);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.72) 6px,rgba(255,255,255,.20) 7px 12px,rgba(255,255,255,.03) 13px 30%,rgba(255,255,255,0) 58%,rgba(255,255,255,.09) 100%);
+  --bar-fill-ring:inset 0 1px 0 rgba(255,255,255,.84),inset 0 -1px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(240,180,100,.22),0 0 0 1px rgba(224,138,52,.38),0 4px 12px rgba(0,0,0,.55);
+  --bar-radius:999px;
+  --bar-border:none;
+
+  /* 三色分工（2026-12-01 主次调换）：琥珀是钨丝（主）、青是磷光（次）、紫是棱镜（提示）。
+     主色为什么从青换成琥珀：青是「屏自己发的光」，琥珀是「屋里的灯」——主色要管的
+     是按钮、比例条、1px 主边这些**属于房子**的东西，屏光只在标题与卡片上晕一层。
+     琥珀取深一档的钨丝色 #e08a34（L*65.2），不取灯丝的 #ffb257（L*78.3）：后者与
+     磷光青 L*76.4 只差 1.9 级，两枚一起当品牌色，灰阶体检直接判「分不开」；
+     换成深深浅浅的 65 / 76，ΔL* 11.2，转灰、黑白打印、色弱场景都还分得开。
+     ⛔ 琥珀与青都不许做正文色（正文只有 --text-1/2/3）；紫只做提示小牌。 */
+  --accent:#e08a34;             /* 钨丝琥珀：压 #04070c 7.6:1，主按钮、比例条、1px 主边 */
+  --accent-2:#57c8ff;           /* 磷光青：压 #04070c 10.7:1，次级标签、链接、字光的色源 */
+  --accent-ink:#1b1206;         /* 琥珀底上的字：近黑焦褐，压 #e08a34 6.9:1 */
+  --accent-edge:rgba(255,236,214,.34);
+  --good:#6fe8d2;               /* 水光青绿：只做「已连通」状态 */
+  --warn:#a678f0;               /* 棱镜紫：提示小牌、玻璃倒角（原为钨丝琥珀） */
+  --bad:#ff6f91;                /* 磁头红：录制指示灯、错误标记 */
+  --grad:linear-gradient(in oklch 90deg,#e08a34 0%,#f0b46a 26%,#57c8ff 64%,#a678f0 100%);
+  --grad-soft:linear-gradient(90deg,#1d1408,#241a0c 34%,#0b1626 68%,#141026 100%);
+
+  --radius:18px;
+  --radius-sm:12px;
+  --radius-lg:26px;
+  --shadow:0 18px 50px rgba(0,0,0,.58),0 2px 8px rgba(0,0,0,.42);
+  --shadow-lg:0 40px 92px rgba(0,0,0,.66),0 8px 22px rgba(0,0,0,.48);
+
+  --font-sans:'RenOuFangSong 16','Lato','华文黑体','STHeiti','Heiti SC','Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-display:'ShanWeiZhouHei 16','PingFang SC','华文黑体','STHeiti','Heiti SC',sans-serif;
+  --font-mono:'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,'华文黑体','STHeiti','Heiti SC',monospace;
+  --letter-tight:0;
+  --letter-normal:0;
+}
+
+html,body{background:var(--bg);color:var(--text-1);font-family:var(--font-sans);font-weight:500}
+body{background:var(--bg)}
+
+/* 厅：深海底 + 水光 + 扫描线，最后压一道暗角。
+   ⚠️ 三层都走 ::before/::after 与 background 列表，⛔ 不额外挂伪元素叠图：
+      扫描线塞进 background-image 列表会在滚动/缩放时露出瓦片缝（广寒线同型病，已踩过）。 */
+.deck{
+  position:relative;
+  background-color:var(--bg);
+  background-image:
+    var(--scanlines),
+    var(--caustics),
+    linear-gradient(180deg,rgba(120,180,230,.07) 0%,rgba(60,110,170,.03) 18%,rgba(0,0,0,0) 46%);
+  background-size:auto,auto,auto;
+  background-repeat:repeat,no-repeat,no-repeat;
+  isolation:isolate;
+}
+/* 暗角：一枚压在四角的径向渐变，不拦点击 */
+.deck::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--vignette)}
+/* 顶边一条「屏幕边框」高光：硬水线，不做柔光 */
+.deck::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(120,200,255,0) 0%,rgba(140,215,255,.55) 22%,rgba(190,235,255,.75) 50%,rgba(140,215,255,.55) 78%,rgba(120,200,255,0) 100%)}
+.slide{padding:80px 104px}
+
+h1.title,h2.title,.h1,.h2,h3,.h3,h4,.h4{font-family:var(--font-display);color:var(--text-1)}
+/* 标题带磷光：这是本作的身份，也是它跟广寒大道最容易混的一处——广寒只给金属线，本作给字光 */
+h1.title,.h1{font-weight:700;line-height:1.06;text-shadow:var(--phosphor)}
+h2.title,.h2{font-weight:700;line-height:1.08;text-shadow:var(--phosphor-sm)}
+.lede{color:var(--text-2);font-weight:500}
+.kicker,.eyebrow{font-family:var(--font-mono);font-weight:700;color:var(--accent);letter-spacing:.12em}
+
+/* 封面：右下压一块「水面焦散」——环形涟漪 + 单向排线，只暗示水，不画水 */
+.slide[data-style="cover"]::after{
+  content:"";position:absolute;right:-300px;bottom:-320px;width:940px;height:940px;
+  pointer-events:none;z-index:0;
+  background-image:
+    repeating-radial-gradient(circle at 60% 64%,rgba(150,225,255,0) 0 34px,rgba(150,225,255,.16) 34px 35px,rgba(0,0,0,0) 35px 72px),
+    repeating-radial-gradient(circle at 58% 66%,rgba(255,255,255,0) 0 19px,rgba(255,255,255,.05) 19px 20px,rgba(0,0,0,0) 20px 40px);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 32%,rgba(0,0,0,.55) 56%,transparent 76%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 0 32%,rgba(0,0,0,.55) 56%,transparent 76%);
+}
+
+/* 黑玻璃卡：顶边一道棱镜 1px + 近黑玻璃身 + 内亮线。⛔ 不做厚倒角折射（那是玻璃拟物的旧路） */
+.card{
+  position:relative;
+  background-image:
+    var(--prism),
+    linear-gradient(180deg,rgba(190,235,255,.16) 0 1px,rgba(190,235,255,.05) 2px,rgba(7,13,20,.86) 38%,rgba(4,8,13,.92) 100%);
+  background-size:100% 1px,auto;
+  background-repeat:no-repeat,repeat;
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.50),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    0 0 0 1px rgba(0,0,0,.60),
+    0 24px 60px rgba(0,0,0,.55),
+    0 0 34px rgba(70,150,220,.10);      /* 卡外的空气感：低 α，别抬到能看见边 */
+  backdrop-filter:blur(14px) saturate(120%);
+  -webkit-backdrop-filter:blur(14px) saturate(120%);
+}
+/* 卡内主标题带一层薄磷光；正文不带——字光过密会糊成一片 */
+.card h3,.card .h3{text-shadow:var(--phosphor-sm)}
+.card-soft{
+  background:linear-gradient(180deg,rgba(181,140,255,.16) 0 1px,rgba(255,255,255,.04) 2px,rgba(14,10,24,.88) 40%,rgba(8,6,14,.92) 100%);
+  border-color:rgba(181,140,255,.34);
+}
+.card-outline{
+  background:linear-gradient(180deg,rgba(255,255,255,.10) 0 1px,rgba(255,255,255,.03) 2px,rgba(255,255,255,.012) 100%);
+  border-color:rgba(150,200,235,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(0,0,0,.55);
+}
+.card-accent{
+  border-top:3px solid var(--accent);
+  background:linear-gradient(180deg,rgba(87,200,255,.10) 0,rgba(6,12,20,.90) 45%,rgba(4,8,13,.94) 100%);
+}
+.card-hover:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 0 0 1px rgba(110,196,255,.30),0 30px 70px rgba(0,0,0,.62),0 0 46px rgba(70,150,220,.16)}
+
+/* 玻璃大板：顶 16px 硬水线、底 8px 反光；暗底玻璃靠黑白反差，不靠奶白渐变 */
+.glass{
+  position:relative;
+  border-radius:var(--radius-lg);
+  background:
+    linear-gradient(180deg,rgba(200,238,255,.22) 0,rgba(200,238,255,.16) 15px,rgba(200,238,255,.05) 16px,rgba(200,238,255,.03) calc(100% - 22px),rgba(200,238,255,.10) calc(100% - 8px),rgba(200,238,255,.20) 100%),
+    linear-gradient(180deg,rgba(9,16,25,.84),rgba(4,8,13,.93));
+  border:1px solid rgba(200,238,255,.28);
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.60),
+    inset 0 1px 0 rgba(255,255,255,.66),
+    inset 0 -1px 0 rgba(255,255,255,.24);
+  backdrop-filter:blur(22px) saturate(125%);
+  -webkit-backdrop-filter:blur(22px) saturate(125%);
+}
+
+/* 按钮：黑玻璃胶囊 + 顶高光弧 + 1px 棱镜边。字带薄磷光，像面板上的丝印 */
+.pill,.pill-accent,.pill-good{
+  position:relative;padding:10px 20px 14px;border-radius:999px;
+  font-family:var(--font-sans);font-weight:700;font-size:var(--t-cap);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.46),inset 0 -2px 0 rgba(0,0,0,.42),0 8px 20px rgba(0,0,0,.45);
+}
+.pill::before,.pill-accent::before,.pill-good::before{
+  content:"";position:absolute;left:7%;right:7%;top:3px;height:calc(50% - 4px);
+  border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.14) 42%,rgba(255,255,255,0) 100%);
+}
+.pill::after,.pill-accent::after,.pill-good::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from 200deg,#bfe6ff,#4fb0f0 28%,#b58cff 62%,#ffe9c9 84%,#bfe6ff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+/* 实心主按钮不套彩色棱镜环：上面那道 conic 里带青与紫，压在琥珀实心上就是两色打架
+   （2026-12-01 实测：描边看着像另一套配色）。棱镜只属于玻璃件与幽灵件，
+   主按钮的边收成同色系的窄光谱——琥珀 → 奶油 → 浅棕。 */
+.pill-accent::after{background:conic-gradient(from 200deg,#ffd9a8,#e08a34 30%,#ffcf96 58%,#b4621a 82%,#ffd9a8)}
+.pill{color:var(--text-1);background:linear-gradient(180deg,rgba(255,255,255,.12) 0 12px,rgba(16,26,38,.92) 13px,rgba(5,9,15,.96) 100%);border:1px solid rgba(200,238,255,.10);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 20px rgba(90,170,255,.14)}
+.pill-accent{color:var(--accent-ink);background:linear-gradient(180deg,#fff4e2 0,#fff4e2 10px,#f4c182 13px,#e08a34 46%,#b4621a 78%,#7d3c0c 100%);border:1px solid rgba(255,206,150,.55)}
+.pill-good{color:#032018;background:linear-gradient(180deg,#eafff8 0,#eafff8 10px,#a8f4e2 13px,#6fe8d2 50%,#2fae97 100%);border:1px solid rgba(111,232,210,.42)}
+
+.divider{background:linear-gradient(100deg,rgba(120,190,235,.55),rgba(200,238,255,.80) 46%,rgba(120,190,235,.55));opacity:.6}
+.divider-accent{background:linear-gradient(90deg,rgba(224,138,52,.78),rgba(87,200,255,.50) 58%,rgba(166,120,240,.45))}
+.progress-bar > span{background:linear-gradient(180deg,#ffeacd 0%,#e08a34 55%,#7d3c0c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.80),0 0 0 1px rgba(224,138,52,.32)}
+.deck-header,.deck-footer{color:var(--text-3);border-color:var(--border)}
+.img-frame{border:1px solid rgba(200,238,255,.24);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 30px rgba(70,150,220,.10)}
+.quiz-opt{background:rgba(255,255,255,.04);border-color:var(--border);color:var(--text-1)}
+.quiz-opt:hover{border-color:rgba(110,196,255,.55);background:rgba(87,200,255,.07)}
+.quiz-reveal{border-top:3px solid var(--accent);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(4,8,13,.90))}
+.notes-overlay{background:rgba(3,6,10,.92);color:var(--text-1)}
+
+/* 小构件：分类标签 / 锚点 / 进度 / 次按钮。分类标记走次色磷光青，提示小牌走棱镜紫，⛔ 都不铺成块面 */
+.tag-chip{background:var(--accent-2);color:#04121d;box-shadow:0 3px 10px rgba(87,200,255,.22)}
+.cp-alert{background:var(--warn);box-shadow:0 3px 10px rgba(166,120,240,.26)}
+.cp-anchor{color:var(--accent);border-bottom:1px solid rgba(110,196,255,.45)}
+.cp-progress{background:rgba(255,255,255,.10)}
+.cp-progress span{background:linear-gradient(90deg,#ffd9a8,#e08a34 60%,#7d3c0c)}
+.cp-btn-2{background:rgba(255,255,255,.05);border:1px solid rgba(200,238,255,.26);color:var(--text-1)}
+/* 录制点：只做「正在跑」的指认，一枚实心圆点 + 外一圈呼吸环（静态版只给环） */
+.tag-rec{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;
+  letter-spacing:.10em;color:var(--text-2)}
+.tag-rec::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad);
+  box-shadow:0 0 0 3px rgba(255,111,145,.18),0 0 10px rgba(255,111,145,.45)}
+
+/* 三列卡：底边 3px 实心 accent 在暗底会变成荧光下划线；收成 1px 硬边 + 黑玻璃身 */
+.cols3 .c3{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(200,238,255,.14) 0 1px,rgba(200,238,255,.06) 2px,rgba(14,26,38,.60) 38%,rgba(6,12,20,.76) 100%);border:1px solid rgba(200,238,255,.24);border-left:1px solid rgba(110,196,255,.28);border-bottom:1px solid rgba(200,238,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.50),inset 0 -10px 24px rgba(90,170,255,.06),0 22px 48px rgba(0,0,0,.48)}
+.cols3 .c3::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:2;pointer-events:none;background:var(--prism)}
+.cols3 .c3::after{content:"";position:absolute;left:0;right:0;top:0;height:52%;pointer-events:none;background:linear-gradient(166deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 44%,rgba(255,255,255,0) 76%)}
+.cols3 .c3 p{color:var(--text-2)}
+
+/* 收束页的整字彩虹在本作不成立：光谱只许出现在 1px 边上，
+   md2deck 自动生成的「谢谢」若不拦，会把一整页变成棱镜。这里就地压回实色。 */
+.gradient-text{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:var(--text-1);color:var(--text-1)}
+
+/* ============ 材质样片（纹理板 / A 出口直接取用） ============
+   九个 yx-* 都是纯 CSS（⛔ 不出位图）：本作的材质是「现象」，不是复印纸或月面——
+   现象用渐变复算比烘图更准，也不会在 DPR≠1 时糊。 */
+.yx-scan{background-color:#060b12;
+  background-image:
+    repeating-linear-gradient(180deg,rgba(190,235,255,.13) 0 1px,rgba(0,0,0,0) 1px 3px),
+    radial-gradient(70% 70% at 50% 46%,rgba(120,200,255,.10),rgba(0,0,0,0) 72%);
+  box-shadow:inset 0 0 0 1px rgba(200,238,255,.10)}
+.yx-caustic{background-color:#04070c;
+  background-image:
+    repeating-radial-gradient(circle at 46% 120%,rgba(150,225,255,0) 0 13px,rgba(150,225,255,.30) 13px 14px,rgba(0,0,0,0) 14px 26px),
+    radial-gradient(80% 60% at 46% 116%,rgba(90,210,235,.22),rgba(0,0,0,0) 70%)}
+/* 圆裁适配版：预览板的样片是 76px 圆盘，大半径焦散会被圆边切掉大半，
+   故单独收半径、抬中心亮部；正本 .yx-caustic 仍是给整页用的整幅版。 */
+.yx-caustic-disc{background-color:#04070c;
+  background-image:
+    repeating-radial-gradient(circle at 50% 112%,rgba(150,225,255,0) 0 5px,rgba(150,225,255,.34) 5px 6px,rgba(0,0,0,0) 6px 13px),
+    radial-gradient(72% 58% at 50% 104%,rgba(90,210,235,.45),rgba(0,0,0,0) 74%),
+    linear-gradient(200deg,rgba(120,200,255,.12),rgba(0,0,0,0) 62%);
+  box-shadow:inset 0 0 0 1px rgba(200,238,255,.12)}
+.yx-bloom{background-color:#04070c;
+  background-image:radial-gradient(circle at 50% 52%,rgba(220,245,255,.85) 0 6%,rgba(110,196,255,.42) 12%,rgba(57,120,210,.16) 30%,rgba(4,7,12,0) 58%)}
+.yx-glass{background:
+  radial-gradient(circle at 34% 24%,rgba(210,240,255,.40),transparent 46%),
+  linear-gradient(150deg,rgba(87,200,255,.26),rgba(9,28,58,.60) 58%,rgba(181,140,255,.16));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.50),inset 0 -2px 0 rgba(110,196,255,.32),0 0 0 1px rgba(200,238,255,.24)}
+.yx-prism{background-color:#04070c;
+  background-image:var(--prism);
+  background-size:100% 26%;background-position:center;background-repeat:no-repeat}
+.yx-vignette{background-color:#04070c;
+  background-image:radial-gradient(circle at 50% 46%,rgba(120,180,230,.20) 0 26%,rgba(4,7,12,0) 68%),var(--vignette)}
+.yx-phosphor{background-color:#04070c;
+  background-image:radial-gradient(circle at 50% 50%,rgba(231,243,255,.95) 0 3%,rgba(160,220,255,.55) 7%,rgba(87,200,255,.20) 22%,rgba(4,7,12,0) 52%);
+  box-shadow:inset 0 0 0 1px rgba(200,238,255,.14)}
+.yx-sea{background-color:#050a12;
+  background-image:linear-gradient(180deg,#123048 0%,#0a1c2c 44%,#050b14 100%),var(--caustics);
+  box-shadow:inset 0 0 0 1px rgba(200,238,255,.10)}
+.yx-carbon{background-color:#05080d;
+  background-image:
+    repeating-linear-gradient(38deg,rgba(200,238,255,.20) 0 1px,rgba(0,0,0,0) 1px 6px),
+    repeating-linear-gradient(-38deg,rgba(200,238,255,.14) 0 1px,rgba(0,0,0,0) 1px 6px),
+    radial-gradient(70% 70% at 40% 34%,rgba(140,200,255,.10),rgba(0,0,0,0) 70%)}

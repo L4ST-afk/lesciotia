@@ -45,6 +45,13 @@ CHROME_CANDIDATES = [
 # ⛔ 组件胶囊不是材质：`.tag-sprout` 是「新生」标签，词里有 sprout 但不能出样片
 MATERIAL_SKIP_PREFIX = ("tag-", "chip-", "btn-")
 
+# 按主题补词：音像城的材质是「现象」（扫描线/焦散/棱镜…），通用词表里没有这些名词，
+# 又不能进全局表——全局表会让别的主题里同名类被顺带导出。故按主题名隔离。
+THEME_MATERIAL_WORDS = {
+    "yinxiang-cheng": ("scan", "caustic", "bloom", "prism", "vignette",
+                       "phosphor", "sea", "carbon"),
+}
+
 MATERIAL_WORDS = (
     "marble", "steel", "tile", "lawn", "terrazzo", "stone", "brick", "grain",
     "speck", "fiber", "ripple", "ash", "eave", "censer", "gold", "granite",
@@ -97,10 +104,11 @@ def theme_files(only=None):
     return out
 
 
-def material_classes(css):
+def material_classes(css, theme=None):
     """挑出语义材质类。形态：`.cp-marble` / `.fb-stone` / `.glass`，且块内有 background。"""
     hits = []
-    for word in MATERIAL_WORDS:
+    words = MATERIAL_WORDS + THEME_MATERIAL_WORDS.get(theme or "", ())
+    for word in words:
         pat = re.compile(r"\.([a-z]{1,3}-)?" + re.escape(word) + r"\b")
         for m in pat.finditer(css):
             if m.group(0).split(".", 1)[-1].startswith(MATERIAL_SKIP_PREFIX):
@@ -237,7 +245,7 @@ def build_theme(path, chrome, workdir, force=False):
     tdir = os.path.join(OUT, theme)
     mpath = os.path.join(tdir, "manifest.json")
 
-    mats = material_classes(css)
+    mats = material_classes(css, theme)
     texs = svg_tokens(css)
     theme_bg = bg_token(css)
     suspects = unknown_material_like(css, set(mats))
@@ -382,7 +390,7 @@ def main():
     if args.list:
         for p in files:
             css = open(p, encoding="utf-8").read()
-            mats = material_classes(css)
+            mats = material_classes(css, os.path.splitext(os.path.basename(p))[0])
             texs = svg_tokens(css)
             print("%-16s 材质 %d：%s｜纹理 %d：%s"
                   % (os.path.splitext(os.path.basename(p))[0], len(mats),

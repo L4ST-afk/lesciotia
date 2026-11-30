@@ -44,6 +44,8 @@ OFL 原文，2 款只有「免费商用」的使用授权（不等于允许再�
 | `panyu-rd` | 爱点风雅黑 | ⛔ **不随包**（子集已删除，目录只剩《使用须知》） | `Aidian FengYaHei` | 商用免费（广州爱点视觉），⚠️ **但嵌入/衍生/商标被标禁止，见下** | 自行下载安装；未装则标题回落宋骨黑体 |
 | `friendship-bldg` | 摇醒青年黑 | ⛔ **不随包**（子集已删除，目录只剩声明 PDF） | `摇醒青年黑1.0` | 永久免费商用（摇醒实验室），⚠️ **但嵌入/衍生被标禁止，见下** | 自行下载安装；未装则标题回落宋骨黑体 |
 | `longhua-si` | 霞鹜文楷 Regular（标点数字回落） | `assets/fonts/lxgw/LXGWWenKai-Subset.woff2` | `LXGW WenKai` | SIL OFL 1.1 | **随包提供，无需下载** |
+| `yinxiang-cheng` | **扇尾胄黑 16**（标题首选） | `assets/fonts/shanwei/ShanWeiZhouHei16-Subset.woff2` | `ShanWeiZhouHei 16` | SIL OFL 1.1（© yzdnn，上游 平木敬太郎 / Font Silo） | **随包提供，无需下载**（GB2312 全字 + ASCII + 常用标点，6751 字形 / 358 KB） |
+| `yinxiang-cheng` | 人偶仿宋 16（正文） | `assets/fonts/renou/RenOuFangSong16-Subset.woff2` | `RenOuFangSong 16` | SIL OFL 1.1（© yzdnn，上游 平木敬太郎 / Font Silo） | **随包提供，无需下载**（7543 字形 / 605 KB） |
 | 全部主题 | 宋骨黑体 Medium | `assets/fonts/songgu/SongguHei-Subset.woff2` | `宋骨黑体` | SIL OFL 1.1 | 奇文云海 chivaltype.com |
 | `guanghan-ave` | 寒蝉无机体 WideMedium（标题首选） | `assets/fonts/chill/ChillInorganic-WideMedium-Subset.woff2` | `寒蝉无机体 WideMedium` / `ChillInorganic Wide` | SIL OFL 1.1（© 2023 ChillTanHei，无 Reserved Font Name） | **随包提供，无需下载**（4337 字形 / 631 KB） |
 | 全部主题 | 素材集市智造黑 1.02 | `assets/fonts/素材集市智造黑1.02.ttf` | `Sucaijishi Smart` | SIL OFL 1.1 | 素材集市 |

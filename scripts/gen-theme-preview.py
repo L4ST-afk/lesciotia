@@ -1349,6 +1349,113 @@ body{background:#05060a}
 '''
 
 
+YINXIANG_OVERRIDE = r'''
+/* ===================== 音像城 · 荧屏厅预览版式（仅 yinxiang-cheng） =====================
+   与广寒大道共用同一张板（01 风格板 / 02 规格卡 / 03 导览板），只把环境层换掉：
+   深海底 + 水光 + 扫描线 + 暗角 + 棱镜 1px。⛔ 不新增分区、不改骨架。 */
+:root{--primary:var(--accent);--line-2:var(--accent-2);--line-4:var(--warn);--line-6:var(--good);
+  --shadow:0 22px 54px rgba(0,0,0,.60)}
+body{background:#04070c}
+.lead{border-bottom-color:rgba(150,200,235,.16)}
+.lead .mono,.lead .meta{color:var(--text-3)}
+.lead .meta code{color:var(--text-2)}
+.lead h1{color:var(--text-1);text-shadow:var(--phosphor-sm)}
+.lead h1 small{color:var(--accent);text-shadow:none}
+.board{background:linear-gradient(180deg,#060b13 0%,#08101a 100%);border-color:rgba(150,200,235,.18);
+  box-shadow:0 26px 62px rgba(0,0,0,.62),inset 0 1px 0 rgba(200,238,255,.08)}
+/* 板面也吃一层极淡扫描线：预览板的「厅」要和主题里的一致，但不压字 */
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:var(--scanlines);opacity:.5}
+.board>*{position:relative;z-index:1}
+.hair{background:rgba(150,200,235,.14)}
+.board-tag{color:var(--text-3)}
+.board-tag span{background:var(--accent);color:var(--accent-ink)}
+.sec-h{color:var(--text-3)}
+.titlebar{border-color:rgba(150,200,235,.22);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.titlebar .mark,.spec-title .mark,.g-head .mark{background:var(--accent);box-shadow:0 0 12px rgba(87,200,255,.55)}
+.titlebar h2,.spec-title h2,.g-head h2{color:var(--text-1);text-shadow:var(--phosphor-sm)}
+.titlebar .en,.spec-title .en,.g-head .en{color:var(--accent);text-shadow:none}
+.titlebar .rule,.spec-title .rule,.g-head .rule{height:1px;background:var(--prism);box-shadow:none}
+/* 色板：暗底上不压饱和，比例条只做一条冷静的磷光带 */
+.spec-bar{box-shadow:inset 0 0 0 1px rgba(150,200,235,.18),0 6px 14px rgba(0,0,0,.45)}
+.spec-legend span{color:var(--text-2)}
+.spec-legend em{color:var(--text-3)}
+.mini i{border-color:rgba(150,200,235,.18)}
+/* 材质圆：镜面高光在深底上会炸成弹珠，压到一道弱弧 */
+.mat .disc{box-shadow:inset 0 0 0 1px rgba(150,200,235,.16)}
+.mat .disc::after{background:
+  radial-gradient(circle at 30% 20%,rgba(255,255,255,.12) 0,transparent 30%),
+  radial-gradient(circle at 72% 84%,rgba(0,0,0,.28) 0,transparent 55%)}
+.mat .n{color:var(--text-2)}
+/* 板底：草绿硬带在本作没有意义，换成一条压边的磷光细线 */
+.board::after{background:transparent;border-top:1px solid rgba(150,200,235,.22);box-shadow:none}
+/* 两块机制面板 */
+.panel{background:rgba(255,255,255,.03);border-color:rgba(150,200,235,.14)}
+.mod-scale .ms:nth-child(1) i{background:var(--accent)}
+.mod-scale .ms:nth-child(2) i{background:var(--accent-2)}
+.mod-scale .ms:nth-child(3) i{background:var(--warn)}
+.mod-scale .ms:nth-child(4) i{background:var(--good)}
+.geo-grid i{background:#0b1420;border-color:rgba(150,200,235,.12)}
+.geo-grid i.on{background:var(--accent);border-color:rgba(87,200,255,.55)}
+.geo-grid i.gl{background:rgba(166,120,240,.16);border-color:rgba(166,120,240,.50)}
+.cp-btn-2{color:var(--text-1);background:rgba(255,255,255,.05);border:1.5px solid rgba(150,200,235,.26);box-shadow:none}
+.pill-ghost{color:var(--text-2);background:rgba(255,255,255,.04);border:1.5px solid rgba(150,200,235,.24);box-shadow:none}
+.tag-chip{background:var(--accent-2);color:#04121d;box-shadow:none}
+.cp-alert{background:var(--warn)}
+.cp-anchor{color:var(--accent);border-bottom-color:rgba(224,138,52,.50)}
+/* 导览板：深海厅 + 下方水光，替掉 CBD 天际线；面板本身必须转暗，模板底色是白日广场 */
+/* 九个样片一字排开：模板给的是 8 列（上游通用 .d-* 只有八个） */
+.mats{grid-template-columns:repeat(9,1fr);gap:6px}
+.mats .disc{width:76px;height:76px}
+.guide-panel{position:absolute;background:rgba(6,11,18,.94);border:1px solid rgba(150,200,235,.18);
+  box-shadow:0 24px 50px rgba(0,0,0,.62)}
+/* ⚠️ 上面那条 .board>*{position:relative} 会把模板给 .guide-panel 的 absolute 顶掉
+   （同特异度、更靠后），面板就从 86/52 掉进文档流——所以这里必须把 position 写回来。 */
+.guide-board{background:
+  radial-gradient(120% 70% at 24% 108%,rgba(90,210,235,.16) 0%,rgba(60,150,200,.07) 42%,rgba(0,0,0,0) 70%),
+  radial-gradient(90% 60% at 82% 96%,rgba(120,200,255,.10) 0%,rgba(0,0,0,0) 60%),
+  linear-gradient(180deg,#05090f 0%,#070d15 100%)}
+.skyline{display:none}
+.tile-corner{opacity:0}
+.g-head{border-bottom-color:rgba(150,200,235,.14)}
+.g-nav{border-bottom-color:rgba(150,200,235,.14)}
+/* 导航当前项：琥珀描边 + 一粒实心圆点。实心琥珀只留给主按钮——
+   导航七颗胶囊若都做实心，缩到 900 宽的切片上字就被顶光带挤扁了 */
+.g-nav .pill-accent{color:var(--accent);background:linear-gradient(180deg,rgba(224,138,52,.18),rgba(224,138,52,.05));
+  border:1px solid rgba(224,138,52,.85);padding-left:28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 0 12px rgba(224,138,52,.20)}
+/* ⚠️ 圆点必须走 ::before：本作的 ::after 是 1px 棱镜环（inset:0 + 遮罩），
+   拿它画点会被绝对定位按 inset 拉成一条边。::before 原是顶高光，导航项不需要那层光 */
+.g-nav .pill-accent::before{content:"";position:absolute;left:13px;top:calc(50% - 3px);
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 6px rgba(224,138,52,.85)}
+.g-card{background:rgba(255,255,255,.035);border-color:rgba(150,200,235,.14)}
+.g-card h3{text-shadow:var(--phosphor-sm)}
+.g-card .tag{background:var(--accent-2);color:#04121d}
+.g-card p{color:var(--text-2)}
+.g-card .note{color:var(--text-3)}
+.g-glow{background:
+  radial-gradient(circle at 72% 16%,rgba(87,200,255,.20),transparent 58%),
+  radial-gradient(circle at 26% 78%,rgba(166,120,240,.12),transparent 60%)}
+.g-modal.glass{background:linear-gradient(150deg,rgba(9,16,25,.94),rgba(4,8,13,.93));
+  border:1px solid rgba(150,200,235,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 22px 44px rgba(0,0,0,.62)}
+.g-modal .x,.g-modal .sub{color:var(--text-2)}
+.g-modal p{color:var(--text-1)}
+.g-foot{color:var(--text-3)}
+/* 规格卡：磷光细线，不做亮底 */
+.spec-title{border-color:rgba(150,200,235,.22)}
+.spec-cell{background:rgba(255,255,255,.03);border-color:rgba(150,200,235,.12)}
+.spec-cell .cap{color:var(--text-3)}
+.spec-cell.glass-cell::before{background:
+  radial-gradient(circle at 30% 40%,rgba(87,200,255,.34),transparent 55%),
+  radial-gradient(circle at 70% 62%,rgba(166,120,240,.22),transparent 55%)}
+/* 02 规格卡：主按钮那格用实心钨丝琥珀（模板用的是描边 pill） */
+.spec-grid > .spec-cell:first-child .pill{background:var(--accent);color:var(--accent-ink);border-color:rgba(255,206,150,.60)}
+/* 主按钮那颗是 .pill（不是 .pill-accent），棱镜环也得换成同色系，否则青环压在琥珀上 */
+.spec-grid > .spec-cell:first-child .pill::after{background:conic-gradient(from 200deg,#ffd9a8,#e08a34 30%,#ffcf96 58%,#b4621a 82%,#ffd9a8)}
+'''
+
 def _visible_chars(s):
     body = re.sub(r'<style[^>]*>.*?</style>', ' ', s, flags=re.S)
     body = re.sub(r'<script[^>]*>.*?</script>', ' ', body, flags=re.S)
@@ -1631,6 +1738,9 @@ def main():
     elif theme == 'longhua-si':
         # 龙华寺：香灰版，环境层换成棂格 / 檐口双线 / 白墙
         s = s[:k] + LONGHUA_OVERRIDE + '\n' + s[k:]
+    elif theme == 'yinxiang-cheng':
+        # 音像城：荧屏厅版。与广寒同板，环境层换成深海 / 水光 / 扫描线 / 棱镜 1px
+        s = s[:k] + YINXIANG_OVERRIDE + '\n' + s[k:]
     else:
         # 不锈钢强化 / 白大理石材质圆只作用于亮色版世纪广场；暗色版保持既有暖酚醛钢面与黑金大理石
         s = s[:k] + GHOST_BTN_OVERRIDE + '\n' + LIGHT_STEEL_OVERRIDE + '\n' + LIGHT_MARBLE_OVERRIDE + '\n' + s[k:]
@@ -1654,6 +1764,14 @@ def main():
             ('--accent-2', 'Violet',  '紫玻璃 · 分类标签'),
             ('--accent-3', 'Coral',   '暖珊瑚 · 轻提示 / 卡顶'),
             ('--good',     'Green',   '绿化带 · 仅环境层'),
+        ]
+    elif theme == 'yinxiang-cheng':
+        # 音像城：琥珀是钨丝（主）、青是磷光（次）、紫是棱镜（提示）、青绿是水光状态
+        PALETTE_SPEC = [
+            ('--accent',   '钨丝琥珀', '主色 · 按钮 / 比例条 / 主边'),
+            ('--accent-2', '磷光青', '次级标签 / 链接 / 字光色源'),
+            ('--warn',     '棱镜紫', '提示小牌 / 玻璃倒角'),
+            ('--good',     '水光青绿', '已连通 · 仅状态'),
         ]
     elif theme == 'guanghan-ave':
         PALETTE_SPEC = [
@@ -1964,6 +2082,17 @@ def main():
             ('--ink',       '墨'),
         ]
 
+    if theme == 'yinxiang-cheng':
+        MINI_SPEC = [
+            ('--bg',        '深海底'),
+            ('--bg-soft',   '厅内暗'),
+            ('--text-1',    '磷光白'),
+            ('--text-2',    '屏灰'),
+            ('--accent',    '钨丝琥珀'),
+            ('--accent-2',  '磷光青'),
+            ('--warn',      '棱镜紫'),
+            ('--good',      '水光青绿'),
+        ]
     s = sync_mini(s, tokens, MINI_SPEC)
 
     if theme == 'guanghan-ave':
@@ -2022,6 +2151,62 @@ def main():
                 continue
             s = s.replace(old, new, 1)
         # 导览导航条：钢面换成金属线版条
+        s = s.replace('<div class="g-nav cp-steel">', '<div class="g-nav">', 1)
+
+    if theme == 'yinxiang-cheng':
+        # ---- 音像城：同一张板，只换语汇与材质片。⛔ 不新增分区 ----
+        yx_swaps = [
+            ('<code>assets/themes/century-sq.css</code><br>\n      磨砂玻璃版 · 2026-11-19',
+             '<code>assets/themes/yinxiang-cheng.css</code><br>\n      荧屏厅 · 磷光 · 水光 · 2026-12-01'),
+            ('<span class="cap">SECONDARY / LINE 2</span>', '<span class="cap">SECONDARY / PRISM</span>'),
+            ('<span class="cap">CATEGORY / LINE 4</span>', '<span class="cap">CATEGORY / PHOSPHOR</span>'),
+            ('<span class="cap">ALERT STRIPE / LINE 6</span>', '<span class="cap">STATE / WATERLIGHT</span>'),
+            ('<span class="cap">SELECTED / FIXED YELLOW</span>', '<span class="cap">SELECTED / TUNGSTEN</span>'),
+            ('<span class="cap">FROSTED PANEL</span>', '<span class="cap">GLASS SHELF / 玻璃货架</span>'),
+            ('<div class="sub">子标题 · FROSTED GLASS</div>', '<div class="sub">子标题 · 磷光丝印</div>'),
+            # 材质片：八个通用 .d-* 换成扫描线 / 焦散 / 溢光 / 玻璃 / 棱镜 / 暗角 / 磷光 / 深海，末尾补一张碳板
+            ('<div class="disc d-concrete"></div><div class="n">Raw Concrete</div>',
+             '<div class="disc yx-scan"></div><div class="n">扫描线</div>'),
+            ('<div class="disc d-marble"></div><div class="n">Polished Marble</div>',
+             '<div class="disc yx-caustic-disc"></div><div class="n">水光焦散</div>'),
+            ('<div class="disc d-steel"></div><div class="n">Brushed Steel</div>',
+             '<div class="disc yx-bloom"></div><div class="n">亮部溢光</div>'),
+            ('<div class="disc d-frost"></div><div class="n">Frosted Glass</div>',
+             '<div class="disc yx-glass"></div><div class="n">玻璃货架</div>'),
+            ('<div class="disc d-tile"></div><div class="n">Matte Tile</div>',
+             '<div class="disc yx-prism"></div><div class="n">棱镜边</div>'),
+            ('<div class="disc d-square"></div><div class="n">Matte Square</div>',
+             '<div class="disc yx-vignette"></div><div class="n">暗角</div>'),
+            ('<div class="disc d-lawn"></div><div class="n">Green Lawn</div>',
+             '<div class="disc yx-phosphor"></div><div class="n">磷光点</div>'),
+            ('<div class="disc d-day"></div><div class="n">Soft Daylight</div></div>',
+             '<div class="disc yx-sea"></div><div class="n">深海</div></div>\n'
+             '          <div class="mat"><div class="disc yx-carbon"></div><div class="n">机身碳板</div></div>'),
+            # 导航：当前项磷光青实心，其余描边幽灵
+            ('<span class="pill pill-accent">首页</span>\n        <span class="pill pill-accent">广场</span>\n        <span class="pill pill-accent">餐饮</span>\n        <span class="pill pill-accent">服务</span>\n        <span class="pill pill-accent">公园</span>\n        <span class="pill pill-accent">植被</span>\n        <span class="pill pill-accent">休憩</span>\n        <span class="pill">关于我们</span>',
+             '<span class="pill pill-accent">首页</span>\n        <span class="pill pill-ghost">荧屏</span>\n        <span class="pill pill-ghost">水光</span>\n        <span class="pill pill-ghost">带仓</span>\n        <span class="pill pill-ghost">试听</span>\n        <span class="pill pill-ghost">维修</span>\n        <span class="pill pill-ghost">清仓</span>\n        <span class="pill">关于我们</span>'),
+            ('<div class="k">PLAZA</div>\n          <h3>Century Sq</h3>\n          <p>导览面板示例页。标题台用磨光大理石，卡片用清水混凝土；正文按标题—正文—注释三级排布，行距与留白服从模度。</p>',
+             '<div class="k">SCREEN HALL</div>\n          <h3>荧屏厅</h3>\n          <p>导览面板示例页。标题台压一条磷光细线，卡片坐黑玻璃底；正文按标题—正文—注释三级排布，字只靠字重与字距分层，不靠把整页调亮。</p>'),
+            ('<span class="tag">Category</span>\n          <h3>植被与休憩</h3>\n          <p>分类标记固定用 4 号线紫；草坪与瓷砖只作底部环境层，低透明度暗示材质，不盖住文字。</p>',
+             '<span class="tag">Category</span>\n          <h3>水光与暗角</h3>\n          <p>分类标记固定用磷光青；水光焦散与扫描线只作底部环境层，低透明度暗示现象，不盖住文字。</p>'),
+            ('<p>6 号线玫红仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>',
+             '<p>磁头红仅作录制点与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>'),
+            ('<div class="sub">FROSTED GLASS / 磨砂浮层</div>\n        <p>半透明雾面、轻微背景模糊、淡天光蓝调；边缘只有柔和高光，不做厚倒角与强折射。</p>',
+             '<div class="sub">PHOSPHOR & SCAN / 磷光与扫描</div>\n        <p>近黑玻璃底、1px 棱镜边、三层磷光字影；层次靠字的晕与卡的光，不靠厚倒角，也不铺彩虹。</p>'),
+            ('<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实广场公告</div>',
+             '<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实商场公告</div>'),
+            ('<span class="pill">Submit</span>', '<span class="pill">提交</span>'),
+            ('<div class="tile-corner l cp-tile"></div>\n    <div class="tile-corner r cp-tile"></div>',
+             '<div class="tile-corner l"></div>\n    <div class="tile-corner r"></div>'),
+            ('世纪广场', '音像城'),
+            ('CENTURY SQ', 'AUDIO & VIDEO CTR'),
+        ]
+        for old, new in yx_swaps:
+            if old not in s:
+                print(f'WARN yinxiang swap miss: {old[:64]}', file=sys.stderr)
+                continue
+            s = s.replace(old, new, 1)
+        # 导览导航条：钢面换成无底版条（与主题的描边幽灵一致）
         s = s.replace('<div class="g-nav cp-steel">', '<div class="g-nav">', 1)
 
     if theme == 'longhua-si':
@@ -2126,6 +2311,7 @@ def main():
         'wanhang-fy':       'WANHANG FERRY',
         'fuzhou-rd':       'FUZHOU RD',
         'longhua-si':      'LONGHUA SI',
+        'yinxiang-cheng':  'AUDIO & VIDEO CTR',
     }
     en_upper = EN_UPPER.get(theme) or re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', en).upper()
     s = (s.replace('Century Plaza', en).replace('CENTURY PLAZA', en_upper)

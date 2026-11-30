@@ -3,7 +3,7 @@
 一套风格键，三处实现。**风格键是唯一命名**——不要再用上游主题名或别的叫法另行称呼同一件事；同一个视觉只许有一个名字，否则选型时会挑出两个其实一样的选项。
 
 - **A 出口**读 `references/styles-<key>.md`（18 份，规格已按本 skill 改造，出处见 `ATTRIBUTION.md`）
-- **B 出口**用 `assets/themes/<theme>.css`（10 个主题里挑出最贴近的自建皮肤，备选气质按 `references/palette-atlas.md` 的六组起手式临时改 token，不另存主题）
+- **B 出口**用 `assets/themes/<theme>.css`（11 个主题里挑出最贴近的自建皮肤，备选气质按 `references/palette-atlas.md` 的六组起手式临时改 token，不另存主题）
 - **C 出口**不规定皮肤：走客户品牌模板，风格键只决定"密度/字重/配色倾向"
 
 ## 四维定义（A 出口精确生效，B 出口近似）
@@ -67,7 +67,7 @@ B 出口只有 texture/density 能被主题+版式精确承接；mood/typography
 | 寺院 / 东方宗教建筑 | `japanese-minimal` · `editorial-serif` | `longhua-si` |
 | 城市 / 公共导览 · 建筑风格 | `century-sq` | `guanglan-rd` |
 
-`assets/themes/` 里 10 个自建主题全在（这 9 件是活的正本）；要临时换气质就打开 `references/palette-atlas.md` 取一组起手式，⛔ 不要凭名字猜色。`century-sq` 是 2026-11-19 由 `guanglan-rd` fork 的「世纪广场」主题：柯布西耶模度网格、混凝土/大理石/拉丝钢/磨砂玻璃、亮黄主色 + 2/4/6 号线次色；新增 B 主题要同步改这几处计数并跑 `check_doc_claims.py`。
+`assets/themes/` 里 11 个自建主题全在（这 9 件是活的正本）；要临时换气质就打开 `references/palette-atlas.md` 取一组起手式，⛔ 不要凭名字猜色。`century-sq` 是 2026-11-19 由 `guanglan-rd` fork 的「世纪广场」主题：柯布西耶模度网格、混凝土/大理石/拉丝钢/磨砂玻璃、亮黄主色 + 2/4/6 号线次色；新增 B 主题要同步改这几处计数并跑 `check_doc_claims.py`。
 
 ## 加一个新风格要改哪里
 

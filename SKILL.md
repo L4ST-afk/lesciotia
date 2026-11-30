@@ -1,6 +1,6 @@
 ---
 name: 来雪亭Lesciotia
-version: 1.2.94
+version: 1.2.95
 description: "把内容做成一份 deck：一份大纲、一套风格系统、三种交付形态（影像件／网页件／可改件）——A 影像 deck（逐页 AI 生图 → pptx/pdf，不能改字）、B 网页 deck（单文件 HTML，键盘翻页 + 演讲者模式 + 逐字稿）、C 可改件（原生 PPTX，文本与形状都能改）。当用户要做 PPT、slides、slide deck、presentation、keynote、幻灯片、演示文稿、教学演示、培训材料、pitch deck、发布会 deck、技术分享 slides、周报/复盘 deck、科普长图或小红书图文，或要求「把这份文档/文章/笔记做成 X 页」、「逐页改某一页」、「加演讲者视图/讲稿」、「要可编辑的 pptx」时使用；用户要求给某个主题做预览页、theme preview、风格总览板、看某主题长什么样时也使用。Keywords: ppt, pptx, slides, slide deck, deck, presentation, keynote, slideshow, 幻灯片, 演示文稿, 教学演示, 讲稿, 演讲者模式, theme preview, 主题预览, style board, 风格板。"
 metadata:
   vaccineOrigin: local
@@ -49,16 +49,19 @@ metadata:
 
 把内容炼成一份 deck。**一份 plan，三条渲染路径**：大纲、逐页记录、风格映射共享；出口只决定「最后长成什么文件」。
 
-**主题预览（2026-11-20 内化，2026-11-24 补齐九份，2026-11-26 增第十份）**：十个主题各有一份预览页在 `examples/previews/<slug>-theme-preview.html`（`century-sq` 世纪广场、`century-ave` 世纪大道、`guanglan-rd` 广兰路、`friendship-bldg` 友好大厦、`qiu-r` 虬江、`panyu-rd` 番禺路、`fuzhou-rd` 福州路、`wanhang-fy` 万航渡、`longhua-si` 龙华寺、`guanghan-ave` 广寒大道），均为自包含单文件（字体 data URI，可直接发人）。生成脚本 `scripts/gen-theme-preview.py` + 模板 `scripts/preview-template.html` 已放进 skill，自定位、不依赖工作区：
+**主题预览（2026-11-20 内化，2026-11-24 补齐九份，2026-11-26 增第十份，2026-12-01 增第十一份）**：十一个主题各有一份预览页在 `examples/previews/<slug>-theme-preview.html`（`century-sq` 世纪广场、`century-ave` 世纪大道、`guanglan-rd` 广兰路、`friendship-bldg` 友好大厦、`qiu-r` 虬江、`panyu-rd` 番禺路、`fuzhou-rd` 福州路、`wanhang-fy` 万航渡、`longhua-si` 龙华寺、`guanghan-ave` 广寒大道、`yinxiang-cheng` 音像城），均为自包含单文件（字体 data URI，可直接发人）。生成脚本 `scripts/gen-theme-preview.py` + 模板 `scripts/preview-template.html` 已放进 skill，自定位、不依赖工作区：
 
 ```bash
 python3 scripts/gen-theme-preview.py <主题名> <中文名> <英文名> [--dark|--aero]
 # 世纪广场不加标志；世纪大道 --dark；广兰路 --aero；⛔ 两者互斥
 python3 scripts/gen-theme-preview.py guanghan-ave 广寒大道 "GUANGHAN AVE"   # 广寒大道：走统一板，不加 --aero / --dark
+python3 scripts/gen-theme-preview.py yinxiang-cheng 音像城 "Audio & Video Ctr"   # 音像城：同走统一板
 python3 scripts/make-guanghan-tiles.py          # 重出广寒底板：四角铜版排线 plate / 量测格网 reseau
 ```
 
 **广寒大道（2026-11-26，`guanghan-ave`，广兰路的暗色姊妹）**：从 `guanglan-rd` fork，同是 Frutiger Aero，但按「月球没有空气」重做了一遍——没有空气折射，暧昧的渐变压成硬边，明暗之间只有一刀线；背景是黑白铜版印刷感的月面坑洼（CSS 亮缘＋偏移暗缘＋四角铜版排线 `plate.png`＋量测格网 `--gh-reseau`（内联 SVG 等距平铺：节距 96、无旋转、无中心双倍；réseau plate 的十字只用来校畸变，无亮核无芒，与「十字星」不是一回事）；⛔ 不放任何月面照片——地形只用等高圈与排线暗示）。金属只取色、不铺图：从 MLI 镀铝聚酰亚胺隔热箔的反光里取三档银灰 `--metal-1 #E7EAED` / `--metal-2 #AEB6BE` / `--metal-3 #5B636C` 与 `--metal-ramp`，进色板，只落在分隔线、页脚、小标签、色板样片这类 1px 面积上；⛔ 箔片照片不作背景、不做贴图（曾贴过封面 560×720 一块，已否决）。色系取舱外照片的地球蓝（`#4A8AE8`）、面罩金（`#E8B15C`）、云顶蓝（`#A9CFF5`）、金属银（`#AEB6BE`），外加一档**新生绿**（`--accent-4 #2BB06A`）：蓝是月面上唯一能看见的「别处」，金是面罩里那点反光，绿不属于月球——它是人带上去的植物，也是这套色里唯一会生长、会变色的东西。⛔ 颜色只走 1px 边与条内填充，不铺成大面积渐变。新生绿另有单独的面积口径：**≤2%，只许指认不许铺面**——三个落点是 `.tag-sprout`（嫩芽标记）、`.divider-sprout`（章节细线）、`.card-sprout`（卡顶换绿线的「活物卡」）与材质样片 `.gh-sprout`（黑盘里一道绿地平线加一粒芽）；⛔ 不进背景、不成雾、不参与渐变、不做状态色（成功/警告另有 `--good` / `--warn`）。明度压到 L\* 64（比面罩金暗 12 级、比云顶蓝暗 18 级），转灰后仍分得开。两条硬约束：① 铜版颗粒必须走 `.deck::before` 独立一层（塞进 `background-image` 列表会在瓦片缝上留 40px 光带）；② 底纹是程序生成的真位图，走 `--gh-grain` / `--gh-plate` / `--gh-reseau` 三个 token（`scripts/make-guanghan-tiles.py` 可重出），纹理器按 `png-token` 登记（只登记不上板），⛔ 别当普通截图格重复出图。预览板走统一的 `gen-theme-preview.py`（`guanghan-ave` 分支只换环境层与语汇：暗底、铜版、量测格网、月平线、金属档；01/02/03 分区、色板、规格卡、材质样片的骨架与其他九件完全一致）。材质片用主题自有的 `.gh-*` 九类（墨膜/颗粒/格网/等高圈/棱镜玻璃/金属银/光谱边/夜面黑/新生绿地芽），⛔ 模板的通用 `.d-*` 一个不留；色板与导览语汇已登记进 `check-preview-sync.py`，不再按 WARN 跳过。
+
+**音像城（2026-12-01，`yinxiang-cheng`，荧屏厅）**：把天明渡 Aurora 网页 GUI 的「荧屏」态（CRT on，同日定稿的那一版）拆成一套可排版的瓦作。⛔ 不画任何具体器材——没有显像管、没有喇叭、没有遥控器；只保留四条物理现象：① **磷光**（字在暗处不是白，是青白带晕，三层 `--phosphor` 3/10/22px）；② **扫描线**（1px 亮线 / 3px 节距、α ≤ .05，只作环境层）；③ **水光**（两块大半径低 α 焦散从下缘漫上来，是本作唯一允许的大面积渐变，因为它有物理来由）；④ **棱镜**（玻璃倒角散一道 1px 光谱，只做边与顶线，⛔ 不做彩虹面、⛔ 不做彩虹字——那是广寒大道的语法）。色系（2026-12-01 主次调换）：钨丝琥珀 `--accent #E08A34`（主——屋里的灯，管按钮、比例条、1px 主边）、磷光青 `--accent-2 #57C8FF`（次——屏自己发的光，做次级标签、链接、字光色源）、棱镜紫 `--warn #A678F0`（只做提示小牌与玻璃倒角）、水光青绿 `--good #6FE8D2`（只做「已连通」状态）、磁头红 `--bad #FF6F91`。⛔ 主色不取灯丝那颗 `#FFB257`：它与磷光青同 L\*（ΔL\* 1.9），两枚一起当品牌色灰阶就分不开；取深一档的钨丝 `#E08A34`（L\*65.2）与青（L\*76.4）差 11.2 级，转灰、黑白打印、色弱都能分。与相邻主题的分工：广寒大道＝月面铜版＋金属线（没有空气，所以只有一刀线）；音像城＝深海荧屏＋磷光字（空气里有水汽，所以字要晕）。对外写法仿万航渡句式：「音像城 ｜ 荧屏厅印象（Audio & Video Ctr · Screen Hall）」——前段是楼、后段是这一层，⛔ 不自称官方、不写任何品牌名。两条硬约束：① 字光与卡片光同一门控（关荧屏时一起退），水光不跟荧屏走、只打折——这条口径从天明渡 GUI 里带出来，落到纸面就是「标题不带光时靠字重与字距撑层级」；② 色板与导览语汇（荧屏 / 水光）已登记进 `check-preview-sync.py`，材质片走主题自有 `.yx-*` 九类（扫描线 / 水光焦散 / 亮部溢光 / 玻璃货架 / 棱镜边 / 暗角 / 磷光点 / 深海 / 机身碳板），⛔ 模板通用 `.d-*` 一个不留。字体：标题 **扇尾胄黑 16**（`ShanWeiZhouHei 16`，X68000 时代平木敬太郎原字 → yzdnn 2026 重制，SIL OFL 1.1，随包内化 6751 字形 / 358 KB）、正文 **人偶仿宋 16**（`RenOuFangSong 16`，同一上游，OFL 1.1，7543 字形 / 605 KB）；两款族名都用 name 表里的拉丁名——⛔ 不许写成中文别名，否则 `local()` 被静默跳过（字体闸 F4/F7 会红）。
 
 完整制作方法与验收判据见 `references/theme-preview.md`（三种 flavor 判据、生成链路、新主题接入 checklist、踩坑）。改完预览必跑 `scripts/check_doc_claims.py` 与 `scripts/selftest.py`。
 主题预览还能截成「风格切片」放主页：`python3 scripts/gen-theme-slices.py` 读九份预览板、隐藏字体授权提示条（`.fb/.lh/.py-fontnote`）、按固定框 380,8–1520,700 裁出板头＋色板＋材质，缩到 900 宽写进 `docs/themes/<slug>.png`；⛔ 预览板版面一变就得同步改裁切框，否则切片会带进下一节。

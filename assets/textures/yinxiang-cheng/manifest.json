@@ -1,0 +1,102 @@
+{
+  "theme": "yinxiang-cheng",
+  "source": "../themes/yinxiang-cheng.css",
+  "source_sha256": "6ac3d930e155b7621a28ccb845dc40e48716c46d6b62ba52efe3444b5dd61529",
+  "generated": "2026-12-01T00:54:51",
+  "renderer": "chrome-headless",
+  "palette": [
+    "#04070C",
+    "#070C14",
+    "#1B1206",
+    "#57C8FF",
+    "#6FE8D2",
+    "#7D94A8",
+    "#A3BDD2",
+    "#A678F0",
+    "#E08A34",
+    "#E7F3FF",
+    "#FF6F91"
+  ],
+  "files": [
+    {
+      "file": "mat-glass.png",
+      "kind": "material-class",
+      "class": "glass",
+      "w": 320,
+      "h": 320,
+      "sha256": "e597d77f010169a59b7aa94716347c0563a2b3a293c93b3d9d0d159cd1f0354b"
+    },
+    {
+      "file": "mat-yx-bloom.png",
+      "kind": "material-class",
+      "class": "yx-bloom",
+      "w": 320,
+      "h": 320,
+      "sha256": "965fb0e19b5e7e027717585aefebbcb50cb9f008fc2d40e5b566d0e4b67f56ee"
+    },
+    {
+      "file": "mat-yx-carbon.png",
+      "kind": "material-class",
+      "class": "yx-carbon",
+      "w": 320,
+      "h": 320,
+      "sha256": "cb6531af91d9feb11821accdd9cc16db4bf54234576edaa7eb0c5feff0d8221c"
+    },
+    {
+      "file": "mat-yx-caustic.png",
+      "kind": "material-class",
+      "class": "yx-caustic",
+      "w": 320,
+      "h": 320,
+      "sha256": "41c0d433aa0633a270766b2e4c2a98a0822d13909ac9b725ede2f983306f1912"
+    },
+    {
+      "file": "mat-yx-phosphor.png",
+      "kind": "material-class",
+      "class": "yx-phosphor",
+      "w": 320,
+      "h": 320,
+      "sha256": "5085402447c332b677cacbd0db38fc762f03aedaaeb05c53990f26e5e3a7150c"
+    },
+    {
+      "file": "mat-yx-prism.png",
+      "kind": "material-class",
+      "class": "yx-prism",
+      "w": 320,
+      "h": 320,
+      "sha256": "e364a089a2dad2e2a91f9f4330ce0aa68bb2a147b1551b92bc582f655865edeb"
+    },
+    {
+      "file": "mat-yx-scan.png",
+      "kind": "material-class",
+      "class": "yx-scan",
+      "w": 320,
+      "h": 320,
+      "sha256": "3a201dcaaa6b582ac5ca7e0b335aea9fa9c377e54851e4cf3d3886f5d05d2798"
+    },
+    {
+      "file": "mat-yx-sea.png",
+      "kind": "material-class",
+      "class": "yx-sea",
+      "w": 320,
+      "h": 320,
+      "sha256": "2eebbb270a65eee3ed037c744cbd3d942d84d2db9e0bfb1a3bc6eb599e8fb09e"
+    },
+    {
+      "file": "mat-yx-vignette.png",
+      "kind": "material-class",
+      "class": "yx-vignette",
+      "w": 320,
+      "h": 320,
+      "sha256": "a3b770af945e1390ba7372e45aa8d958ca0cf1fca89d26a28f60f8b26ecef565"
+    },
+    {
+      "file": "board.png",
+      "kind": "board",
+      "w": 1128,
+      "h": 1332,
+      "sha256": "8b6f5e6a9f6ca9a1323bb5f6c48b8250e9e700c2b0decf09c6ca2dca94d5cd97"
+    }
+  ],
+  "unknown_material_like": []
+}

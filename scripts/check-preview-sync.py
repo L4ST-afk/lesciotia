@@ -53,6 +53,7 @@ PALETTE_SPEC = {
     "fuzhou-rd": ["--primary", "--vermilion", "--line-2", "--line-6"],
     "longhua-si": ["--sandal", "--tower", "--gold", "--peach"],
     "guanghan-ave": ["--accent", "--accent-2", "--accent-3", "--metal-2", "--accent-4"],
+    "yinxiang-cheng": ["--accent", "--accent-2", "--warn", "--good"],
 }
 
 # 各主题「导览面板」必须出现的自有语汇，以及必须消失的上游语汇。
@@ -90,6 +91,10 @@ GUIDE_LEXICON = {
         "must_have": ["月面基地", "矿物"],
         "must_not": ["植被与休憩", "Century Sq", "PLAZA", "公园</span>"],
     },
+    "yinxiang-cheng": {
+        "must_have": ["荧屏", "水光"],
+        "must_not": ["植被与休憩", "Century Sq", "PLAZA", "公园</span>", "磨砂玻璃"],
+    },
     "longhua-si": {
         "must_have": ["塔檐", "香灰"],
         "must_not": ["植被与休憩", "Century Sq", "PLAZA", "公园</span>", "STUDIO GHIBLI"],
@@ -112,6 +117,9 @@ MATERIAL_OWNERS = {
                    "lh-eave", "lh-patina", "lh-sandal", "lh-ink"],
     "guanghan-ave": ["gh-plate", "gh-grain", "gh-reseau", "gh-contour",
                      "gh-glass", "gh-metal", "gh-spectrum", "gh-ink", "gh-sprout"],
+    # 焦散样片用圆裁适配版（76px 圆盘放不下整幅焦散），正本 .yx-caustic 仍给整页用
+    "yinxiang-cheng": ["yx-scan", "yx-caustic-disc", "yx-bloom", "yx-glass", "yx-prism",
+                       "yx-vignette", "yx-phosphor", "yx-sea", "yx-carbon"],
 }
 
 TPL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preview-template.html")

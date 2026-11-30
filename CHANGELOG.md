@@ -4,6 +4,18 @@
 
 本文件从 2026-11-24 起建立，此前 5 次提交按提交信息回填。
 
+## 未发版（2026-12-01，第十一件瓦作「音像城」）
+
+- **新增 `assets/themes/yinxiang-cheng.css`（音像城 Audio & Video Ctr，荧屏厅）**：把天明渡 Aurora 网页 GUI 的「荧屏 on」态拆成可排版瓦作——磷光字、1px/3px 扫描线（α≤.05）、下缘水光焦散、1px 棱镜边；⛔ 不画显像管/喇叭/遥控器，⛔ 不做彩虹面与彩虹字。
+- **字体内化**：标题 `ShanWeiZhouHei 16`（扇尾胄黑 16，子集 6751 字 / 358 KB）、正文 `RenOuFangSong 16`（人偶仿宋 16，7543 字 / 605 KB），均 SIL OFL 1.1，`OFL.txt` 随包，登记进 `assets/fonts/FONTS.md` 并重跑 `measure-metrics.py`（fonts=14）。⛔ 族名只用 name 表拉丁名，中文别名不进回退链（否则 `local()` 静默失效、F4/F7 判红）。
+- **配色收口**：品牌色砍到两枚（`--accent #57C8FF` L\*76.4 / `--accent-2 #A678F0` L\*59.7，ΔL\*16.7）；琥珀 `#FFB257` 与磁头红 `#FF6F91` 改挂 `--warn` / `--bad`。首版青与琥珀同 L\*（ΔL\*1.9）被判「灰阶分不开」，是这套口径的由来。
+- **接入流水线**：`gen-theme-preview.py` 加 `YINXIANG_OVERRIDE` 与 `yinxiang-cheng` 分支；`check-preview-sync.py` 登记色板、导览语汇（荧屏/水光）与九个 `.yx-*` 材质归属；`export-theme-textures.py` 增 `THEME_MATERIAL_WORDS` 按主题补词（现象类材质不进全局词表），导出 10 张；预览页 `examples/previews/yinxiang-cheng-theme-preview.html`、切片 `docs/themes/yinxiang-cheng.png` 已出。
+- **计数同步**：主题 10→11（`SKILL.md`、`README.md`、`ATTRIBUTION.md`、`references/path-b-html.md`、`references/styles-unified.md`、`assets/themes/README.md`、`assets/layouts/cover.html`）；`check_doc_claims.py` 540 项全过。
+- **收尾两处（同一轮）**：① 焦散样片单出圆裁适配版 `.yx-caustic-disc`（76px 圆盘放不下整幅焦散，收半径到 5/6/13px 环距并抬中心亮部），正本 `.yx-caustic` 仍给整页用，`check-preview-sync.py` 的材质归属表随之改登记；② 导航当前项由实心琥珀改为「琥珀描边 + 实心圆点」（实心留给主按钮，缩到 900 宽切片上字不再被顶光带挤扁；圆点走 `::before`——本作 `::after` 是 1px 棱镜环，拿去画点会被 `inset:0` 拉成一条边）；③ 命名补副题，对外写「音像城 ｜ 荧屏厅印象（Audio & Video Ctr · Screen Hall）」，与万航渡的「纸绘动画印象」同句式。
+- **主次调换（2026-12-01 用户指令）**：钨丝琥珀升为主色 `--accent #E08A34`，磷光青降为次色 `--accent-2 #57C8FF`，棱镜紫接 `--warn`。主色不取灯丝 `#FFB257`（与青同 L\*，ΔL\* 1.9 必判「分不开」），取深一档的钨丝色（L\*65.2，ΔL\* 11.2）。连带改：主按钮与比例条凝胶转钨丝、分类标签从琥珀改挂次色青、`--accent-ink` 改焦褐 `#1B1206`（压琥珀 6.9:1）、`--grad` 与 `--divider-accent` 重排；预览色板文案、MINI_SPEC、`CATEGORY / PHOSPHOR` 与 `SELECTED / TUNGSTEN` 两个 cap 同步。
+- **主按钮描边（2026-12-01 用户指出）**：实心琥珀按钮套着那道彩色棱镜环（`conic-gradient` 里带青与紫），描边与底色像两套配色。修法：`--accent` 的主按钮环改成同色系窄光谱（琥珀→奶油→浅棕），预览里那颗主按钮是 `.pill` 不是 `.pill-accent`，连带把 `.spec-grid > .spec-cell:first-child .pill` 的青色描边与环一起改暖；⛔ 棱镜环今后只属于玻璃件与幽灵件。
+- **踩坑**：预览 override 里的 `.board>*{position:relative}` 把模板给 `.guide-panel` 的 `absolute` 顶掉（同特异度、更靠后），面板从 86/52 掉进文档流——override 内必须把 `position` 写回来。材质样片在深底上偏黑，扫描线/暗角/深海/碳板已提亮；`.mats` 补 9 列（模板默认 8 列，第九张会掉行）。
+
 ## 未发版（2026-11-29，逐页契约与选版／改版路由）
 
 - **新增 `scripts/check-page-contract.py` 与 `references/page-contract.md`**：同一 `pages/` 正本按 A/B/C 分别校验 NN/slug、字段可解析性、A 画面、B 梁架族/式、C 页型与逐式降级、refs 本地文件；报告带正本 SHA-256 和逐页 C 路由。只读、不生成第二份 spec，不替代成稿、渲染与几何闸。

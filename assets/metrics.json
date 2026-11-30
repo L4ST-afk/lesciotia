@@ -3,8 +3,8 @@
   "PX_PER_IN": 120.0,
   "_readme": "断行真值源：B 预览模板 / C pptx 导出 / 回解三条出口共读这一份。由 scripts/measure-metrics.py 用 fontTools 读随包字体实测生成；手改任一数值都会被 check-fonts.py 的 F9 判红（重新实测对不上）。改字体、改刻度时重跑生成脚本，不要编辑本文件。拉丁子集（Inter/Playfair 的 157 字形子集）不含 a–z，adv_latin_avg 记 null 是子集口径，不是缺测。",
   "adv_cjk": 1.0,
-  "adv_latin_ratio": 0.555615,
-  "adv_mono_ratio": 0.6,
+  "adv_latin_ratio": 0.538912,
+  "adv_mono_ratio": 0.564,
   "canvas": {
     "h": 900,
     "w": 1600
@@ -63,6 +63,20 @@
         "assets/fonts/latin/PlayfairDisplay-Regular.ttf"
       ],
       "upem": 1000
+    },
+    "RenOuFangSong 16": {
+      "adv_cjk": 1.0,
+      "adv_digit": 0.5,
+      "adv_latin_avg": 0.5,
+      "file": "assets/fonts/renou/RenOuFangSong16-Subset.woff2",
+      "upem": 1024
+    },
+    "ShanWeiZhouHei 16": {
+      "adv_cjk": 1.0,
+      "adv_digit": 0.5,
+      "adv_latin_avg": 0.5,
+      "file": "assets/fonts/shanwei/ShanWeiZhouHei16-Subset.woff2",
+      "upem": 1024
     },
     "Space Grotesk Light": {
       "adv_cjk": null,

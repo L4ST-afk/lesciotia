@@ -8,3 +8,6 @@ __pycache__/
 
 # 临时对比产物（2026-11-28 加：17 MB 截图与对比 HTML，属过程件，⛔ 不进公开仓）
 .inksong-cmp/
+
+# selftest 装得下闸负例探针（跑完 finally 自删；强杀才残留，⛔ 不进公开仓）
+assets/layouts/_fitprobe.html
