@@ -1,8 +1,8 @@
 {
   "theme": "longhua-si",
   "source": "../themes/longhua-si.css",
-  "source_sha256": "002dbb8e397346ed0406a43c58a2abee42fd9fb8033fec8ec8e4f4f90f49e606",
-  "generated": "2026-11-25T01:49:35",
+  "source_sha256": "936d61ce01d9ea110e528de3d254a6aac808e422a50be8118dd4741acb854bf3",
+  "generated": "2026-12-01T13:20:53",
   "renderer": "chrome-headless",
   "palette": [
     "#2A2521",
@@ -112,7 +112,7 @@
       "kind": "board",
       "w": 1128,
       "h": 1736,
-      "sha256": "ea0e759f6bc0755f46b3b1bf81018e9401432a9b7c4d8398619bf52a11ef6419"
+      "sha256": "52d0f2c2979aaca94c51180200a93c5106b5068963ac285d7cebdfbe07d64c34"
     }
   ],
   "unknown_material_like": []

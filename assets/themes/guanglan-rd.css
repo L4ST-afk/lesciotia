@@ -18,15 +18,17 @@
   --aero-ring-coral:0 0 0 1px rgba(170,64,22,.28);   /* 桃玻璃 */
   --aero-ink:rgba(14,86,110,.11);
   /* 比例条玻璃皮：轨道是水槽玻璃、条身是果冻凝胶；只在本主题声明，别的瓦作继承不到就保持平涂 */
-  --bar-track:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(199,233,248,.58) 100%);
+  --bar-track:radial-gradient(circle at 22% 66%,rgba(255,255,255,.95) 0 1.3px,rgba(255,255,255,0) 1.6px),radial-gradient(circle at 58% 34%,rgba(255,255,255,.85) 0 1.1px,rgba(255,255,255,0) 1.4px),radial-gradient(circle at 82% 78%,rgba(255,255,255,.75) 0 .9px,rgba(255,255,255,0) 1.2px),linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(199,233,248,.58) 100%);
   --bar-rim:rgba(255,255,255,.94);
   --bar-well:rgba(12,70,100,.24);
   --bar-rim-bottom:rgba(255,255,255,.62);
   --bar-fill:linear-gradient(180deg,#8fd8f2 0%,#3aa3cf 46%,#1a7fb8 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.72) 0,rgba(255,255,255,.34) 12px,rgba(255,255,255,.10) 30%,rgba(255,255,255,.01) 56%,rgba(255,255,255,.10) 86%,rgba(255,255,255,.28) 100%);
-  --bar-fill-ring:inset 0 1px 0 rgba(255,255,255,.70), inset 0 -1px 0 rgba(8,58,84,.30), 0 2px 6px rgba(12,70,100,.16);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.72) 0,rgba(255,255,255,.34) 12px,rgba(255,255,255,.10) 20px,rgba(255,255,255,.02) 21px,rgba(255,255,255,.01) 56%,rgba(255,255,255,.10) 86%,rgba(255,255,255,.28) 100%);
+  --bar-fill-ring:inset 0 1px 0 rgba(255,255,255,.70),inset 0 -1px 0 rgba(8,58,84,.30),0 2px 6px rgba(12,70,100,.16);
   --bar-radius:999px;
   --bar-border:none;
+  /* 计量条（2026-12-01）：水线果冻——轨道里三粒气泡，条身 20px 处一道硬水线（Aqua 的镜面亮带）。
+   理由：Aqua 的「水」就是硬水线与气泡，条身照着玻璃管做。⛔ 不分段。 */
   --border:rgba(32,113,134,.16);
   --border-strong:rgba(24,104,124,.30);
   --text-1:#173b52;
@@ -364,3 +366,42 @@ a{color:var(--text-1);text-decoration-color:var(--accent)}
     radial-gradient(90% 70% at 30% 10%,rgba(255,255,255,.90),rgba(255,255,255,0) 66%),
     linear-gradient(150deg,#eaf7ff,#bfe3f2 60%,#8fd4e8);
 }
+
+/* ===== 导航族（2026-12-01）：**水面浮标** ==================================
+   材料：Aqua 玻璃 + 循环水。形态：每节是一枚漂在水上的胶囊，当前节被水托起 2px。
+   默认导航平躺在一条线上；Aqua 语境里所有东西都「浮」——胶囊有内高光（上缘 1px 白）、
+   下缘一道青蓝水线、外投影很浅（水里没有硬阴影）。当前节 translateY(-2px) 并套 1px 水环 + 18px 蓝晕，
+   读作「它被水顶起来了」。同族圆角是材料语言的一部分（水表面张力），不是偷懒的药丸。
+   ⛔ 不给未选中项加水环（只有被托起的那枚有）；
+   ⛔ 不做 0 圆角（水不切直角）；⛔ 别把浮起量拉到 4px 以上，胶囊会离水。 */
+.deck-nav{height:40px;gap:10px;align-items:center;letter-spacing:.06em}
+.deck-nav .nv{padding:5px 16px 7px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.32));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(26,127,184,.26),
+             0 2px 8px rgba(26,127,184,.10);color:var(--text-2)}
+.deck-nav .nv.on{color:var(--accent);transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(26,127,184,.45),0 8px 18px -6px rgba(26,127,184,.55)}
+.deck-nav .nv.on::after{display:none}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第二步）：**玻璃层压表** =====
+   材料：气动玻璃 + 水光。形态：**表头一片压在上面的玻璃 + 行间 hairline + 反光行**。
+   表头不是色块，是一片真的玻璃：半透明白底、上沿一道亮边（玻璃上棱）、下沿一道暗边（玻璃厚度），
+   字距拉开像贴膜上的字。表体行距加大，像水下的层。
+   选中行不刷色，铺一道 105° 的极淡反光（光扫过水面那一下）。
+   ⛔ 不用实底表头（玻璃必须透）；⛔ 格线不许粗过 1px（玻璃没有格栅）；⛔ 斑马纹换成反光。 */
+table.t th{background:color-mix(in srgb,var(--text-1) 6%,transparent);
+  border-top:1px solid color-mix(in srgb,var(--text-1) 22%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--text-1) 14%,transparent);
+  letter-spacing:.14em;font-weight:600}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--text-1) 7%,transparent)}
+table.t tbody tr:nth-child(2) td{background:linear-gradient(105deg,color-mix(in srgb,var(--text-1) 8%,transparent),transparent 46%)}
+
+/* ===== 引语族（2026-12-01）：**水面浮标** =====
+   谁在说话：水面上一颗浮标拉着一条水线。形态＝**顶部圆点 + 左侧水线 + 缩进**。
+   左上角一颗 7px 圆点（浮标），下面一条 1px 竖线垂到句末（水线），整段右移一格。
+   与导航族的浮标同源——这一件瓦作的「选中」永远是一颗浮起来的东西。
+   ⛔ 不用大引号；⛔ 竖线不许粗过 1px 也不许发光；⛔ 不做卡片底。 */
+.lede.quote,[data-style="quote"] blockquote{position:relative;padding-left:26px;text-indent:0;
+  border-left:1px solid color-mix(in srgb,var(--text-1) 26%,transparent)}
+.lede.quote::before,[data-style="quote"] blockquote::before{content:"";position:absolute;
+  left:-3.5px;top:.35em;width:7px;height:7px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent)}

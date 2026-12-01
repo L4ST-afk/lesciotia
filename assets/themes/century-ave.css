@@ -58,11 +58,14 @@
   --bar-rim:rgba(255,224,150,.32);
   --bar-rim-bottom:rgba(0,0,0,.35);
   --bar-well:rgba(0,0,0,.38);
-  --bar-fill:linear-gradient(180deg,#ffe29a 0%,#f5b942 55%,#c98f1c 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.50) 0,rgba(255,255,255,.10) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,.10) 100%);
-  --bar-fill-ring:inset 0 1px 0 rgba(255,246,214,.55), 0 2px 8px rgba(0,0,0,.38);
-  --bar-radius:999px;
+  --bar-track:linear-gradient(180deg,rgba(245,185,66,.16) 0%,rgba(245,185,66,.07) 46%,rgba(0,0,0,.55) 100%);
+  --bar-fill:linear-gradient(90deg,rgba(255,226,154,0) 0,rgba(255,226,154,0) 72%,rgba(255,241,205,.55) 96%,rgba(255,255,236,.85) 100%),linear-gradient(180deg,#ffe9b0 0%,#f5b942 58%,#c98f1c 100%);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.42) 0,rgba(255,255,255,.10) 40%,rgba(255,255,255,0) 70%);
+  --bar-fill-ring:inset 0 1px 0 rgba(255,246,214,.50),0 0 16px rgba(245,185,66,.34);
+  --bar-radius:3px;
   --bar-border:none;
+  /* 计量条（2026-12-01）：灯箱条——条身是发光的暖灯管，右端留一段余辉渐隐，外圈一圈钠灯晕。
+   理由：灯箱的亮度就是读数；⛔ 不加冷色、⛔ 不做分段（分段是荧屏的语法，不是灯箱的）。 */
   --good:#7a9b63;
   --warn:#d69a3f;
   --bad:#c56b78;
@@ -469,3 +472,42 @@ h4,.h4{font-size:var(--t-body-sm);margin:0 0 8px}
 
 /* 暗色语境：链接用暖米白 + 钠灯黄下划线，不用发光的黄字（暗底上过亮刺眼） */
 a{color:var(--text-1);text-decoration-color:var(--accent)}
+
+/* ===== 导航族（2026-12-01）：**并排灯箱片** ================================
+   材料：地铁站厅灯箱 + 钠灯 3000K。形态：一节一片灯箱、片与片共用一道竖缝。
+   默认导航是「文字浮在背景上」；站厅不是这样——每站是一块背光的片子，边框是铝型材，
+   片内亮、片外暗。所以未选中项也有自己的暗底与铝边，选中项整片点亮（钠黄渐变 + 外溢 22px 光晕），
+   并且片的底缘再亮一道 #ffd98a 灯管高光。当前节不是「变色」，是**这一片通电了**。
+   ⛔ 不做圆角药丸（铝型材是直的）；⛔ 不让未选中项发光（没通电的灯箱是暗的）；
+   ⛔ 光晕不许超过 24px，否则整条导航糊成一片黄。 */
+.deck-nav{height:42px;gap:0;align-items:stretch;letter-spacing:.10em}
+.deck-nav .nv{display:flex;align-items:center;padding:0 20px;position:relative;
+  background:linear-gradient(180deg,rgba(20,16,10,.58),rgba(20,16,10,.32));
+  border:1px solid rgba(245,185,66,.16);border-bottom:0;border-left:0;color:var(--text-3)}
+.deck-nav .nv:first-child{border-left:1px solid rgba(245,185,66,.16)}
+.deck-nav .nv.on{background:linear-gradient(180deg,rgba(245,185,66,.94),rgba(214,140,26,.88));
+  color:#241c17;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 22px rgba(245,185,66,.34)}
+.deck-nav .nv.on::after{content:"";left:0;right:0;bottom:-1px;height:2px;background:#ffd98a}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第二步）：**灯箱表头** =====
+   材料：钠黄灯箱 + 暗石 + 铝边。形态：**表头整条点亮 + 行首钠黄竖条**。
+   这一夜的大道只有一种光：钠黄。表头就是一块横着的灯箱片——底下一层极淡的钠黄漫射，
+   下沿一道 2px 实光压边，光从表头往下漏一行就散尽（表体只有极淡 hairline）。
+   选中行不加底色，在行首立一条 4px 钠黄，像路灯柱投影在路面上。
+   ⛔ 表头不许整块高饱和填充（会读成按钮）；⛔ 表格不加外框（灯箱没有框）。 */
+table.t th{background:color-mix(in srgb,var(--accent) 8%,transparent);
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+  border-bottom:2px solid var(--accent);letter-spacing:.12em;font-weight:600}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--accent) 13%,transparent)}
+table.t tbody tr:nth-child(2) td{background:transparent}
+table.t tbody tr:nth-child(2) td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+
+/* ===== 引语族（2026-12-01）：**灯箱片** =====
+   谁在说话：一块竖着的灯箱广告。形态＝**左侧 3px 实光 + 上下铝边 + 左起光晕**。
+   光从左边打进来（左侧实条），往右迅速衰减（线性渐变到 70% 处归零），上下各一道铝边收口。
+   ⛔ 不做圆角气泡；⛔ 不加大引号字符；⛔ 光晕不许绕过整块（只左半边）。 */
+.lede.quote,[data-style="quote"] blockquote{border-left:3px solid var(--accent);
+  border-top:1px solid color-mix(in srgb,var(--accent) 18%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 18%,transparent);
+  padding:16px 24px 16px 22px;text-indent:0;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 8%,transparent),transparent 70%)}

@@ -1,13 +1,14 @@
 {
   "theme": "yinxiang-cheng",
   "source": "../themes/yinxiang-cheng.css",
-  "source_sha256": "6ac3d930e155b7621a28ccb845dc40e48716c46d6b62ba52efe3444b5dd61529",
-  "generated": "2026-12-01T00:54:51",
+  "source_sha256": "9381e1c4b55799b13f2a964cd6bebc1140eccde136cb08fa3eb6eff3b62cf280",
+  "generated": "2026-12-01T13:22:48",
   "renderer": "chrome-headless",
   "palette": [
     "#04070C",
     "#070C14",
     "#1B1206",
+    "#3BFF8E",
     "#57C8FF",
     "#6FE8D2",
     "#7D94A8",
@@ -25,6 +26,22 @@
       "w": 320,
       "h": 320,
       "sha256": "e597d77f010169a59b7aa94716347c0563a2b3a293c93b3d9d0d159cd1f0354b"
+    },
+    {
+      "file": "mat-label.png",
+      "kind": "material-class",
+      "class": "label",
+      "w": 320,
+      "h": 320,
+      "sha256": "9bf21dc9c3366cf6a3175b06e426bfa8dfa7ba09058e8bac73a37ca0ec6d3d69"
+    },
+    {
+      "file": "mat-yx-bars.png",
+      "kind": "material-class",
+      "class": "yx-bars",
+      "w": 320,
+      "h": 320,
+      "sha256": "fc3eb471cfa129d533a5529e74de141efd30168a86b24c2e14a3dbd7fa3b116a"
     },
     {
       "file": "mat-yx-bloom.png",
@@ -83,6 +100,14 @@
       "sha256": "2eebbb270a65eee3ed037c744cbd3d942d84d2db9e0bfb1a3bc6eb599e8fb09e"
     },
     {
+      "file": "mat-yx-tracking.png",
+      "kind": "material-class",
+      "class": "yx-tracking",
+      "w": 320,
+      "h": 320,
+      "sha256": "dda45e6694e6fc41c8823f5cdaeae735069a33c17511a0644c050e24ace61d20"
+    },
+    {
       "file": "mat-yx-vignette.png",
       "kind": "material-class",
       "class": "yx-vignette",
@@ -91,11 +116,27 @@
       "sha256": "a3b770af945e1390ba7372e45aa8d958ca0cf1fca89d26a28f60f8b26ecef565"
     },
     {
+      "file": "mat-yx-label.png",
+      "kind": "material-class",
+      "class": "yx-label",
+      "w": 320,
+      "h": 320,
+      "sha256": "571283cdf4f10097e506802461ea544017fee474fddd9fe443824cd540411667"
+    },
+    {
+      "file": "mat-tag-chip.png",
+      "kind": "material-class",
+      "class": "tag-chip",
+      "w": 320,
+      "h": 320,
+      "sha256": "3c9519c1828b0336bf1a5221053411c24ef85d0bc2b87743d46f3337cb669246"
+    },
+    {
       "file": "board.png",
       "kind": "board",
       "w": 1128,
-      "h": 1332,
-      "sha256": "8b6f5e6a9f6ca9a1323bb5f6c48b8250e9e700c2b0decf09c6ca2dca94d5cd97"
+      "h": 2140,
+      "sha256": "4b9b3a574525e5e8761d7a6368ec57050da42908e010df50747bf594063c83ab"
     }
   ],
   "unknown_material_like": []

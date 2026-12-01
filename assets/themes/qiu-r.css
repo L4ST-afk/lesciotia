@@ -73,15 +73,17 @@
   --accent-ink:#ffffff;        /* #ffffff on 河青 ≈ 5.0:1 */
 
   /* 比例条：方格稿纸槽 + 河青条 */
-  --bar-track:repeating-linear-gradient(90deg,transparent 0 23px,rgba(60,117,126,.13) 23px 24px),linear-gradient(180deg,#fbf8ee 0%,#eee8d8 100%);
+  --bar-track:repeating-linear-gradient(0deg,transparent 0 11px,rgba(60,117,126,.11) 11px 12px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(60,117,126,.13) 23px 24px),linear-gradient(180deg,#fbf8ee 0%,#eee8d8 100%);
   --bar-rim:rgba(255,255,255,.75);
   --bar-rim-bottom:rgba(60,90,90,.10);
   --bar-well:rgba(60,90,90,.12);
-  --bar-fill:linear-gradient(180deg,#5a959d 0%,#3c757e 58%,#2b565d 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.03) 32%,rgba(255,255,255,0) 60%);
-  --bar-fill-ring:inset 0 1px 0 rgba(255,255,255,.30), 0 2px 5px rgba(40,80,80,.16);
-  --bar-radius:0;              /* 方格稿纸是切边纸：直角 */
-  --bar-border:1px solid rgba(60,117,126,.35);
+  --bar-fill:repeating-linear-gradient(180deg,rgba(43,86,93,.50) 0 1px,transparent 1px 4px),linear-gradient(180deg,#5a959d 0%,#3c757e 58%,#2b565d 100%);
+  --bar-fill-gloss:none;
+  --bar-fill-ring:inset -2px 0 0 0 rgba(240,248,244,.92),inset 0 0 0 1px rgba(43,86,93,.28);
+  --bar-radius:0;
+  --bar-border:1px solid rgba(43,86,93,.30);
+  /* 计量条（2026-12-01）：水位尺——轨道是方格稿纸（12×24 格），条身内是等距水位线，右端压一条白亮水位线。
+   理由：河道的刻度水尺；条端那道亮线就是「现在到这儿」。⛔ 不加高光、⛔ 不做圆角。 */
   --good:#2f6b57;
   --warn:#8a6a18;
   --bad:#8a3932;
@@ -393,3 +395,42 @@ h4,.h4{font-size:var(--t-body-sm);margin:0 0 8px}
 .card{padding:32px 40px}
 .row,.grid{gap:32px}
 .notes-overlay{font-size:var(--t-cap)}
+
+/* ===== 导航族（2026-12-01）：**水位刻度** ==================================
+   材料：河道水线 + 方格稿纸 + 青砖。形态：砖缝分节 + 抬高水线。
+   默认导航的选中态是「加粗一条线」；河埠头的读法是**水位刻痕**：正常水面是一条 1px 细线，
+   当前节把这道水线**抬高 3px 并加粗**，下面再压一道 1px 回水线（水退后留下的旧痕）。
+   节与节之间是砖缝竖线，节内底距 10px——字是立在岸上的，不是贴在线上的。
+   ⛔ 不做实心块（水位不是色块）；⛔ 不许只写 color；
+   ⛔ 回水线不许与主水线同粗，否则读成双线表格。 */
+.deck-nav{height:36px;gap:0;align-items:flex-end;letter-spacing:.08em;
+  border-bottom:1px solid rgba(60,117,126,.30)}
+.deck-nav .nv{padding:0 18px 10px;position:relative;border-left:1px solid rgba(60,117,126,.18);color:var(--text-3)}
+.deck-nav .nv:first-child{border-left:0;padding-left:0}
+.deck-nav .nv.on{color:var(--text-1)}
+.deck-nav .nv.on::after{content:"";left:0;right:0;bottom:-1px;height:3px;background:var(--accent)}
+.deck-nav .nv.on::before{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;
+  background:rgba(60,117,126,.45)}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第二步）：**砖缝水位表** =====
+   材料：青砖 + 水位刻度。形态：**表头两道砖缝 + 行首刻痕 + 一条水位线**。
+   第一版把刻度铺在表头下沿，压住 10px 的表头字（预览实测：th 只有 17px 高，
+   字区 13px，任何 5px 刻度带都会穿字）。改法：刻度从表头搬到**每行行首**——
+   一道 4×12px 的竖刻痕（刻 4px 亮、3px 空），像水尺上每 10cm 一道的短刻；
+   表头只留两道砖缝（上下各 1px），字不被压；选中行仍在行底压一条主色，那是水位。
+   ⛔ 刻度不许回到表头（会压字）；⛔ 砖缝不许粗过 1px；⛔ 不用斑马纹。 */
+table.t th{border-top:1px solid color-mix(in srgb,var(--text-1) 45%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--text-1) 45%,transparent);letter-spacing:.14em}
+table.t td{position:relative;border-bottom:1px solid color-mix(in srgb,var(--text-1) 11%,transparent)}
+table.t td:first-child::before{content:"";position:absolute;left:0;top:50%;margin-top:-6px;
+  width:4px;height:12px;
+  background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--text-1) 42%,transparent) 0 4px,transparent 4px 7px)}
+table.t tbody tr:nth-child(2) td{background:transparent;border-bottom:1px solid var(--accent)}
+
+/* ===== 引语族（2026-12-01）：**刻度引** =====
+   谁在说话：一支立在墙边读水位的尺。形态＝**左侧一条带刻度的竖尺 + 缩进**。
+   左边不是一条线，是一列等距短刻（2px 亮 / 12px 空），整段往右让一格。
+   ⛔ 不用引号、不用竖线；⛔ 刻度不许发光或带渐隐；⛔ 不做框。 */
+.lede.quote,[data-style="quote"] blockquote{position:relative;padding-left:22px;text-indent:0}
+.lede.quote::before,[data-style="quote"] blockquote::before{content:"";position:absolute;
+  left:0;top:0;bottom:0;width:5px;
+  background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--text-1) 55%,transparent) 0 2px,transparent 2px 12px)}

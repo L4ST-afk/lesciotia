@@ -124,11 +124,13 @@
   --bar-rim:rgba(255,255,255,.82);
   --bar-rim-bottom:rgba(70,40,25,.10);
   --bar-well:rgba(70,40,25,.12);
-  --bar-fill:linear-gradient(180deg,#8d4c36 0%,#68321f 55%,#4b2315 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,240,222,.28) 0,rgba(255,240,222,.04) 30%,rgba(255,255,255,0) 58%);
-  --bar-fill-ring:inset 0 1px 0 rgba(255,240,222,.35), 0 2px 6px rgba(70,40,25,.18);
-  --bar-radius:999px;
-  --bar-border:none;
+  --bar-fill:repeating-linear-gradient(180deg,transparent 0 9px,rgba(75,35,21,.55) 9px 10px),linear-gradient(180deg,#8d4c36 0%,#68321f 55%,#4b2315 100%);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,240,222,.30) 0,rgba(255,240,222,.05) 30%,rgba(255,255,255,0) 58%);
+  --bar-fill-ring:inset 0 1px 0 rgba(255,240,222,.42),inset 0 -1px 0 rgba(40,20,10,.35),0 2px 6px rgba(70,40,25,.18);
+  --bar-radius:0;
+  --bar-border:1px solid rgba(104,50,31,.35);
+  /* 计量条（2026-12-01）：檐级条——条身每 9px 一道檐线（层叠的级差），顶上一线鎏金边。
+   理由：塔是七级叠上去的，读数条照着檐口的节奏分层。⛔ 不做圆角、⛔ 不加彩虹。 */
   /* 模板沿用的旧名，一律别名到本主题实色 */
   --primary-hi:#8a452c;
   --primary-lo:#4a2213;
@@ -580,3 +582,38 @@ h4,.h4{font-size:var(--t-body-sm);margin:0 0 8px}
 
 /* 链接：正文语境不拿专色当文字色，改主文字色 + 檀赭下划 */
 a{color:var(--text-1);text-decoration-color:var(--sandal)}
+
+/* ===== 导航族（2026-12-01）：**塔檐层叠** ==================================
+   材料：香灰 + 塔檐 + 白墙 + 鎏金。形态：檐背压顶 + 出檐标注。
+   默认导航是「一行字下面一条线」；寺里的读法是**檐**：上缘一道 3px 香灰檐背（压顶），
+   每节右侧 1px 鎏金细缝（檐与檐之间），当前节在字下挂一道鎏金檐线，两端各外挑 8px——
+   **出檐**，比字宽，像屋檐挑出墙面；檐下再压一道 3px 后的淡金影，读作檐下阴影。
+   ⛔ 不做圆角（木构是方的）；⛔ 出檐不许超出节宽 12px（会撞下一节）；
+   ⛔ 不许用纯黑或纯白当檐线，檐是灰的。 */
+.deck-nav{height:40px;gap:0;align-items:center;letter-spacing:.14em;
+  border-top:3px solid rgba(120,110,98,.55)}
+.deck-nav .nv{padding:0 18px;position:relative;border-left:1px solid rgba(200,164,92,.28);color:var(--text-2)}
+.deck-nav .nv:first-child{border-left:0;padding-left:0}
+.deck-nav .nv.on{color:var(--accent)}
+.deck-nav .nv.on::after{content:"";left:-8px;right:-8px;bottom:-6px;height:1px;background:var(--accent);
+  box-shadow:0 3px 0 rgba(200,164,92,.55)}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第二步）：**匾额表头** =====
+   材料：香灰木 + 鎏金。形态：**香灰底上一道鎏金上下夹线 + 字距 .2em**。
+   表头就是挂在大殿上的一块匾：底子比墙深一档（香灰），上下各一道 1px 鎏金，
+   字距拉到 .2em（匾上的字是摆开写的）。表体是梁下的暗格，格线极淡；
+   选中行在行首压一道 3px 金，与导航的塔檐短金线同族。
+   ⛔ 表头不许反白；⛔ 金线不许粗过 1px（匾框是细的）；⛔ 不用斑马纹。 */
+table.t th{background:color-mix(in srgb,var(--text-1) 7%,transparent);
+  border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);
+  letter-spacing:.2em;font-weight:600}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--text-1) 12%,transparent)}
+table.t tbody tr:nth-child(2) td{background:transparent}
+table.t tbody tr:nth-child(2) td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+
+/* ===== 引语族（2026-12-01）：**额框** =====
+   谁在说话：殿门上方的一块小额。形态＝**上下鎏金细线（上粗下细）+ 内缩两格 + 居中与否随文**。
+   额框与匾的区别在比例：额的上下线几乎贴到字，整段被「夹」住，像嵌在梁里。
+   ⛔ 不做左右竖线（额框只有上下）；⛔ 不用引号；⛔ 不加底色。 */
+.lede.quote,[data-style="quote"] blockquote{border-top:2px solid var(--accent);
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+  padding:18px 0 16px;text-indent:2em}

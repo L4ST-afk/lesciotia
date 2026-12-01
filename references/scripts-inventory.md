@@ -1,4 +1,4 @@
-# 脚本清单（43 支：42 支 .py ＋ render-png.sh）
+# 脚本清单（44 支：43 支 .py ＋ render-png.sh）
 
 > 从 `SKILL.md` 的「## 脚本」下沉（2026-11-23，评审#09：主文件承载了整张表且计数与磁盘不符）。
 > 本卷是脚本的唯一清单；⛔ 新增/删除脚本必须同步本卷，`scripts/check_doc_claims.py` 的
@@ -49,6 +49,7 @@
 | `scripts/make-material-tile.py` | **材质位图出图**：`--profile marble/grain/fiber/travertine` 出灰度**无缝 tile**（抽大块明暗 → 位移 + 余弦交叉淡化 → 压到极窄区间），供主题 `repeat` 叠在 token 上；`vein/vein-dark` 两档**不做无缝**，出 Calacatta 式大脉络（200..255 / 反相 0..58）；`mask` 出 RGBA **脉络掩膜**（alpha=形状，配 token 色走 mask-image，⛔ 必须 data URI 内联，Chromium 拦 file:// mask）。颜色不进图，⛔ 位图必须灰度 | Pillow / numpy |
 | `scripts/check-bitmap-assets.py` | **位图资产闸**：`registry.json` 对回磁盘与主题 CSS，查字段/sha/尺寸/色彩类型、体积预算、blend 白名单、许可落点、**每个 `used_by` 逐处接线**、源目录孤儿、**同图重复登记必红（B9）**、**分档预算不许写松（B10）**、**接线主题 CSS 必须能解析（B11）**（B1–B11）；判据见 `references/theme-bitmap.md` | 无 |
 | `scripts/probe-texture-visibility.py` | **可见性实测**：对每个 `used_by` 渲 A/B（`<sel>--flat` / 默认），headless Chrome 截图后量「高频增益」与「低通差」，**判的是像素不是 CSS 文本**。⚠️ 闸只能证明四要素写在文件里，证明不了它真的画出来（见`references/theme-bitmap.md` 的两次假绿）；接完线必跑一遍，约 3–6 秒/处 | Pillow / numpy / 本机 Chrome |
+| `scripts/check-theme-bespoke.py` | **瓦作表态闸**：逐主题数九族（按钮／导航／标签／卡／计量／表／引语／分隔页码／材质样片）里「动了形态」的规则条数，出 11×9 矩阵；三档判据 `MISS` 缺口（不红）／`SKIN` 只改色的疑似换皮（不红）／`FAIL` 相对基线退化（红）；`--write-baseline` 写 `assets/themes/.bespoke-baseline.json`，⛔ 只在该族确实补完后用；`--md/--json/--only` | 标准库 |
 | `scripts/check-theme-textures.py` | **瓦作出图闸**：manifest 的 `source_sha256` 对回当前 CSS（改主题不出图 ⇒ 红）、逐张 PNG 宽高、palette 仍在 `:root`、9 主题覆盖、孤儿文件；判据见 `references/theme-to-export.md` | 无 |
 | `scripts/measure-metrics.py` | **断行真值源生成**：fontTools 读随包字体真实 advance，写 `assets/metrics.json`（换算刻度与字宽的唯一真值，B/C/回解三出口共读）；`--check` 对账现值，缺 fontTools 或不一致退 1 | fontTools |
 | `scripts/metrics.py` | **metrics.json 唯一读入口**：定位文件、校验必备字段、摊平常量；缺文件硬失败并给生成命令，⛔ 不静默回落魔数（被 export-pptx / pptx-to-html / wash_bridge import，不单跑） | 无 |
@@ -71,6 +72,6 @@
 
 判据级闸（直接读产物/字体文件对账，不是「脚本能起来」）：`check-preview-sync.py`（预览页漂移）、`check-fonts.py`（字体子集与 token）、`check-theme-textures.py`（材质图与主题源对账）、`check-bitmap-assets.py`（位图登记与磁盘/主题对账，B1–B11）、`probe-texture-visibility.py`（位图是否真的可见）、`check-deck-sync.py`（交付 deck 与主题是否同步）、外加符号链接检查与 `check-morph.py`（morph 结构，不当判据闸——播放验不了）。
 
-改主题必跑：`check-theme-textures` → `check-bitmap-assets` → `probe-texture-visibility` → `selftest` → `check_doc_claims` → `check-theme-colors` → `check-preview-sync` → `check-deck-sync`（另有 `check_limits` / `vaccinate` 两支体量与体检闸，按库规矩另加）。
+改主题必跑：`check-theme-textures` → `check-bitmap-assets` → `probe-texture-visibility` → `check-theme-bespoke` → `selftest` → `check_doc_claims` → `check-theme-colors` → `check-preview-sync` → `check-deck-sync`（另有 `check_limits` / `vaccinate` 两支体量与体检闸，按库规矩另加）。
 
 ⛔ 只有 `check-theme-textures`（3 条）、`check-bitmap-assets`（5 条）与 `check-wash`（4 条，conic／union／未定义 token／未知 shape）在 `selftest.py` 里带负例，另加「布尔数值（解析 lens 作标尺 + 自交必拒）」「双出口漂移」与「morph 配对（跨页型零同名必红）」三组，其余各闸的负例见 `SELFTEST.md`——别把「自检 PASS」当「七道都验过」。

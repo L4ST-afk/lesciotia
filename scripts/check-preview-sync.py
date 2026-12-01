@@ -119,7 +119,8 @@ MATERIAL_OWNERS = {
                      "gh-glass", "gh-metal", "gh-spectrum", "gh-ink", "gh-sprout"],
     # 焦散样片用圆裁适配版（76px 圆盘放不下整幅焦散），正本 .yx-caustic 仍给整页用
     "yinxiang-cheng": ["yx-scan", "yx-caustic-disc", "yx-bloom", "yx-glass", "yx-prism",
-                       "yx-vignette", "yx-phosphor", "yx-sea", "yx-carbon"],
+                       "yx-vignette", "yx-phosphor", "yx-sea", "yx-carbon",
+                       "yx-bars", "yx-tracking", "yx-label"],
 }
 
 TPL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preview-template.html")
@@ -381,31 +382,47 @@ def _resolves(value, defined, depth=0):
 
 
 def check_modscale(theme, html, fails):
-    """第八类：模度阶梯的条子读死引用会静默变透明（2026-11-24 排障发现）。
+    """第八类：模度阶梯读死引用会静默变透明（2026-11-24 排障发现；2026-12-01 改判据）。
 
-    反例：模板四条用了 --concrete-deep / --steel / --lawn，这三个材料 token 只有世纪广场一系
-    定义过；虬江等主题直接读，浏览器把声明整条丢弃 → 条子全空，而页面不报任何错、闸门全绿。
-    判据：四档各自的**最终** background 必须能解析（字面色／有定义的 var／带可用兜底的 var）。
+    老错法：模板四条直接写 --concrete-deep / --steel / --lawn，这三个 token 只有世纪广场一系
+    定义过；虬江等主题照读，浏览器把整条声明丢弃 → 条子全空，页面不报错、闸门全绿。
+    新契约：阶梯不再发四档颜色，轨道/条身/覆层改读九件 --bar-*（由各瓦作自备）。
+    判据三条：① 轨道 .tk 的 background 能解析；② 条身 i 的 background 能解析；
+    ③ 覆层 i::after 的 background 能解析。⛔ 再出现 nth-child 档位写色即判红——
+    那说明生成器又插手了表皮，会把瓦作自己的表盖成模板色。
     """
     style = html[html.index('<style>'):html.index('</style>')]
     defined = set(re.findall(r'--([a-z0-9-]+)\s*:', style))
-    eff = {}
-    for sel, body in _last_rules(style, '.mod-scale'):
-        m = re.search(r'background\s*:\s*([^;]+)', body)
-        if not m:
-            continue
-        n = re.search(r'nth-child\((\d)\)', sel)
-        if n:
-            eff[int(n.group(1))] = m.group(1).strip()
-        elif re.search(r'\.ms\s+i', sel):
-            for k in (1, 2, 3, 4):
-                eff.setdefault(k, m.group(1).strip())
-    bad = [f"第 {k} 档：{v}" for k, v in eff.items() if not _resolves(v, defined)]
-    missing = [k for k in (1, 2, 3, 4) if k not in eff]
+
+    def last_bg(pred):
+        out = None
+        for sel, body in _last_rules(style, '.mod-scale'):
+            if pred(sel):
+                m = re.search(r'background\s*:\s*([^;]+)', body)
+                if m:
+                    out = m.group(1).strip()
+        return out
+
+    def tail(sel):
+        # 选择器前面常带整段注释；注释里出现主题 slug（qiu-r 含 i）会把子串判断带偏，
+        # 所以先剥注释，再只看选择器尾巴（真踩过：'i' not in sel 把 qiu-r 判成找不到轨道）。
+        return sel.split('*/')[-1].strip()
+
+    tk = last_bg(lambda sel: re.search(r'\.ms\s*\.tk$', tail(sel)) is not None)
+    fi = last_bg(lambda sel: re.search(r'\.ms\s*\.tk\s+i$', tail(sel)) is not None)
+    gl = last_bg(lambda sel: re.search(r'\.tk\s+i::after$', tail(sel)) is not None)
+
+    bad = [f"{name} 读不到（{val}）" for name, val in
+           (("轨道 .tk", tk), ("条身 .tk i", fi), ("覆层 .tk i::after", gl))
+           if val is None or not _resolves(val, defined)]
     if bad:
-        fails.append(f"{theme}: 模度阶梯有解析不了的条子（会静默变透明）——" + "；".join(bad))
-    if missing:
-        fails.append(f"{theme}: 模度阶梯缺 {missing} 档的 background 声明")
+        fails.append(f"{theme}: 模度阶梯有解析不了的声明（会静默变透明）——" + "；".join(bad))
+
+    tiered = sorted({int(n) for sel, _ in _last_rules(style, '.mod-scale')
+                     for n in re.findall(r'nth-child\((\d)\)', sel)})
+    if tiered:
+        fails.append(f"{theme}: 模度阶梯又被写了档位色 nth-child{tiered}"
+                     f" —— 表皮只许来自 --bar-*，生成器 ⛔ 不许再插手")
 
 
 def check_one(theme, fails, warns):

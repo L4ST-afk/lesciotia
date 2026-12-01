@@ -93,15 +93,17 @@
   --accent-ink:#1e1709;        /* 鎏金压深后 #1e1709 on #9f7c27 ≈ 4.56:1（原 5.3 是压深前的数） */
 
   /* 比例条：汉白玉槽 + 鎏金条 */
-  --bar-track:linear-gradient(180deg,#fffdf6 0%,#eadfca 100%);
+  --bar-track:linear-gradient(180deg,#f2ead8 0%,#ded2ba 100%);
   --bar-rim:rgba(255,252,238,.92);
   --bar-rim-bottom:rgba(90,70,35,.12);
   --bar-well:rgba(90,70,35,.12);
-  --bar-fill:linear-gradient(180deg,#d0ab61 0%,#9f7c27 55%,#7c5f1c 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,250,232,.55) 0,rgba(255,250,232,.12) 26%,rgba(255,255,255,0) 58%);
-  --bar-fill-ring:inset 0 1px 0 rgba(255,250,230,.50), inset 0 -1px 0 rgba(60,40,10,.30), 0 2px 6px rgba(90,70,30,.16);
-  --bar-radius:999px;
-  --bar-border:none;
+  --bar-fill:radial-gradient(rgba(136,30,33,.55) .9px,transparent 1px) 0 0/9px 9px,radial-gradient(rgba(43,80,60,.45) .8px,transparent .9px) 4px 5px/11px 11px,radial-gradient(rgba(255,250,232,.65) .7px,transparent .8px) 7px 2px/13px 13px,linear-gradient(180deg,#d0ab61 0%,#9f7c27 55%,#7c5f1c 100%);
+  --bar-fill-gloss:none;
+  --bar-fill-ring:inset 0 1px 0 rgba(255,250,230,.45),inset 0 -1px 0 rgba(60,40,10,.28),0 2px 6px rgba(90,70,30,.16);
+  --bar-radius:0;
+  --bar-border:1px solid rgba(120,96,54,.45);
+  /* 计量条（2026-12-01）：水磨石条——条身是地坪本身：乳黄底 + 砖红/墨绿/米白三色石子点，直角石缝框。
+   理由：大厦入口地坪就是水磨石，读数条铺在地上最自然。⛔ 不加光泽。 */
   --good:#3e6e58;
   --warn:#8a5a12;
   --bad:#881e21;
@@ -567,3 +569,43 @@ h4,.h4{font-size:var(--t-body-sm);margin:0 0 8px}
 
 /* 正文语境不拿鎏金当文字色（对乳黄底只有 2.4:1），改主文字色 + 金线下划 */
 a{color:var(--text-1);text-decoration-color:var(--accent)}
+
+/* ===== 导航族（2026-12-01）：**檐下石联** ==================================
+   材料：乳黄石墙 + 汉白玉台基 + 鎏金压顶（上海展览中心的苏式檐口）。形态：通长檐线 + 分间石缝。
+   默认导航把「当前节」画成下划线；石构建筑不靠线，靠**压顶与收边**：
+   导航上缘一道 2px 鎏金檐线、下缘一道汉白玉亮边，节与节之间是 1px 石缝（不是留白）。
+   当前节的标记是两侧各一道 3px 短金线——像把这一联用两道竖框括起来，而不是在字下画杠。
+   ⛔ 不做圆角与投影（石材不飘）；⛔ 不用下划线当选中态；
+   ⛔ 金线不许细过 3px，细了就变成普通描边。 */
+.deck-nav{height:44px;gap:0;align-items:center;letter-spacing:.22em;
+  border-top:2px solid var(--accent);border-bottom:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(180deg,rgba(159,124,39,.10),rgba(159,124,39,0) 68%)}
+.deck-nav .nv{padding:0 20px;position:relative;border-left:1px solid rgba(30,23,9,.14);color:var(--text-2)}
+.deck-nav .nv:first-child{border-left:0}
+.deck-nav .nv.on{color:var(--accent);font-weight:700}
+.deck-nav .nv.on::before,.deck-nav .nv.on::after{content:"";position:absolute;top:12px;bottom:12px;
+  width:3px;height:auto;background:var(--accent);left:6px;right:auto;bottom:12px}
+.deck-nav .nv.on::after{left:auto;right:6px}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第二步）：**匾额表头** =====
+   材料：汉白玉 + 鎏金。形态：**上下双金线夹一片淡金底 + 行首金线**。
+   表头是一块浅刻的匾：上下各一道 1px 鎏金，中间一片 7% 的淡金，字距拉到 .16em 像题字。
+   表体是白玉板面，格线极淡；选中行在行首压一道 3px 金，与导航的檐下短金线同族。
+   ⛔ 表头不许实心鎏金（那是牌坊不是匾）；⛔ 不用斑马纹；⛔ 格线不用金色（金只用在表头与选中行）。 */
+table.t th{border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);
+  background:color-mix(in srgb,var(--accent) 7%,transparent);
+  letter-spacing:.16em;font-weight:600}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--text-1) 12%,transparent)}
+table.t tbody tr:nth-child(2) td{background:transparent}
+table.t tbody tr:nth-child(2) td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+
+/* ===== 引语族（2026-12-01）：**檐下石联** =====
+   谁在说话：门楣下挂着的一副联。形态＝**鎏金压顶 + 两端垂下的短金角 + 内缩**。
+   上沿一道 2px 鎏金当门楣，两端各垂下一段 3×14px 的金角（联轴的轴头），文字往里收两格。
+   ⛔ 不做左右竖线（联不是引号框）；⛔ 不加底色（石头不贴纸）；⛔ 金角不许长过 14px。 */
+.lede.quote,[data-style="quote"] blockquote{position:relative;
+  border-top:2px solid var(--accent);padding:22px 28px 0;text-indent:2em}
+.lede.quote::before,[data-style="quote"] blockquote::before,
+.lede.quote::after,[data-style="quote"] blockquote::after{content:"";position:absolute;
+  top:-2px;width:3px;height:14px;background:var(--accent)}
+.lede.quote::before,[data-style="quote"] blockquote::before{left:0}
+.lede.quote::after,[data-style="quote"] blockquote::after{right:0}

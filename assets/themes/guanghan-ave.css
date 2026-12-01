@@ -35,7 +35,7 @@
   --aero-gloss:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.88) 15px,rgba(255,255,255,.30) 16px,rgba(255,255,255,.10) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.06) 88%,rgba(255,255,255,.16) 100%);
   --aero-rim:rgba(236,248,255,.55);
   --aero-ring:0 0 0 1px rgba(120,170,255,.30);
-  --aero-ring-violet:0 0 0 1px rgba(232,177,92,.34);
+  --aero-ring-violet:0 0 0 1px rgba(247,212,74,.34);
   --aero-ring-coral:0 0 0 1px rgba(169,207,245,.30);
   --aero-ink:rgba(0,0,0,.55);
   /* 铜版细点：白点 + 透明底，480px 可平铺。只有点，不带整块灰底 */
@@ -51,29 +51,44 @@
   /* 光谱雾：低频色相噪声 + 亮度噪声压出来的柔焦彩虹团。大面积、极淡，只在暗处泛色 */
 
   /* 比例条：黑玻璃槽 + 冰蓝凝胶条，槽内的黑白光影比亮色版更硬 */
-  --bar-track:linear-gradient(180deg,rgba(214,240,251,.20) 0%,rgba(214,240,251,.08) 44%,rgba(0,0,0,.42) 100%);
+  --bar-track:linear-gradient(180deg,rgba(214,240,251,.18) 0%,rgba(214,240,251,.06) 44%,rgba(0,0,0,.52) 100%);
   --bar-rim:rgba(255,255,255,.42);
   --bar-rim-bottom:rgba(255,255,255,.20);
   --bar-well:rgba(0,0,0,.65);
-  --bar-fill:linear-gradient(180deg,rgba(198,222,255,.92) 0%,rgba(96,158,246,.90) 13%,rgba(52,110,210,.88) 46%,rgba(20,58,150,.92) 80%,rgba(10,32,96,.96) 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.94) 0,rgba(255,255,255,.80) 6px,rgba(255,255,255,.24) 7px 12px,rgba(255,255,255,.04) 13px 30%,rgba(255,255,255,0) 58%,rgba(255,255,255,.10) 100%);
-  --bar-fill-ring:inset 0 1px 0 rgba(255,255,255,.86),inset 0 -1px 0 rgba(255,255,255,.26),inset 0 -8px 14px rgba(120,180,255,.20),0 0 0 1px rgba(140,190,255,.40),0 6px 16px rgba(0,0,0,.55);
-  --bar-radius:999px;
-  --bar-border:none;
+  --bar-fill:repeating-linear-gradient(0deg,rgba(4,16,44,.34) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,rgba(4,16,44,.34) 0 1px,transparent 1px 12px),linear-gradient(180deg,rgba(198,222,255,.90) 0%,rgba(52,110,210,.88) 52%,rgba(12,38,104,.94) 100%);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.72) 0,rgba(255,255,255,.14) 3px,rgba(255,255,255,0) 26%);
+  --bar-fill-ring:inset 0 0 0 1px rgba(140,190,255,.42),0 4px 14px rgba(0,0,0,.55);
+  --bar-radius:1px;
+  --bar-border:1px solid rgba(174,182,190,.35);
+  /* 计量条（2026-12-01）：量测条——条身压 réseau 12px 双轴格网（铜版量测的记号），1px 硬边、冷金属调。
+   理由：月面没有空气，读数只能靠格网与硬边，不靠柔和的高光。⛔ 不做胶囊、⛔ 不加暖色。 */
 
   /* 强调色：主色取月面反射的冰蓝；第二第三色只做棱镜边缘的小面积色散 */
   --accent:#4a8ae8;             /* 地球蓝：压 #05060a 5.1:1 */
-  --accent-2:#e8b15c;           /* 面罩金：取自舱外服面罩的暖反光 */
-  --accent-3:#a9cff5;           /* 云顶蓝：地球边缘的云光 */
+  /* 第二色（2026-12-01 改）：面罩金 → 日光黄。
+     理由：面罩金是「反射来的暖」——它跟音像城的钨丝琥珀同属暖光家族，两件瓦作摆在一起
+     都在发橙光，区分度不够。日光黄（#f7d44a，L*85.7、C0.678、H48°、压 #05060a 14.0:1）
+     是月面正午直射的日光本身：没有大气衰减，所以它比地球上任何黄都干净、都亮，不带橙尾。
+     这样广寒是「蓝＋极亮的黄」，音像是「琥珀＋荧光绿」，暖光家族被拆开了。
+     代价：与云顶白（L*84.7）ΔL* 只 1.0——但云顶白彩度已退到 0.071（云不染色），
+     两者不会判成同一块；与地球蓝差 28.2，与新生绿差 16.4，四色阶梯 57/69/85/86 站得住。
+     ⛔ 不许把云顶白再提彩度（一提就和日光黄塌成同一块），⛔ 不许把日光黄压到 60% 以下透明。 */
+  --accent-2:#f7d44a;
+  --accent-3:#cbd5dd;           /* 云顶白：地球边缘那圈云光其实是白的（L*84.7、C0.071）。
+                                   改成低彩度银蓝的理由：原来的 #a9cff5（L*81.6）与日光黄只差 4.1 级、
+                                   彩度又过 0.08，两枚一起出现时灰阶上是同一块。云不染色，就把它退成银白。 */
   /* 新生绿：第四个强调色，也是这套色里唯一「活着」的一个。
      月面本色是黑白（铜版蚀刻），蓝与金都还是人造光的反射——地照、面罩、玻璃棱边；
      绿不属于月球，它是人带上去的：第一株植物、第一块培养基、第一枚写着「已发芽」的标签。
      所以它只许指认，不许铺面：⛔ 不进背景、不做色雾、不铺整块、不参与渐变；
      面积口径 ≤2%，只出现在嫩芽标记 / 章节细线 / 一枚材质样片这三处。 */
-  /* 明度刻意压到 L* 64：比面罩金暗 12 级、比云顶蓝暗 18 级。
-     转灰之后它仍然是「更深的那一块」，色弱或黑白打印不会与金/蓝塌成同一层；
-     要更亮只会把它变成荧光通讯色，那不是植物。 */
-  --accent-4:#2bb06a;           /* 新生绿：压 #05060a 7.3:1，可做字与 1px 线 */
+  /* 明度刻意压在 L* 69：比日光黄暗 16 级、比云顶白暗 16 级、比地球蓝亮 12 级。
+     转灰之后它仍然是「中间那一块」，色弱或黑白打印不会与黄/白/蓝塌成同一层；
+     再往上提就变成荧光通讯色——那是音像城的荧光绿，不是植物。 */
+  --accent-4:#33c078;           /* 新生绿：压 #05060a 8.6:1，可做字与 1px 线。
+                                   提亮一档（原 #2bb06a，L*63.8）：与地球蓝 L*57.5 差 11.8、与日光黄差 16.4，
+                                   四色在灰阶上排成 57/69/85/86 的阶梯。仍比音像城的荧光绿暗 19.8 级——
+                                   那是电子的假绿，这是活物的真绿。 */
   --accent-4-ink:#04220f;       /* 新生绿上的字：墨绿近黑，6.1:1 */
   /* 金属档：从 MLI 镀铝隔热箔（聚酰亚胺薄膜镀铝）的银灰反光取样，只当配色用——
      分隔线、页脚、小标签、色板样片这类 1px 面积。⛔ 不把箔片照片铺成背景或贴图 */
@@ -83,10 +98,10 @@
   --metal-ramp:linear-gradient(100deg,var(--metal-3) 0%,var(--metal-2) 28%,var(--metal-1) 47%,var(--metal-2) 66%,var(--metal-3) 100%);
   --accent-ink:#03121a;
   --accent-edge:rgba(236,248,255,.34);
-  --good:#e8b15c;
-  --warn:#ffc857;
+  --good:#f7d44a;              /* 日光黄兼作「已达成」：阳光直射即一切正常，不再单开一枚绿 */
+  --warn:#ff9a3d;              /* 告警橙：从暖黄族退出来（原 #ffc857 与日光黄 ΔH 仅 8°，小牌上分不清） */
   --bad:#ff7a8a;
-  --grad:linear-gradient(90deg,#9fd0ff 0%,#4a8ae8 38%,#e8b15c 74%,#eef6ff 100%);
+  --grad:linear-gradient(90deg,#9fd0ff 0%,#4a8ae8 38%,#f7d44a 74%,#eef6ff 100%);
   --grad-soft:linear-gradient(90deg,#0d2430,#1a2030 30%,#2a1626 60%,#2a2316 100%);
 
   --radius:18px;
@@ -227,16 +242,16 @@ h2.title,.h2{font-weight:700;line-height:1.08}
 }
 .pill::after,.pill-accent::after,.pill-good::after{
   content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:conic-gradient(from 200deg,#bfe0ff,#4a8ae8 30%,#e8b15c 66%,#fff 86%,#bfe0ff);
+  background:conic-gradient(from 200deg,#bfe0ff,#4a8ae8 30%,#f7d44a 66%,#fff 86%,#bfe0ff);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
 }
-.pill{color:var(--text-1);background:linear-gradient(180deg,rgba(255,255,255,.12) 0 12px,rgba(20,28,38,.92) 13px,rgba(6,9,14,.96) 100%);border:1px solid rgba(226,244,255,.10);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 24px rgba(90,150,255,.16),0 0 44px rgba(232,177,92,.10)}
+.pill{color:var(--text-1);background:linear-gradient(180deg,rgba(255,255,255,.12) 0 12px,rgba(20,28,38,.92) 13px,rgba(6,9,14,.96) 100%);border:1px solid rgba(226,244,255,.10);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 24px rgba(90,150,255,.16),0 0 44px rgba(247,212,74,.10)}
 .pill-accent{color:var(--accent-ink);background:linear-gradient(180deg,#d8e8ff 0,#d8e8ff 10px,#8fb6f4 13px,#4a8ae8 46%,#2158c0 78%,#123a92 100%);border:1px solid rgba(120,170,255,.55)}
-.pill-good{color:#2a1c03;background:linear-gradient(180deg,#fff6e0 0,#fff6e0 10px,#ffe0a8 13px,#f2c47d 50%,#b4823c 100%);border:1px solid rgba(232,177,92,.42)}
+.pill-good{color:#2a1c03;background:linear-gradient(180deg,#fffce8 0,#fffce8 10px,#ffee9c 13px,#f7d44a 50%,#c2a11c 100%);border:1px solid rgba(247,212,74,.42)}
 
 .divider{background:var(--metal-ramp);opacity:.7}
-.divider-accent{background:linear-gradient(90deg,rgba(120,170,255,.78),rgba(232,177,92,.55) 58%,rgba(238,246,255,.55))}
+.divider-accent{background:linear-gradient(90deg,rgba(120,170,255,.78),rgba(247,212,74,.55) 58%,rgba(238,246,255,.55))}
 .progress-bar > span{background:linear-gradient(180deg,#cfe3ff 0%,#4a8ae8 55%,#1b4aa8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.80),0 0 0 1px rgba(120,170,255,.30)}
 .deck-header,.deck-footer{color:var(--metal-2);border-color:var(--border)}
 .img-frame{border:1px solid rgba(226,244,255,.26);box-shadow:0 22px 50px rgba(0,0,0,.55)}
@@ -310,7 +325,7 @@ h2.title,.h2{font-weight:700;line-height:1.08}
 .gh-metal{background:var(--metal-ramp)}
 .gh-glass{background:
   radial-gradient(circle at 34% 26%,rgba(210,232,255,.42),transparent 46%),
-  linear-gradient(150deg,rgba(120,170,255,.30),rgba(10,32,96,.55) 58%,rgba(232,177,92,.16));
+  linear-gradient(150deg,rgba(120,170,255,.30),rgba(10,32,96,.55) 58%,rgba(247,212,74,.16));
   box-shadow:inset 0 2px 0 rgba(255,255,255,.50),inset 0 -2px 0 rgba(120,170,255,.34),0 0 0 1px rgba(198,222,255,.25)}
 .gh-spectrum{background-color:#05060a;
   background-image:linear-gradient(100deg,#ff6f91,#ffb968,#f4ef8f,#7fe4bd,#6cc8ff,#a98bff);
@@ -324,3 +339,43 @@ h2.title,.h2{font-weight:700;line-height:1.08}
   radial-gradient(circle at 50% 138%,rgba(43,176,106,0) 0 44.6%,rgba(43,176,106,1) 44.9% 45.5%,rgba(5,6,10,0) 46.1%),
   /* 芽上的一点绿空气：只在地平线以上，不往下铺 */
   radial-gradient(circle at 50% 96%,rgba(43,176,106,.12),rgba(5,6,10,0) 34%)}
+
+/* ===== 导航族（2026-12-01）：**量测格网** ==================================
+   材料：月面铜版 + 量测格网 + 金属线（无空气 → 硬边）。形态：格网分划 + 断线读数。
+   这里没有空气，所以没有软过渡：节与节之间是 1px 硬分划线（格网的臂），
+   通长压一条金属底线，全部 0 圆角 0 阴影 0 模糊。当前节的标记是**量测断线**——
+   一道 3px 高的色带，但不是连续带，而是按 6px 亮 / 3px 断的节奏打出来的（对应 --gh-reseau 的十字臂距），
+   左端再补一根 1px 竖臂，像图幅接合的记号。读者读到的是「这一段被量出来了」。
+   ⛔ 不做胶囊、不加 glow（光在月面不散射）；⛔ 当前节不许整块填色；
+   ⛔ 断线的亮/断比例不许改（6/3 是格网臂距的换算）。 */
+.deck-nav{height:34px;gap:0;align-items:center;letter-spacing:.20em;
+  border-bottom:1px solid rgba(214,236,255,.30)}
+.deck-nav .nv{padding:0 18px;position:relative;border-left:1px solid rgba(214,236,255,.16);color:var(--text-3)}
+.deck-nav .nv:first-child{border-left:0;padding-left:0}
+.deck-nav .nv.on{color:var(--accent-2)}
+.deck-nav .nv.on::after{content:"";left:0;right:0;bottom:-1px;height:3px;
+  background:repeating-linear-gradient(90deg,var(--accent-2) 0 6px,transparent 6px 9px)}
+.deck-nav .nv.on::before{content:"";position:absolute;left:-1px;top:-3px;width:1px;height:3px;
+  background:var(--accent-2)}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第三步）：**量测表头** =====
+   材料：月面玄武岩 + 日光黄分划。形态：**表头下沿 6/3 断线 + 等宽字 + 行首刻度**。
+   这一件的表是**一张量测记录**：表头下面不是实线，是一把分划尺（6px 亮 / 3px 断），
+   与导航的选中断线同一把尺子；表头字走等宽、字距 .12em（读数不是散文）；
+   选中行在行首立一条 3px 日光黄——刻度盘上的指针位置。
+   ⛔ 断线不许用虚线（dashed 会变成圆头短划）；⛔ 表头不加底色（月面没有纸）；⛔ 不用斑马纹。 */
+table.t th{position:relative;font-family:var(--font-mono);letter-spacing:.12em;
+  border-bottom:0;padding-bottom:10px;font-weight:600}
+table.t th::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:repeating-linear-gradient(90deg,var(--accent-2) 0 6px,transparent 6px 9px)}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--accent-3) 14%,transparent)}
+table.t tbody tr:nth-child(2) td{background:transparent}
+table.t tbody tr:nth-child(2) td:first-child{box-shadow:inset 3px 0 0 var(--accent-2)}
+
+/* ===== 引语族（2026-12-01）：**竖臂断线** =====
+   谁在说话：一段贴在观测站墙上的摘录，左边挂着一条量测竖臂。形态＝**左侧 3px 6/3 断线 + 缩进**。
+   与表头、导航共用同一把分划尺——这一件的所有「分隔」都是可量测的：
+   亮 6px、断 3px，节距 9px。⛔ 不许改节距；⛔ 不许发光；⛔ 不用引号。 */
+.lede.quote,[data-style="quote"] blockquote{position:relative;padding-left:22px;text-indent:0}
+.lede.quote::before,[data-style="quote"] blockquote::before{content:"";position:absolute;
+  left:0;top:0;bottom:0;width:3px;
+  background:repeating-linear-gradient(0deg,var(--accent-2) 0 6px,transparent 6px 9px)}

@@ -99,11 +99,13 @@
   --bar-rim:transparent;
   --bar-rim-bottom:transparent;
   --bar-well:rgba(20,18,16,.10);
-  --bar-fill:var(--primary);
+  --bar-fill:repeating-linear-gradient(45deg,rgba(18,18,18,.82) 0 2px,transparent 2px 9px),var(--primary);
   --bar-fill-gloss:none;
   --bar-fill-ring:none;
-  --bar-radius:0;              /* ⛔ 番禺路不套胶囊：直角矩形是这一作的语法 */
-  --bar-border:2px solid #141414;
+  --bar-radius:0;
+  --bar-border:2px solid #1a1a1a;
+  /* 计量条（2026-12-01）：墨线剖面——45° 斜排线填充，2px 墨框，直角。
+   理由：工程剖面的斜线是「这里有实体」的表示法，粗野主义要的就是这股直白。⛔ 不加圆角与高光。 */
   --good:#4e5a3d;
   --warn:#8a6a18;
   --bad:#963826;
@@ -463,3 +465,37 @@ h4,.h4{font-size:var(--t-body-sm);margin:0 0 8px}
 .card{padding:32px 40px}
 .row,.grid{gap:32px}
 .notes-overlay{font-size:var(--t-cap)}
+
+/* ===== 导航族（2026-12-01）：**墨框格子** ==================================
+   材料：新粗野主义——2px 墨框 + 实心硬投影。形态：一节一格、格与格共用边框。
+   默认导航留白分隔；这里**不留白**：每节是 2px 墨框的格子，margin-left:-2px 让相邻两格共用一道边
+   （像排字格）。当前格反转成墨底纸字，并向右下抛一块 3px 实心硬投影——没有模糊半径，
+   阴影是「另一张纸压在下面」，不是光。这套瓦作本来就靠硬投影立层级，导航必须同语言。
+   ⛔ 投影不许加 blur；⛔ 不做圆角；⛔ 不许把格子做成等宽方框（宽度随字数，格子才像排字格）。 */
+.deck-nav{height:40px;gap:0;align-items:stretch;letter-spacing:.02em}
+.deck-nav .nv{display:flex;align-items:center;padding:0 20px;border:2px solid #17171a;
+  margin-left:-2px;background:var(--bg);color:var(--text-2)}
+.deck-nav .nv:first-child{margin-left:0}
+.deck-nav .nv.on{background:#17171a;color:var(--bg);font-weight:700;position:relative;
+  box-shadow:3px 3px 0 0 var(--accent);transform:translate(-1px,-1px)}
+.deck-nav .nv.on::after{display:none}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第二步）：**墨框格** =====
+   材料：墨线 + 硬投影。形态：**2px 墨框 + 反白表头 + 内格竖线**。
+   这一件的表格就是格子纸：外面一圈 2px 墨框，表头整条反白（墨底纸字），
+   表体每格都有竖线——不是只有横线。框用 inset 阴影画，不占布局、不挤压行高。
+   ⛔ 不用 1px 灰格线（那是默认表）；⛔ 不加圆角；⛔ 表头不许留白底（必须反白）。 */
+table.t{box-shadow:inset 0 0 0 2px #17171a}
+table.t th{background:#17171a;color:var(--bg);letter-spacing:.14em;font-weight:700;
+  border-bottom:2px solid #17171a}
+table.t td{border-bottom:1px solid color-mix(in srgb,#17171a 26%,transparent);
+  border-right:1px solid color-mix(in srgb,#17171a 20%,transparent)}
+table.t td:last-child,table.t th:last-child{border-right:0}
+table.t tbody tr:last-child td{border-bottom:0}
+table.t tbody tr:nth-child(2) td{background:transparent}
+
+/* ===== 引语族（2026-12-01）：**墨框硬投影** =====
+   谁在说话：一张钉在墙上的墨框样张。形态＝**2px 墨框 + 5px 零模糊硬投影 + 内缩两格**。
+   投影必须零模糊（这一件的投影全是硬的，和导航的 3px 硬影同族）。
+   ⛔ 投影不许带模糊半径；⛔ 不加圆角；⛔ 不加底色（白纸就是底色）。 */
+.lede.quote,[data-style="quote"] blockquote{border:2px solid #17171a;
+  box-shadow:5px 5px 0 0 rgba(23,23,26,.88);padding:20px 26px;text-indent:2em}

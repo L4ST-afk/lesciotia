@@ -73,11 +73,13 @@
   --bar-rim:rgba(255,255,255,.85);
   --bar-rim-bottom:rgba(60,45,20,.10);
   --bar-well:rgba(60,45,20,.14);
-  --bar-fill:linear-gradient(180deg,#3f6589 0%,#25476b 60%,#17314c 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.20) 0,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 55%);
-  --bar-fill-ring:inset 0 0 0 1px rgba(23,49,76,.55), 0 2px 5px rgba(60,45,20,.14);
-  --bar-radius:0;              /* 石印版块：直角，不留胶囊端头 */
-  --bar-border:1px solid rgba(23,49,76,.30);
+  --bar-fill:repeating-linear-gradient(0deg,rgba(255,255,255,.13) 0 1px,transparent 1px 3px),linear-gradient(180deg,#3f6589 0%,#25476b 60%,#17314c 100%);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.18) 0,rgba(255,255,255,.03) 34%,rgba(255,255,255,0) 60%);
+  --bar-fill-ring:inset 0 0 0 1px rgba(23,49,76,.55),3px 2px 0 -1px rgba(176,58,36,.40);
+  --bar-radius:0;
+  --bar-border:1px solid rgba(122,106,86,.45);
+  /* 计量条（2026-12-01）：套版条——条身带 3px 网目横线，右下错出一块朱红第二版（石印套色没对准）。
+   理由：石印的机理就是「版线 + 错版 + 网目」，不是投影。⛔ 错位只许 3×2px 一档，大了就成廉价漫画影。 */
   /* 预览页模板沿用的旧名，一律别名到本主题实色，不新开 hex */
   --primary-hi:#3a6389;
   --primary-lo:#182f47;
@@ -466,3 +468,37 @@ h4,.h4{font-size:var(--t-body-sm);margin:0 0 8px}
 
 /* 链接：正文语境不拿套版色当文字色，改主文字色 + 朱下划 */
 a{color:var(--text-1);text-decoration-color:var(--vermilion)}
+
+/* ===== 导航族（2026-12-01）：**报头双线 + 朱印** ===========================
+   材料：石印小报——靛/朱/藤黄三专色，1.6px 线。形态：双规报头 + 栏线 + 朱印定位。
+   报纸的导航不在「下面画条线」，而在**栏与印**：上缘 3px 双线是报头的「双规」，
+   节与节之间是 1.6px 栏线（报纸分栏的规矩线），当前节的标记是**一枚 7px 朱方块悬在栏线上方**——
+   像校对时盖在栏头的印，不是高亮。数字用 1.6px 而不是 1px：石印的线是油墨压出来的，比屏幕线重。
+   ⛔ 不用下划线；⛔ 朱印不许大于 9px（大了就成了色块）；
+   ⛔ 不许用纯黑，墨色走 --ink、线走靛。 */
+.deck-nav{height:34px;gap:0;align-items:center;letter-spacing:.18em;
+  border-top:3px double var(--primary);border-bottom:1.6px solid rgba(37,71,107,.55)}
+.deck-nav .nv{padding:0 16px;position:relative;border-left:1.6px solid rgba(37,71,107,.45);color:var(--text-2)}
+.deck-nav .nv:first-child{border-left:0;padding-left:0}
+.deck-nav .nv.on{color:var(--accent-2)}
+.deck-nav .nv.on::after{content:"";left:14px;top:-9px;right:auto;bottom:auto;width:7px;height:7px;
+  background:var(--accent-2)}
+/* ===== 表族（2026-12-01，瓦作不是标调色板·第二步）：**报纸栏表** =====
+   材料：铅字 + 报纸栏线。形态：**表头报头双规 + 栏底线 + 字距 .16em**。
+   报纸上的表不叫表，叫「栏目」：表头上方一道 3px 双线（报头的规矩），下面一道实线，
+   表体每行之间是铅字行的栏线（极细）。选中行在行首压一条 3px 墨线，像栏目里的着重线。
+   ⛔ 表头不许加底色（报纸不铺色）；⛔ 不用斑马纹；⛔ 双线不许换成单线（双规是报纸的签名）。 */
+table.t th{border-top:3px double var(--text-1);border-bottom:1px solid var(--text-1);
+  letter-spacing:.16em;font-weight:700}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--text-1) 16%,transparent)}
+table.t tbody tr:nth-child(2) td{background:transparent}
+table.t tbody tr:nth-child(2) td:first-child{box-shadow:inset 3px 0 0 var(--text-1)}
+
+/* ===== 引语族（2026-12-01）：**栏线 ＋ 右上朱印** =====
+   谁在说话：报纸上被编辑加框的一段话。形态＝**左侧栏线 + 右上角一方朱印 + 缩进**。
+   左边一道 1px 栏线（报纸的栏界），右上角压一方 14px 朱块（稿签盖的章）。
+   ⛔ 不做首字下沉（中文引语开头的「」会被放大成怪物）；⛔ 朱印不许带字或描边；⛔ 不用大引号。 */
+.lede.quote,[data-style="quote"] blockquote{position:relative;padding-left:20px;text-indent:0;
+  border-left:1px solid var(--text-1)}
+.lede.quote::after,[data-style="quote"] blockquote::after{content:"";position:absolute;
+  right:0;top:2px;width:14px;height:14px;background:var(--accent)}

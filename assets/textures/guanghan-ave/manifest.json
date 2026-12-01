@@ -1,26 +1,26 @@
 {
   "theme": "guanghan-ave",
   "source": "../themes/guanghan-ave.css",
-  "source_sha256": "62c3dfa88f935336f1d18c856c4421cae9d28c074b7b48b913af54c15787a457",
-  "generated": "2026-11-29T02:24:30",
+  "source_sha256": "ba1bbcb33970e2382226f0bd7ffce0f4da06928d355d497153cc096c89a957d3",
+  "generated": "2026-12-01T13:21:27",
   "renderer": "chrome-headless",
   "palette": [
     "#03121A",
     "#04220F",
     "#05060A",
     "#090B11",
-    "#2BB06A",
+    "#33C078",
     "#4A8AE8",
     "#5B636C",
     "#8B98A6",
-    "#A9CFF5",
     "#AEB6BE",
     "#B6C2CE",
+    "#CBD5DD",
     "#E7EAED",
-    "#E8B15C",
     "#F1F5F8",
+    "#F7D44A",
     "#FF7A8A",
-    "#FFC857"
+    "#FF9A3D"
   ],
   "files": [
     {
@@ -90,7 +90,7 @@
       "kind": "board",
       "w": 1128,
       "h": 928,
-      "sha256": "f1187ff2862e144e66cf82faf5c4544579c49ed693d08c1a0a440969f7aff30a"
+      "sha256": "2b2b76c4aa475fcb4d9d4f8a939381b80b012c6c5ab04fe572beba5695b5a4ad"
     }
   ],
   "unknown_material_like": [

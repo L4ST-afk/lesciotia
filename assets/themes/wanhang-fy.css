@@ -78,11 +78,13 @@
   --bar-rim:rgba(255,255,255,.70);
   --bar-rim-bottom:rgba(60,80,60,.10);
   --bar-well:rgba(60,80,60,.10);
-  --bar-fill:linear-gradient(180deg,#5f8769 0%,#3f6449 60%,#2c4a34 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 32%);
-  --bar-fill-ring:inset 0 0 0 1px rgba(63,100,73,.35);
-  --bar-radius:0;              /* 裁切纸边：直角 */
-  --bar-border:1px solid rgba(63,100,73,.24);
+  --bar-fill:repeating-linear-gradient(135deg,rgba(44,74,52,.52) 0 1px,transparent 1px 5px),linear-gradient(180deg,#5f8769 0%,#3f6449 60%,#2c4a34 100%);
+  --bar-fill-gloss:none;
+  --bar-fill-ring:inset 0 0 0 1px rgba(63,100,73,.35),inset 0 -3px 7px rgba(63,100,73,.22);
+  --bar-radius:1px;
+  --bar-border:1px solid rgba(63,100,73,.32);
+  /* 计量条（2026-12-01）：铅笔排线——条身是同一方向的细排线罩染（135°），底缘积一点色。
+   理由：纸绘动画的层次全靠一遍遍排线叠出来，条也一样。⛔ 不加白高光（纸不反光）。 */
   /* 预览页模板沿用的旧名，一律别名到本主题实色，不新开 hex */
   --primary-hi:var(--plane-hi);
   --primary-lo:var(--plane-lo);
@@ -453,3 +455,41 @@ h4,.h4{font-size:var(--t-body);margin:0 0 8px}
 
 /* 链接：正文语境不拿装饰色当文字色，改主文字色 + 梧桐绿下划 */
 a{color:var(--text-1);text-decoration-color:var(--plane)}
+
+/* ===== 导航族（2026-12-01）：**铅笔划线** ==================================
+   材料：纸绘动画——铅笔线 + 宣纸。形态：手绘下划线，略斜、两端不收笔。
+   默认导航的选中态是一根几何完美的横线；铅笔线从来不是——它起笔重、收笔虚、还常常歪半度。
+   所以当前节的标记是 2px 线 + rotate(-.5deg) + 左右各溢出 2–3px（画出界），
+   并在下面补 1px 淡影（铅笔压过纸留下的一道）。节间**完全不留分隔线**，只靠 26px 空隙——
+   纸上划字不用竖线分栏。
+   ⛔ 不加阴影盒、不加圆角（纸不发光）；⛔ 斜度不许超过 1°，过了就读成脏；
+   ⛔ 别用纯黑，铅笔是灰的（走 --accent）。 */
+.deck-nav{height:32px;gap:26px;align-items:center;letter-spacing:.04em}
+.deck-nav .nv{position:relative;padding:0;color:var(--text-3)}
+.deck-nav .nv.on{color:var(--text-1)}
+.deck-nav .nv.on::after{content:"";left:-2px;right:-3px;bottom:-5px;height:2px;background:var(--accent);
+  transform:rotate(-.5deg);border-radius:1px;box-shadow:0 1px 0 rgba(0,0,0,.10)}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第二步）：**铅笔重描表** =====
+   材料：纸 + 铅笔。形态：**表头同一道线描两遍（错位 1px）+ 行首短划线**。
+   手画的表头线不会一笔到底，画歪了会再压一笔——用 2px 实线 + 一道错位 1px 的淡影做出这个动作。
+   表体行线极淡，选中行不刷底，在行首画一小段铅笔横线（不是竖条）。
+   ⛔ 不许用 double 边框（那是印刷的双线，不是手画的）；⛔ 不许有网格竖线；⛔ 不用斑马纹。 */
+table.t th{border-bottom:2px solid color-mix(in srgb,var(--text-1) 62%,transparent);
+  box-shadow:0 2px 0 -1px color-mix(in srgb,var(--text-1) 22%,transparent);
+  letter-spacing:.1em}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--text-1) 12%,transparent)}
+table.t tbody tr:nth-child(2) td{background:transparent}
+table.t tbody tr:nth-child(2) td:first-child{box-shadow:none;position:relative}
+table.t tbody tr:nth-child(2) td:first-child::before{content:"";position:absolute;
+  left:2px;bottom:6px;width:14px;height:1.6px;background:color-mix(in srgb,var(--text-1) 55%,transparent);
+  transform:rotate(-3deg)}
+
+/* ===== 引语族（2026-12-01）：**铅笔划线** =====
+   谁在说话：有人用铅笔在稿子上划出了这句话。形态＝**一条略微歪的竖划线 + 整段轻微倾斜**。
+   左边那条线 2px、转 .6°，整段再转 -.4°——手画的东西不会正。
+   ⛔ 不许比 1° 更歪（读起来像排版事故）；⛔ 不用引号；⛔ 不加框不加底。 */
+.lede.quote,[data-style="quote"] blockquote{position:relative;padding-left:18px;text-indent:0;
+  transform:rotate(-.4deg)}
+.lede.quote::before,[data-style="quote"] blockquote::before{content:"";position:absolute;
+  left:0;top:3px;bottom:3px;width:2px;transform:rotate(.6deg);
+  background:color-mix(in srgb,var(--text-1) 42%,transparent)}

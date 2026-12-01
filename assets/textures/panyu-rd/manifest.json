@@ -1,8 +1,8 @@
 {
   "theme": "panyu-rd",
   "source": "../themes/panyu-rd.css",
-  "source_sha256": "3e638fd035d85ac21b467b883680796722b663b8c1e9a31fff75a99665a31dba",
-  "generated": "2026-11-25T01:50:50",
+  "source_sha256": "1d7961935d1a0f4639d33be2693ab4f955ab33a6db60f2f22df466c160c35fd3",
+  "generated": "2026-12-01T13:18:17",
   "renderer": "chrome-headless",
   "palette": [
     "#141414",
@@ -134,7 +134,7 @@
       "kind": "board",
       "w": 1128,
       "h": 1736,
-      "sha256": "d3f606eb8610af1347d7e06df4e2a4b8786cbc31c76921e6a11100b7b205dcc0"
+      "sha256": "4475490ee9854c5d5d7ee6b1ffa0640bae887f28ccb430050056e97bb2282117"
     }
   ],
   "unknown_material_like": []

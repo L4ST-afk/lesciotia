@@ -275,7 +275,9 @@ def check_rowcounts(t: dict, problems: list[str]) -> int:
 
 def check_skill_ref_list(t: dict, problems: list[str]) -> int:
     text = read('SKILL.md')
-    listed = set(re.findall(r'references/([A-Za-z0-9._-]+\.md)', text))
+    # 文件名允许中文：2026-12-01 起 references/ 里有了中文名正本（讲法与视觉判据.md），
+    # 只认 ASCII 会把它们判成「漏登记」。仍排除路径分隔符，防跨目录误配。
+    listed = set(re.findall(r'references/([A-Za-z0-9._\-\u4e00-\u9fff]+\.md)', text))
     actual = {p.name for p in (ROOT / 'references').glob('*.md')}
     for name in sorted(listed - actual):
         problems.append(f'[悬空] SKILL.md 列了 references/{name}，磁盘上没有')

@@ -1,8 +1,8 @@
 {
   "theme": "wanhang-fy",
   "source": "../themes/wanhang-fy.css",
-  "source_sha256": "03920386d7bc1c79470ab2a9207483c4ad775b85a355a33db2b8f34033fe7251",
-  "generated": "2026-11-25T02:00:24",
+  "source_sha256": "4a24afa77cc951a693e3f234ede8ad57baa5a31e03b6c647d04abdb53bcab50a",
+  "generated": "2026-12-01T13:19:54",
   "renderer": "chrome-headless",
   "palette": [
     "#22475E",
@@ -103,7 +103,7 @@
       "kind": "board",
       "w": 1128,
       "h": 1332,
-      "sha256": "eec43baeb3b9aed966040dbd1fa4cde902c1e19a164291fbfc3b1e4a264cfeba"
+      "sha256": "b2e3e9b282dc5516fe523b2b1f16c22d0c5bcbfe32d70f052816306a8bda6be6"
     }
   ],
   "unknown_material_like": []

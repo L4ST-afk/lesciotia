@@ -440,14 +440,11 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
 /* 模度阶梯：宽度按 1 : 0.618 递减并标出数值，取代原先四条无含义的随机灰条 */
 .mod-scale{display:flex;flex-direction:column;gap:5px;margin-top:2px}
 .mod-scale .ms{display:grid;grid-template-columns:1fr 26px;align-items:center;gap:6px}
-/* 模度阶梯的四条：材料 token（--concrete-deep/--steel/--lawn）只有世纪广场一系主题定义过，
-   其余主题直接读会成透明条（2026-11-24 实测：虹口/虬江三条全空）。故每条都带 var() 兜底，
-   落到每个主题都有的墨色阶；有自备模度色的主题（广兰路/龙华寺/福州路/万航渡/番禺路）由各自
-   override 后写覆盖，照旧。 */
-.mod-scale .ms i{display:block;height:11px;border-radius:1px;background:var(--concrete-deep,var(--text-3))}
-.mod-scale .ms:nth-child(2) i{background:var(--steel,var(--text-2))}
-.mod-scale .ms:nth-child(3) i{background:var(--primary,var(--text-1))}
-.mod-scale .ms:nth-child(4) i{background:var(--lawn,var(--text-3))}
+/* 计量条（2026-12-01）：这一条不再自己配四档颜色，改读主题的九件条身 token——
+   轨道、条身、覆层、内圈、圆角、外框全部来自主题，于是每个瓦作各有各的「表」。
+   理由：读数条是「表」，表盘该由瓦作的材料决定，不该由模板发一份通用色板。
+   ⛔ 本段在 marker 之前，生成器不取——真正生效的妆在「预览页专用版式」之后。
+   ⛔ 用色比例条 .spec-bar 不接这套：那一条必须保持字面颜色，套纹理就成了谎。 */
 .mod-scale .ms b{font-family:var(--font-mono);font-size:12px;font-weight:400;color:var(--text-3);text-align:right}
 /* 边角样片：同一形状三档圆角，半径一律读主题 token，⛔ 不许写死 px（2026-11-24 补）
    单行排版：四格竖排会顶出 720 高的板（实测溢出约 40px），压成一行只占 14px */
@@ -559,6 +556,43 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
    压进卡片 4px（8 个主题全中）。改 top:444px 与卡片行留 4px 净距，与 .g-glow 的 438 不冲突
    （脚注在左，光斑在右，横向不交）。 */
 .g-foot{position:absolute;left:26px;top:444px;font-family:var(--font-note);font-size:12px;color:var(--text-3);z-index:4}
+
+/* ---------- 九族陈列带（2026-12-01）----------
+   为什么要有这一条：导航、表、引语三族此前在预览页里根本没有出现位置，
+   补了也看不见——闸门数得出、眼睛验不了。这里把三族按真结构并排摆出来，整条压在 150px 内。
+   三族一律走主题自己的真实选择器（.deck-nav / table / .lede），模板只做「摆盒 + 收紧内距」，
+   ⛔ 不在这里写颜色、描边、圆角：那等于模板又发一份通用样品，主题定了形也看不见。
+   ⛔ 它不是第四块板：不设 720 高、不带编号、不进三区骨架，只是 02 与 03 之间的一条横带。
+   画布锁口径不变：宽 1080 跟 .wrap 走，<1120 时由生成脚本的 zoom 整页等比缩。
+   高度预算：标题 12 + 导航 30 + 间距 5 + 表 71 + 上下内距 14×2 ≈ 146，留 4px 余量。 */
+.fams{position:relative;width:1080px;height:150px;margin:0 auto 46px;padding:11px 20px 0;
+  overflow:hidden;border:1px solid rgba(34,34,34,.10);
+  box-shadow:0 10px 26px rgba(30,44,56,.10);
+  /* 底与字走主题自己的 --bg / --text-*：暗主题（世纪大道、广寒、音像城）若用浅底，
+     主题的亮字会白底白字——带子必须住在主题的环境里，不能自带一块白纸。 */
+  background:var(--bg);color:var(--text-1)}
+.fams-h{display:flex;align-items:baseline;gap:10px;font-family:var(--font-mono);font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.fams-h em{font-style:normal;letter-spacing:.03em;text-transform:none;color:var(--text-3)}
+.fams-nav{position:relative;margin-top:3px;padding-right:96px}
+/* 主题的 .deck-nav 是给 1920×1080 的 deck 写的绝对定位条；这里只把定位与高度重置，
+   条高、分缝、选中标记、格网、灯柱这些形态一律交给主题。 */
+.fams .deck-nav{position:relative;left:auto;right:auto;top:auto;height:auto;min-height:26px;
+  width:auto;padding:0;pointer-events:none;display:flex;align-items:center}
+.fams .deck-nav .nv{padding-top:2px;padding-bottom:2px}
+.fams-k{position:absolute;right:0;top:50%;transform:translateY(-50%);font-family:var(--font-mono);
+  font-size:10px;font-weight:400;letter-spacing:.14em;color:var(--text-3)}
+.fams-row{display:grid;grid-template-columns:1fr 264px;gap:20px;margin-top:5px;align-items:start}
+/* 表与引语走主题的真实选择器（table.t / .lede.quote）：格线、表头底、压顶线、侧线、朱印、
+   额度框都是主题的形，模板只负责把它们压进 150px。选择器带到 `.fams .fams-row` 三层，
+   特异性高于主题的 `table.t th`（0,1,2）与 `.lede.quote`（0,2,0），
+   这样主题的形态照进来、主题的行高与内距却被这里收回——两件事分开，互不打架。 */
+.fams .fams-row .fams-t{width:100%;border-collapse:collapse;font-size:11px;line-height:1.25}
+.fams .fams-row .fams-t th,.fams .fams-row .fams-t td{text-align:left;padding:2px 8px;height:17px}
+.fams .fams-row .fams-t th{font-family:var(--font-mono);font-size:10px;color:var(--text-3)}
+.fams .fams-row .fams-q{margin:0;padding-top:3px;padding-bottom:3px;font-size:11.5px;line-height:1.5}
+.fams-c{display:block;margin-top:1px;font-family:var(--font-mono);font-size:9.5px;
+  letter-spacing:.08em;color:var(--text-3)}
 
 /* ============ 主题专属材质与标记（2026-11-20 从主题 CSS 迁入）============
    这些类只服务本预览板，36 个版式与 5 套整册一个都不使用。原先住在
@@ -743,6 +777,25 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
     linear-gradient(180deg,var(--water-deep),var(--water-abyss));
   background-size:240px 34px,auto;
 }
+
+/* ============ 计量条：读瓦作的九件条身 token（2026-12-01） ============
+   生成器只取本文件 marker 之后的样式，所以这条规则必须放在这里——放前面会被整段丢掉（踩过）。
+   轨道、条身、覆层、内圈、圆角、外框全来自 var(--bar-*)，于是每个瓦作各有各的「表」
+   （制图刻度／灯箱晕／水线／水磨石／水位／剖面排线／套版／铅笔排线／檐级／量测／电平分段）。
+   ⛔ 别在这段写具体瓦作的中文名：生成器会按当前主题替换主题词，写了会被改成乱句。
+   ⛔ 用色比例条 .spec-bar 不接这套：那一条必须保持字面颜色，套纹理就成了谎。
+   ⛔ 不要再给四档写死颜色（原 apply_mod_scale 已停用）。 */
+.mod-scale .ms .tk{display:block;position:relative;height:12px;border-radius:var(--bar-radius);
+  border:var(--bar-border);overflow:hidden;
+  /* 尾迹（只属于用得上「余迹」的瓦作，写在它自己的 --bar-track 里）：轨道右端渐隐，
+     条身 i 在上面，读到 100% 的那根不会被压。模板只铺 --bar-track，⛔ 不在这里加公共渐变——
+     亮色瓦作上会读成一条脏灰带（世纪广场试过，已撤）。 */
+  background:var(--bar-track);
+  box-shadow:inset 0 2px 6px var(--bar-well),inset 0 1px 0 var(--bar-rim),inset 0 -1px 0 var(--bar-rim-bottom)}
+.mod-scale .ms .tk i{position:absolute;left:0;top:0;bottom:0;border-radius:var(--bar-radius);overflow:hidden;
+  background:var(--bar-fill);box-shadow:var(--bar-fill-ring)}
+.mod-scale .ms .tk i::after{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:var(--bar-fill-gloss);pointer-events:none}
 </style>
 <script id="lescio-metrics" type="application/json">__LESCIO_METRICS_JSON__</script>
 <script>
@@ -841,10 +894,10 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
         <div class="panel">
           <div class="sec-h">Geometry · 模度 1 : 1.618</div>
           <div class="mod-scale">
-            <div class="ms"><i style="width:100%"></i><b>100</b></div>
-            <div class="ms"><i style="width:61.8%"></i><b>62</b></div>
-            <div class="ms"><i style="width:38.2%"></i><b>38</b></div>
-            <div class="ms"><i style="width:23.6%"></i><b>24</b></div>
+            <div class="ms"><span class="tk"><i style="width:100%"></i></span><b>100</b></div>
+            <div class="ms"><span class="tk"><i style="width:61.8%"></i></span><b>62</b></div>
+            <div class="ms"><span class="tk"><i style="width:38.2%"></i></span><b>38</b></div>
+            <div class="ms"><span class="tk"><i style="width:23.6%"></i></span><b>24</b></div>
           </div>
           <div class="geo-grid">
             <i class="on"></i><i></i><i></i><i class="gl"></i><i></i><i></i>
@@ -896,6 +949,33 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
         </div>
         <div class="spec-cell"><div class="cp-progress"><span></span></div><span class="cap">PROGRESS</span></div>
       </div>
+
+    </div>
+  </section>
+
+  <!-- 九族陈列带（2026-12-01）：导航 / 表 / 引语——此前预览页里根本不出现的三族。
+       三族全部走主题的真实选择器（.deck-nav / table / .lede），模板不另发通用样品。 -->
+  <section class="fams" aria-label="九族陈列带">
+    <div class="fams-h"><span>九族陈列 · FAMILY STRIP</span><em>导航 / 表 / 引语：三族 11/11，闸门数得出，眼睛也验得过</em></div>
+    <div class="fams-nav">
+      <nav class="deck-nav">
+        <span class="nv on">序</span><span class="nv">现状</span><span class="nv">判据</span>
+        <span class="nv">做法</span><span class="nv">风险</span>
+      </nav>
+      <b class="fams-k">NAV · 导航</b>
+    </div>
+    <div class="fams-row">
+      <table class="t fams-t">
+        <thead><tr><th>族</th><th>要表态的形态</th><th>表态</th></tr></thead>
+        <tbody>
+          <tr><td>导航</td><td>条高 · 分隔节奏 · 当前节标记</td><td>11 / 11</td></tr>
+          <tr><td>表</td><td>格线 · 表头 · 行高与斑马纹</td><td>11 / 11</td></tr>
+          <tr><td>引语</td><td>引号 · 缩进 · 字号差</td><td>11 / 11</td></tr>
+        </tbody>
+      </table>
+      <p class="fams-q lede quote">「瓦作不是调色板，是工艺。」
+        <span class="fams-c">QUOTE · 引语 —— 来雪亭 · 主题卷</span>
+      </p>
     </div>
   </section>
 
@@ -969,5 +1049,25 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
   </section>
 
 </div>
+<script>
+/* 画布锁（2026-12-01）：预览板是固定 1080×720 的「版面」，窗口窄于 1120 时
+   整页等比缩小，不再出现横向滚动条。⛔ 板内一个 px 都不改——缩放只加在
+   documentElement 上，宽屏（≥1120）恒等于 1，出图与切片读数不受影响。
+   为什么不用媒体查询改宽度：板内大量绝对定位与 1080 基准，压窄会互相压字；
+   等比缩放是唯一不动版面的解法。 */
+(function () {
+  var W = 1080, PAD = 40;
+  function fit() {
+    var avail = Math.max(320, window.innerWidth) - PAD;
+    var z = Math.min(1, avail / W);
+    /* 允许两位小数，避免 1440→1417 这类窗口被误判成 1.00 却仍差几像素 */
+    z = Math.max(0.5, Math.round(z * 100) / 100);
+    document.documentElement.style.zoom = (z === 1 ? '' : z);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+})();
+</script>
 </body>
 </html>

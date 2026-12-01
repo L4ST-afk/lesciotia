@@ -55,6 +55,11 @@ All nine names point at real places in Shanghai — a road, a plaza, a river, a 
 <td><img src="docs/themes/wanhang-fy.png" width="290"><br><b>万航渡</b> Wanhang Ferry<br>Animation paper, plane-tree green, ink wash, riverbank</td>
 <td><img src="docs/themes/longhua-si.png" width="290"><br><b>龙华寺</b> Longhua Si<br>Incense ash, pagoda eaves, white walls; gilt only in lines</td>
 </tr>
+<tr>
+<td><img src="docs/themes/guanghan-ave.png" width="290"><br><b>广寒大道</b> Guanghan Ave<br>Copper-plate ink film, airless hard edges, 1px prism</td>
+<td><img src="docs/themes/yinxiang-cheng.png" width="290"><br><b>音像城</b> Audio &amp; Video Ctr<br>Deep-sea ground, tungsten amber, phosphor type, scanlines</td>
+<td></td>
+</tr>
 </table>
 
 **Where the inspiration comes from** (the hex values are tuned to the image, not sampled from photographs; read them as leads, not as swatches):
@@ -67,7 +72,9 @@ All nine names point at real places in Shanghai — a road, a plaza, a river, a 
 - **Panyu Rd**: the arch outlines, fluted shafts and terrazzo grain of Sun Ke's villa at 60 Panyu Rd (1931, Hudec); typography runs the other way, neo-brutalist: 3px ink-black frames, 4px solid hard shadows.
 - **Fuzhou Rd**: formerly Fourth Avenue, the newspaper and bookshop street — newsprint ground, process indigo as primary, process vermilion for marks, a small gamboge plate; motifs are the 45° halftone, misregistration, column rules and the double rule of a masthead. Gradients must have a printing reason (screen transition, ink and paper ageing).
 - **Wanhang Ferry**: Wanhangdu Rd runs 4,830 m and has been renamed repeatedly since 1864 (Jessfield Road then); add the hand-made air of the animation studio at 618 — animation paper, plane-tree green, river-blue hairlines, ink wash, revetment and tracing-paper fibre; headings in Ximai.
+- **Guanghan Ave**: the Moon-side sister of Guanglan Rd — with no air there are no soft gradients, so light and shade meet at a single line: black ground, copper-plate lunar craters, equi-distant réseau grid, three silver greys used only on 1px lines; Earth blue, visor gold, cloud-top blue and new-growth green (≤2%) sit in the palette. No lunar photographs, no metal-foil fills.
 - **Longhua Si**: Longhua Pagoda, 977 CE, octagonal seven-storey brick-and-timber — incense-ash ground, white walls, sandalwood-red primary, pagoda-shadow blue; gilt only for lines and small plaques, spring peach only as fallen petals, never as large colour fields.
+- **Audio & Video Ctr**: not a road but a floor — the hi-fi and video department of a 1980s–90s department store, the screen hall: deep-sea ground, tungsten-amber primary, three-layer phosphor type, 1px/3px scanlines, caustics creeping up from the lower edge, a 1px prism edge; headings in ShanWeiZhouHei, body in RenOuFangSong. It never draws a CRT, a speaker or a remote, and never makes rainbow fills or rainbow type.
 
 The nine slices crop only the board head, the palette and the material swatches; the type-licensing notice is not cropped (that is not a style, it is a disclaimer).
 

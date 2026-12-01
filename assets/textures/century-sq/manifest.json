@@ -1,8 +1,8 @@
 {
   "theme": "century-sq",
   "source": "../themes/century-sq.css",
-  "source_sha256": "b96168a1dc038ff5ee63574e8e38cdacecf4ae2979519f2173cbfabe1f1d8c13",
-  "generated": "2026-11-25T01:46:36",
+  "source_sha256": "e07bf3193c7034a3d2f2c505132ceccc3b27c5a70eba69fa9bdca81f32d8681f",
+  "generated": "2026-12-01T13:12:46",
   "renderer": "chrome-headless",
   "palette": [
     "#0090CD",
@@ -77,7 +77,7 @@
       "kind": "board",
       "w": 1128,
       "h": 928,
-      "sha256": "1fdd924befd1e16845609017db63c12dcc543e6f1c5722a69fb69c5d94b8c3fe"
+      "sha256": "5154e7d0e32f4a49b1b985897af2544132eaabc702ed4041ddb87d5e2bd970e0"
     }
   ],
   "unknown_material_like": []

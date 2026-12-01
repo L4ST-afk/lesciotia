@@ -1,8 +1,8 @@
 {
   "theme": "qiu-r",
   "source": "../themes/qiu-r.css",
-  "source_sha256": "73468676e3a9aed0e8e4a5e6c33e3e1588833a5b258a49f8e956a6a9ce625adb",
-  "generated": "2026-11-25T01:58:45",
+  "source_sha256": "8e2d1e6ccda8a82a08dd990ba0240040a17ca3cad46e6424e63fc5517b130f43",
+  "generated": "2026-12-01T13:16:32",
   "renderer": "chrome-headless",
   "palette": [
     "#1B3A41",
@@ -107,7 +107,7 @@
       "kind": "board",
       "w": 1128,
       "h": 1332,
-      "sha256": "70c79e87159ec99d4f3ce5e40f91b5cc43929f7870b9987523055d4d005185f6"
+      "sha256": "ba14125a82252e6282757ba45f47e4378ab51532cece72c4d2893e2d846bae1f"
     }
   ],
   "unknown_material_like": []

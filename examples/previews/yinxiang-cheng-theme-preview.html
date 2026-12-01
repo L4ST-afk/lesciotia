@@ -116,16 +116,37 @@
   /* 棱镜 1px：只做边与顶线 */
   --prism:linear-gradient(90deg,#ff6f91 0%,#ffb968 18%,#f4ef8f 34%,#7fe4bd 52%,#6cc8ff 70%,#a98bff 100%);
 
+  /* ===== 磁带层（2026-12-01 增补）=====
+     来源不是某个作品，是这五件事本身的物理故障：磁迹对不上头 → 一条横的噪带；
+     色度带宽比亮度窄 → 颜色溢出轮廓；两场隔 1/50 秒录 → 横向拉出梳齿；
+     氧化物掉粉 → 白点；没信号 → 彩条与灰阶。⛔ 不贴任何截图、不写任何品牌名。 */
+  --tracking:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(214,238,255,.16) 2px 3px,rgba(0,0,0,0) 3px 7px,rgba(255,255,255,.34) 7px 8px,rgba(0,0,0,0) 8px 15px);
+  --chroma:-1.2px 0 rgba(87,200,255,.55),1.2px 0 rgba(255,111,145,.45);
+  --interlace:repeating-linear-gradient(180deg,rgba(255,255,255,.10) 0 1px,rgba(0,0,0,0) 1px 2px);
+  --dropouts:radial-gradient(circle at 12% 30%,rgba(255,255,255,.55) 0 .8px,rgba(0,0,0,0) 1.6px),
+             radial-gradient(circle at 68% 22%,rgba(255,255,255,.40) 0 .7px,rgba(0,0,0,0) 1.4px),
+             radial-gradient(circle at 42% 78%,rgba(255,255,255,.34) 0 .6px,rgba(0,0,0,0) 1.2px);
+  /* 无信号时的彩条：本作的四色 + 黑，末段接一截灰阶 */
+  --bars:linear-gradient(90deg,#e7f3ff 0 16.6%,#e08a34 16.6% 33.3%,#57c8ff 33.3% 50%,#a678f0 50% 66.6%,#3bff8e 66.6% 83.3%,#05080e 83.3% 100%);
+  /* 盒面那张手写贴纸：米黄纸 + 横格线 + 琥珀压边 */
+  --label-paper:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 9px,rgba(96,74,44,.22) 9px 10px),
+                linear-gradient(180deg,#f2e3c4,#e3cda6);
+
   /* 比例条：黑玻璃槽 + 磷光凝胶条（与 GUI 的进度胶囊同源） */
-  --bar-track:linear-gradient(180deg,rgba(190,225,255,.20) 0%,rgba(190,225,255,.07) 44%,rgba(0,0,0,.45) 100%);
+  /* 轨道三层（自上而下）：尾迹渐隐 → ghost 刻度 → 暗玻璃底。尾迹只压刻度，不压条身，
+     所以量到 100 的那根红尾仍是全亮（参照分段电平表：满格的行走到底都不褪）。 */
+  --bar-track:linear-gradient(90deg,rgba(3,8,14,0) 54%,rgba(3,8,14,.42) 76%,rgba(3,8,14,.72) 100%),repeating-linear-gradient(90deg,rgba(190,225,255,.18) 0 7px,rgba(0,0,0,0) 7px 11px),linear-gradient(180deg,rgba(190,225,255,.10) 0%,rgba(190,225,255,.03) 50%,rgba(0,0,0,.50) 100%);
   --bar-rim:rgba(255,255,255,.42);
   --bar-rim-bottom:rgba(255,255,255,.18);
   --bar-well:rgba(0,0,0,.62);
-  --bar-fill:linear-gradient(180deg,rgba(255,232,196,.96) 0%,rgba(240,176,104,.94) 16%,rgba(224,138,52,.92) 52%,rgba(168,88,20,.95) 84%,rgba(96,48,8,.97) 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.92) 0,rgba(255,255,255,.72) 6px,rgba(255,255,255,.20) 7px 12px,rgba(255,255,255,.03) 13px 30%,rgba(255,255,255,0) 58%,rgba(255,255,255,.09) 100%);
-  --bar-fill-ring:inset 0 1px 0 rgba(255,255,255,.84),inset 0 -1px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(240,180,100,.22),0 0 0 1px rgba(224,138,52,.38),0 4px 12px rgba(0,0,0,.55);
-  --bar-radius:999px;
-  --bar-border:none;
+  --bar-fill:repeating-linear-gradient(90deg,rgba(6,10,16,.90) 0 1px,rgba(6,10,16,0) 1px 8px),linear-gradient(90deg,#57C8FF 0%,#57C8FF 34%,#E08A34 58%,#E08A34 84%,#FF6F91 100%);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.10) 0,rgba(255,255,255,.02) 40%,rgba(0,0,0,.06) 100%);
+  --bar-fill-ring:inset 0 0 0 1px rgba(87,200,255,.22),0 0 14px rgba(224,138,52,.18);
+  --bar-radius:3px;
+  --bar-border:1px solid rgba(190,225,255,.14);
+  /* 计量条（2026-12-01）：电平表——条身切成 7px 段（1px 缝），颜色按自身长度由磷光青走到钨丝琥珀、
+   末端进磁头红；轨道是未点亮的 ghost 刻度。参照收录机 VU 表的分段读数（10 段、绿→黄→红三区）。
+   理由：电平与进度都是「读到哪儿」，分段比连续条更像表。⛔ 不做整页滤镜、⛔ 不把红段铺到 60% 以下。 */
 
   /* 三色分工（2026-12-01 主次调换）：琥珀是钨丝（主）、青是磷光（次）、紫是棱镜（提示）。
      主色为什么从青换成琥珀：青是「屏自己发的光」，琥珀是「屋里的灯」——主色要管的
@@ -134,11 +155,20 @@
      磷光青 L*76.4 只差 1.9 级，两枚一起当品牌色，灰阶体检直接判「分不开」；
      换成深深浅浅的 65 / 76，ΔL* 11.2，转灰、黑白打印、色弱场景都还分得开。
      ⛔ 琥珀与青都不许做正文色（正文只有 --text-1/2/3）；紫只做提示小牌。 */
+  /* 第四色（2026-12-01 新增）：荧光绿。
+     来由：机架上的 REC 灯和示波器的 P1 荧光粉就是这种绿——145°、L*89.1、C0.769，
+     亮到压深底 15.3:1，是整套色里唯一「会烧眼」的色。它指认的不是状态，是**磁带在转**：
+     录制中 / 信号锁定 / 写入完成。琥珀是屋里的灯，青是屏发的光，绿是机器自己的呼吸。
+     与广寒大道的对位：广寒的新生绿 #2bb06a 是 L*63.8 的暗绿，只许指认真实的植物；
+     这里的荧光绿是电子的假绿，越高越假——一个「活的长出来」，一个「假的在转」。
+     ⛔ 不铺大面积（≤6%，只做点、1px 线、指示灯与小牌）；⛔ 不做正文色；⛔ 不与青同框做渐变。 */
   --accent:#e08a34;             /* 钨丝琥珀：压 #04070c 7.6:1，主按钮、比例条、1px 主边 */
   --accent-2:#57c8ff;           /* 磷光青：压 #04070c 10.7:1，次级标签、链接、字光的色源 */
+  --accent-3:#3bff8e;           /* 荧光绿：压 #04070c 15.3:1，REC 灯、信号锁定、写入完成 */
   --accent-ink:#1b1206;         /* 琥珀底上的字：近黑焦褐，压 #e08a34 6.9:1 */
   --accent-edge:rgba(255,236,214,.34);
-  --good:#6fe8d2;               /* 水光青绿：只做「已连通」状态 */
+  --good:#3bff8e;               /* 「已连通／在运转」与荧光绿同色：本厅的 good 就是机器还活着 */
+  --seafoam:#6fe8d2;            /* 水光青绿：降为材质色，只做焦散、水光、玻璃内壁，不做状态 */
   --warn:#a678f0;               /* 棱镜紫：提示小牌、玻璃倒角（原为钨丝琥珀） */
   --bad:#ff6f91;                /* 磁头红：录制指示灯、错误标记 */
   --grad:linear-gradient(in oklch 90deg,#e08a34 0%,#f0b46a 26%,#57c8ff 64%,#a678f0 100%);
@@ -274,7 +304,7 @@ h2.title,.h2{font-weight:700;line-height:1.08;text-shadow:var(--phosphor-sm)}
 .pill-accent::after{background:conic-gradient(from 200deg,#ffd9a8,#e08a34 30%,#ffcf96 58%,#b4621a 82%,#ffd9a8)}
 .pill{color:var(--text-1);background:linear-gradient(180deg,rgba(255,255,255,.12) 0 12px,rgba(16,26,38,.92) 13px,rgba(5,9,15,.96) 100%);border:1px solid rgba(200,238,255,.10);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 20px rgba(90,170,255,.14)}
 .pill-accent{color:var(--accent-ink);background:linear-gradient(180deg,#fff4e2 0,#fff4e2 10px,#f4c182 13px,#e08a34 46%,#b4621a 78%,#7d3c0c 100%);border:1px solid rgba(255,206,150,.55)}
-.pill-good{color:#032018;background:linear-gradient(180deg,#eafff8 0,#eafff8 10px,#a8f4e2 13px,#6fe8d2 50%,#2fae97 100%);border:1px solid rgba(111,232,210,.42)}
+.pill-good{color:#032018;background:linear-gradient(180deg,#eafff4 0,#eafff4 10px,#b6ffd4 13px,#3bff8e 50%,#18c268 100%);border:1px solid rgba(59,255,142,.42)}
 
 .divider{background:linear-gradient(100deg,rgba(120,190,235,.55),rgba(200,238,255,.80) 46%,rgba(120,190,235,.55));opacity:.6}
 .divider-accent{background:linear-gradient(90deg,rgba(224,138,52,.78),rgba(87,200,255,.50) 58%,rgba(166,120,240,.45))}
@@ -286,8 +316,12 @@ h2.title,.h2{font-weight:700;line-height:1.08;text-shadow:var(--phosphor-sm)}
 .quiz-reveal{border-top:3px solid var(--accent);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(4,8,13,.90))}
 .notes-overlay{background:rgba(3,6,10,.92);color:var(--text-1)}
 
-/* 小构件：分类标签 / 锚点 / 进度 / 次按钮。分类标记走次色磷光青，提示小牌走棱镜紫，⛔ 都不铺成块面 */
-.tag-chip{background:var(--accent-2);color:#04121d;box-shadow:0 3px 10px rgba(87,200,255,.22)}
+/* 小构件：分类标签 / 锚点 / 进度 / 次按钮。
+   分类标签＝盒面贴纸（2026-12-01 起不再用胶囊）：米黄横格纸 + 左琥珀压边 + 略歪。
+   提示小牌仍走棱镜紫，⛔ 两者都不铺成块面 */
+.tag-chip{background-color:#e3cda6;background-image:var(--label-paper);color:#3a2a12;
+  border-radius:2px;box-shadow:inset 4px 0 0 0 var(--accent),inset 0 0 0 1px rgba(96,74,44,.28),0 3px 8px rgba(0,0,0,.45);
+  transform:rotate(-.6deg)}
 .cp-alert{background:var(--warn);box-shadow:0 3px 10px rgba(166,120,240,.26)}
 .cp-anchor{color:var(--accent);border-bottom:1px solid rgba(110,196,255,.45)}
 .cp-progress{background:rgba(255,255,255,.10)}
@@ -298,6 +332,35 @@ h2.title,.h2{font-weight:700;line-height:1.08;text-shadow:var(--phosphor-sm)}
   letter-spacing:.10em;color:var(--text-2)}
 .tag-rec::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad);
   box-shadow:0 0 0 3px rgba(255,111,145,.18),0 0 10px rgba(255,111,145,.45)}
+
+/* 磁带层组件（2026-12-01） ----------------------------------------------
+   ① 盒面贴纸：分类标签不再是胶囊，而是贴在带盒上的那张纸——横格、左压琥珀边、
+      略微写歪（-.7deg）。倾斜是手写贴纸的常态，故意不摆正。
+   ② OSD 读数：录像机自己叠在画面上的那层字——PLAY 三角、REC 圆点、磁带计数器。
+      一律等宽、字距放开、带一层薄光；数字用 tabular-nums，跳动时不抖位。
+   ③ ⛔ 三者都只做「叠在画面上的一层」，不参与栅格；别把它们排进正文流。 */
+.label-tape{
+  position:relative;display:inline-block;padding:4px 14px 5px 15px;
+  background-color:#e3cda6;background-image:var(--label-paper);
+  color:#3a2a12;border-radius:2px;
+  box-shadow:inset 4px 0 0 0 var(--accent),inset 0 0 0 1px rgba(96,74,44,.28),0 3px 8px rgba(0,0,0,.5);
+  transform:rotate(-.7deg);
+}
+.osd{font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-1);text-shadow:0 0 6px rgba(190,225,255,.45)}
+.osd-play{display:inline-flex;align-items:center;gap:8px;color:var(--text-1)}
+.osd-play::before{content:"";width:0;height:0;border-left:7px solid currentColor;
+  border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.osd-tc{color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.10em;
+  text-shadow:0 0 8px rgba(224,138,52,.45)}
+/* 磁带盒卡：上面一截是封面（16:10），下面一截是贴纸。⛔ 不画带轮、不画盒体透视 */
+.card-tape{position:relative;overflow:hidden;background:linear-gradient(180deg,#0a1119,#05090f);
+  border:1px solid rgba(150,200,235,.22);border-radius:10px}
+.card-tape .cover{position:relative;aspect-ratio:16/10;background:#05080e;border-bottom:1px solid rgba(150,200,235,.18)}
+.card-tape .cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--scanlines),var(--interlace);opacity:.7}
+.card-tape .spine{display:flex;align-items:center;gap:8px;padding:7px 10px 8px;
+  background-color:#e3cda6;background-image:var(--label-paper);color:#3a2a12;font-size:12px}
 
 /* 三列卡：底边 3px 实心 accent 在暗底会变成荧光下划线；收成 1px 硬边 + 黑玻璃身 */
 .cols3 .c3{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(200,238,255,.14) 0 1px,rgba(200,238,255,.06) 2px,rgba(14,26,38,.60) 38%,rgba(6,12,20,.76) 100%);border:1px solid rgba(200,238,255,.24);border-left:1px solid rgba(110,196,255,.28);border-bottom:1px solid rgba(200,238,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.50),inset 0 -10px 24px rgba(90,170,255,.06),0 22px 48px rgba(0,0,0,.48)}
@@ -352,6 +415,65 @@ h2.title,.h2{font-weight:700;line-height:1.08;text-shadow:var(--phosphor-sm)}
     repeating-linear-gradient(38deg,rgba(200,238,255,.20) 0 1px,rgba(0,0,0,0) 1px 6px),
     repeating-linear-gradient(-38deg,rgba(200,238,255,.14) 0 1px,rgba(0,0,0,0) 1px 6px),
     radial-gradient(70% 70% at 40% 34%,rgba(140,200,255,.10),rgba(0,0,0,0) 70%)}
+/* 彩条：无信号画面。只作「没有内容」的占位，⛔ 不当背景铺满整页 */
+.yx-bars{background-color:#05080e;
+  background-image:linear-gradient(180deg,rgba(0,0,0,0) 0 70%,rgba(255,255,255,.10) 70% 74%,rgba(255,255,255,.22) 74% 78%,rgba(150,170,190,.18) 78% 82%,rgba(0,0,0,.55) 82% 100%),var(--bars)}
+/* 磁迹带：一条横的撕边噪带，位置压在中段——这是「带头没对准」的样子 */
+/* 磁迹带：一条横的撕边噪带（带头没对准的样子）——上面一道青溢出、下面一道红溢出，
+   中间是密的白噪线；只作「这一盘录坏了」的指认，⛔ 不当整页滤镜铺。 */
+.yx-tracking{background-color:#080b11;
+  background-image:
+    linear-gradient(180deg,rgba(0,0,0,0) 22%,rgba(87,200,255,.40) 30%,rgba(255,255,255,.12) 38%,
+      rgba(0,0,0,0) 44%,rgba(255,111,145,.32) 48%,rgba(0,0,0,0) 56%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.44) 0 1px,rgba(0,0,0,0) 1px 3px);
+  background-size:auto,100% 30%;background-position:0 0,0 38%;background-repeat:repeat,no-repeat;
+  box-shadow:inset 0 0 0 1px rgba(200,238,255,.10)}
+/* 盒面贴纸：米黄横格纸 + 左琥珀压边 + 右边撕口 */
+.yx-label{background-color:#e3cda6;background-image:var(--label-paper);
+  box-shadow:inset 4px 0 0 0 #e08a34,inset 0 0 0 1px rgba(96,74,44,.30),inset -10px 0 14px -8px rgba(60,40,16,.55)}
+
+/* ===== 导航族（2026-12-01）：**OSD 菜单条** ================================
+   材料：深海荧屏 + 磷光 + 扫描线 + 棱镜。形态：通道灯 + 光标柱 + 扫描底纹。
+   机器上的导航不长这样一行小字：它是 OSD 叠字——等宽字体、字距 .22em、
+   底下一层 3px 周期的扫描线。每一节前有一颗**通道灯**（4px 暗青方点，未选中的通道没信号）；
+   当前节的灯**立起来变成 12px 高的光标柱并发出荧光绿辉光**（#3bff8e，本作新增的荧光绿），
+   字本身也带一层 10px 绿晕，像录到的信号被锁定。这是本厅独有的：导航不是「选了哪一页」，
+   是「哪一路信号在走」。
+   ⛔ 不做下划线（OSD 靠块不靠线）；⛔ 荧光绿只许出现在灯与那行字上（不许整条铺）；
+   ⛔ 辉光不许超过 12px，否则整条读成糊。 */
+.deck-nav{height:34px;gap:0;align-items:center;letter-spacing:.22em;font-family:var(--font-mono);
+  background:repeating-linear-gradient(0deg,rgba(87,200,255,.05) 0 1px,transparent 1px 3px),
+             linear-gradient(90deg,rgba(4,7,12,.72),rgba(4,7,12,.30))}
+.deck-nav .nv{padding:0 14px 0 18px;position:relative;color:var(--text-3)}
+.deck-nav .nv::before{content:"";position:absolute;left:0;top:50%;width:4px;height:4px;margin-top:-2px;
+  background:rgba(87,200,255,.30)}
+.deck-nav .nv.on{color:var(--accent-3);text-shadow:0 0 10px rgba(59,255,142,.45)}
+.deck-nav .nv.on::before{width:4px;height:12px;margin-top:-6px;background:var(--accent-3);
+  box-shadow:0 0 8px rgba(59,255,142,.75)}
+.deck-nav .nv.on::after{display:none}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第二步）：**通道表头** =====
+   材料：荧屏 OSD + 磷光青 + 扫描线。形态：**表头等宽大距 + 磷光底线 + 选中行扫描纹**。
+   机器上的表不叫表，叫**通道清单**：表头是 OSD 小字（等宽、字距 .2em、磷光青），
+   下沿一道 2px 磷光底线当信号基准；表体格线极淡。选中行不刷底，铺一层 3px 周期的扫描线，
+   行首立一条 4px 荧光绿——和导航的通道灯同源（信号在这一路走）。
+   ⛔ 表头不许用 --accent-3 荧光绿（那是状态色，只在灯与选中行首）；⛔ 格线不许过 1px；
+   ⛔ 扫描纹透明度不许高过 .06（会糊成灰底）。 */
+table.t th{font-family:var(--font-mono);letter-spacing:.2em;font-weight:400;
+  border-bottom:2px solid color-mix(in srgb,var(--accent-2) 38%,transparent);padding-bottom:10px}
+table.t td{border-bottom:1px solid rgba(87,200,255,.10)}
+table.t tbody tr:nth-child(2) td{background:repeating-linear-gradient(0deg,rgba(87,200,255,.055) 0 1px,transparent 1px 3px)}
+table.t tbody tr:nth-child(2) td:first-child{box-shadow:inset 4px 0 0 var(--accent-3)}
+
+/* ===== 引语族（2026-12-01）：**屏幕光标** =====
+   谁在说话：一台正在录的机器打出的字幕。形态＝**前置 ▮ 荧光绿光标块 + 等宽 + 出处时间戳**。
+   引语前面不是引号，是一个**正在闪的光标块**（8×12px，荧光绿，带 10px 绿晕）——
+   与导航的通道灯、表行的行首条合起来，这一件的绿永远只标记「此刻在写的那一处」。
+   ⛔ 光标块不许超过 8×12px；⛔ 不许改成整行荧光绿字；⛔ 绿晕不许超过 12px。 */
+.lede.quote,[data-style="quote"] blockquote{position:relative;padding-left:26px;text-indent:0;
+  font-family:var(--font-mono);letter-spacing:.02em}
+.lede.quote::before,[data-style="quote"] blockquote::before{content:"";position:absolute;
+  left:0;top:.32em;width:8px;height:12px;background:var(--accent-3);
+  box-shadow:0 0 10px rgba(59,255,142,.6)}
 
 /* ===================== 预览页专用版式（不属于主题） ===================== */
 *{box-sizing:border-box}
@@ -457,14 +579,11 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
 /* 模度阶梯：宽度按 1 : 0.618 递减并标出数值，取代原先四条无含义的随机灰条 */
 .mod-scale{display:flex;flex-direction:column;gap:5px;margin-top:2px}
 .mod-scale .ms{display:grid;grid-template-columns:1fr 26px;align-items:center;gap:6px}
-/* 模度阶梯的四条：材料 token（--concrete-deep/--steel/--lawn）只有音像城一系主题定义过，
-   其余主题直接读会成透明条（2026-11-24 实测：虹口/虬江三条全空）。故每条都带 var() 兜底，
-   落到每个主题都有的墨色阶；有自备模度色的主题（广兰路/龙华寺/福州路/万航渡/番禺路）由各自
-   override 后写覆盖，照旧。 */
-.mod-scale .ms i{display:block;height:11px;border-radius:1px;background:var(--concrete-deep,var(--text-3))}
-.mod-scale .ms:nth-child(2) i{background:var(--steel,var(--text-2))}
-.mod-scale .ms:nth-child(3) i{background:var(--primary,var(--text-1))}
-.mod-scale .ms:nth-child(4) i{background:var(--lawn,var(--text-3))}
+/* 计量条（2026-12-01）：这一条不再自己配四档颜色，改读主题的九件条身 token——
+   轨道、条身、覆层、内圈、圆角、外框全部来自主题，于是每个瓦作各有各的「表」。
+   理由：读数条是「表」，表盘该由瓦作的材料决定，不该由模板发一份通用色板。
+   ⛔ 本段在 marker 之前，生成器不取——真正生效的妆在「预览页专用版式」之后。
+   ⛔ 用色比例条 .spec-bar 不接这套：那一条必须保持字面颜色，套纹理就成了谎。 */
 .mod-scale .ms b{font-family:var(--font-mono);font-size:12px;font-weight:400;color:var(--text-3);text-align:right}
 /* 边角样片：同一形状三档圆角，半径一律读主题 token，⛔ 不许写死 px（2026-11-24 补）
    单行排版：四格竖排会顶出 720 高的板（实测溢出约 40px），压成一行只占 14px */
@@ -576,6 +695,43 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
    压进卡片 4px（8 个主题全中）。改 top:444px 与卡片行留 4px 净距，与 .g-glow 的 438 不冲突
    （脚注在左，光斑在右，横向不交）。 */
 .g-foot{position:absolute;left:26px;top:444px;font-family:var(--font-note);font-size:12px;color:var(--text-3);z-index:4}
+
+/* ---------- 九族陈列带（2026-12-01）----------
+   为什么要有这一条：导航、表、引语三族此前在预览页里根本没有出现位置，
+   补了也看不见——闸门数得出、眼睛验不了。这里把三族按真结构并排摆出来，整条压在 150px 内。
+   三族一律走主题自己的真实选择器（.deck-nav / table / .lede），模板只做「摆盒 + 收紧内距」，
+   ⛔ 不在这里写颜色、描边、圆角：那等于模板又发一份通用样品，主题定了形也看不见。
+   ⛔ 它不是第四块板：不设 720 高、不带编号、不进三区骨架，只是 02 与 03 之间的一条横带。
+   画布锁口径不变：宽 1080 跟 .wrap 走，<1120 时由生成脚本的 zoom 整页等比缩。
+   高度预算：标题 12 + 导航 30 + 间距 5 + 表 71 + 上下内距 14×2 ≈ 146，留 4px 余量。 */
+.fams{position:relative;width:1080px;height:150px;margin:0 auto 46px;padding:11px 20px 0;
+  overflow:hidden;border:1px solid rgba(34,34,34,.10);
+  box-shadow:0 10px 26px rgba(30,44,56,.10);
+  /* 底与字走主题自己的 --bg / --text-*：暗主题（世纪大道、广寒、音像城）若用浅底，
+     主题的亮字会白底白字——带子必须住在主题的环境里，不能自带一块白纸。 */
+  background:var(--bg);color:var(--text-1)}
+.fams-h{display:flex;align-items:baseline;gap:10px;font-family:var(--font-mono);font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.fams-h em{font-style:normal;letter-spacing:.03em;text-transform:none;color:var(--text-3)}
+.fams-nav{position:relative;margin-top:3px;padding-right:96px}
+/* 主题的 .deck-nav 是给 1920×1080 的 deck 写的绝对定位条；这里只把定位与高度重置，
+   条高、分缝、选中标记、格网、灯柱这些形态一律交给主题。 */
+.fams .deck-nav{position:relative;left:auto;right:auto;top:auto;height:auto;min-height:26px;
+  width:auto;padding:0;pointer-events:none;display:flex;align-items:center}
+.fams .deck-nav .nv{padding-top:2px;padding-bottom:2px}
+.fams-k{position:absolute;right:0;top:50%;transform:translateY(-50%);font-family:var(--font-mono);
+  font-size:10px;font-weight:400;letter-spacing:.14em;color:var(--text-3)}
+.fams-row{display:grid;grid-template-columns:1fr 264px;gap:20px;margin-top:5px;align-items:start}
+/* 表与引语走主题的真实选择器（table.t / .lede.quote）：格线、表头底、压顶线、侧线、朱印、
+   额度框都是主题的形，模板只负责把它们压进 150px。选择器带到 `.fams .fams-row` 三层，
+   特异性高于主题的 `table.t th`（0,1,2）与 `.lede.quote`（0,2,0），
+   这样主题的形态照进来、主题的行高与内距却被这里收回——两件事分开，互不打架。 */
+.fams .fams-row .fams-t{width:100%;border-collapse:collapse;font-size:11px;line-height:1.25}
+.fams .fams-row .fams-t th,.fams .fams-row .fams-t td{text-align:left;padding:2px 8px;height:17px}
+.fams .fams-row .fams-t th{font-family:var(--font-mono);font-size:10px;color:var(--text-3)}
+.fams .fams-row .fams-q{margin:0;padding-top:3px;padding-bottom:3px;font-size:11.5px;line-height:1.5}
+.fams-c{display:block;margin-top:1px;font-family:var(--font-mono);font-size:9.5px;
+  letter-spacing:.08em;color:var(--text-3)}
 
 /* ============ 主题专属材质与标记（2026-11-20 从主题 CSS 迁入）============
    这些类只服务本预览板，36 个版式与 5 套整册一个都不使用。原先住在
@@ -761,9 +917,27 @@ body{margin:0;padding:30px 0 54px;background:#e9eef3;color:var(--text-1);font-fa
   background-size:240px 34px,auto;
 }
 
+/* ============ 计量条：读瓦作的九件条身 token（2026-12-01） ============
+   生成器只取本文件 marker 之后的样式，所以这条规则必须放在这里——放前面会被整段丢掉（踩过）。
+   轨道、条身、覆层、内圈、圆角、外框全来自 var(--bar-*)，于是每个瓦作各有各的「表」
+   （制图刻度／灯箱晕／水线／水磨石／水位／剖面排线／套版／铅笔排线／檐级／量测／电平分段）。
+   ⛔ 别在这段写具体瓦作的中文名：生成器会按当前主题替换主题词，写了会被改成乱句。
+   ⛔ 用色比例条 .spec-bar 不接这套：那一条必须保持字面颜色，套纹理就成了谎。
+   ⛔ 不要再给四档写死颜色（原 apply_mod_scale 已停用）。 */
+.mod-scale .ms .tk{display:block;position:relative;height:12px;border-radius:var(--bar-radius);
+  border:var(--bar-border);overflow:hidden;
+  /* 尾迹（只属于用得上「余迹」的瓦作，写在它自己的 --bar-track 里）：轨道右端渐隐，
+     条身 i 在上面，读到 100% 的那根不会被压。模板只铺 --bar-track，⛔ 不在这里加公共渐变——
+     亮色瓦作上会读成一条脏灰带（音像城试过，已撤）。 */
+  background:var(--bar-track);
+  box-shadow:inset 0 2px 6px var(--bar-well),inset 0 1px 0 var(--bar-rim),inset 0 -1px 0 var(--bar-rim-bottom)}
+.mod-scale .ms .tk i{position:absolute;left:0;top:0;bottom:0;border-radius:var(--bar-radius);overflow:hidden;
+  background:var(--bar-fill);box-shadow:var(--bar-fill-ring)}
+.mod-scale .ms .tk i::after{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:var(--bar-fill-gloss);pointer-events:none}
+
 /* ============ 引擎级 token 兜底（来自 assets/base.css，主题未定义的那些） ============ */
 :root{
-  --accent-3:#ff5c8a;
   --t-hero:200px;
   --t-display:144px;
   --t-h1:80px;
@@ -821,22 +995,19 @@ body{background:#04070c}
 .board::after{background:transparent;border-top:1px solid rgba(150,200,235,.22);box-shadow:none}
 /* 两块机制面板 */
 .panel{background:rgba(255,255,255,.03);border-color:rgba(150,200,235,.14)}
-.mod-scale .ms:nth-child(1) i{background:var(--accent)}
-.mod-scale .ms:nth-child(2) i{background:var(--accent-2)}
-.mod-scale .ms:nth-child(3) i{background:var(--warn)}
-.mod-scale .ms:nth-child(4) i{background:var(--good)}
 .geo-grid i{background:#0b1420;border-color:rgba(150,200,235,.12)}
 .geo-grid i.on{background:var(--accent);border-color:rgba(87,200,255,.55)}
 .geo-grid i.gl{background:rgba(166,120,240,.16);border-color:rgba(166,120,240,.50)}
 .cp-btn-2{color:var(--text-1);background:rgba(255,255,255,.05);border:1.5px solid rgba(150,200,235,.26);box-shadow:none}
 .pill-ghost{color:var(--text-2);background:rgba(255,255,255,.04);border:1.5px solid rgba(150,200,235,.24);box-shadow:none}
-.tag-chip{background:var(--accent-2);color:#04121d;box-shadow:none}
+.tag-chip{background-color:#e3cda6;background-image:var(--label-paper);color:#3a2a12;
+  border-radius:2px;box-shadow:inset 4px 0 0 0 var(--accent),inset 0 0 0 1px rgba(96,74,44,.28);transform:rotate(-.6deg)}
 .cp-alert{background:var(--warn)}
 .cp-anchor{color:var(--accent);border-bottom-color:rgba(224,138,52,.50)}
 /* 导览板：深海厅 + 下方水光，替掉 CBD 天际线；面板本身必须转暗，模板底色是白日广场 */
-/* 九个样片一字排开：模板给的是 8 列（上游通用 .d-* 只有八个） */
-.mats{grid-template-columns:repeat(9,1fr);gap:6px}
-.mats .disc{width:76px;height:76px}
+/* 十二个样片一字排开：模板给 8 列（通用 .d-* 只有八个），本作九现象 + 三磁带片 */
+.mats{grid-template-columns:repeat(12,1fr);gap:5px}
+.mats .disc{width:66px;height:66px}
 .guide-panel{position:absolute;background:rgba(6,11,18,.94);border:1px solid rgba(150,200,235,.18);
   box-shadow:0 24px 50px rgba(0,0,0,.62)}
 /* ⚠️ 上面那条 .board>*{position:relative} 会把模板给 .guide-panel 的 absolute 顶掉
@@ -861,7 +1032,8 @@ body{background:#04070c}
   box-shadow:0 0 6px rgba(224,138,52,.85)}
 .g-card{background:rgba(255,255,255,.035);border-color:rgba(150,200,235,.14)}
 .g-card h3{text-shadow:var(--phosphor-sm)}
-.g-card .tag{background:var(--accent-2);color:#04121d}
+.g-card .tag{background-color:#e3cda6;background-image:var(--label-paper);color:#3a2a12;
+  border-radius:2px;box-shadow:inset 3px 0 0 0 var(--accent),inset 0 0 0 1px rgba(96,74,44,.26)}
 .g-card p{color:var(--text-2)}
 .g-card .note{color:var(--text-3)}
 .g-glow{background:
@@ -952,13 +1124,13 @@ body{background:#04070c}
           <i style="background:#e08a34;flex:58"></i>
           <i style="background:#57c8ff;flex:15"></i>
           <i style="background:#a678f0;flex:14"></i>
-          <i style="background:#6fe8d2;flex:13"></i>
+          <i style="background:#3bff8e;flex:13"></i>
         </div>
         <div class="spec-legend">
           <div class="lg"><div class="r1"><i style="background:#e08a34"></i><b>钨丝琥珀</b></div><span>#E08A34</span><em>主色 · 按钮 / 比例条 / 主边</em></div>
           <div class="lg"><div class="r1"><i style="background:#57c8ff"></i><b>磷光青</b></div><span>#57C8FF</span><em>次级标签 / 链接 / 字光色源</em></div>
           <div class="lg"><div class="r1"><i style="background:#a678f0"></i><b>棱镜紫</b></div><span>#A678F0</span><em>提示小牌 / 玻璃倒角</em></div>
-          <div class="lg"><div class="r1"><i style="background:#6fe8d2"></i><b>水光青绿</b></div><span>#6FE8D2</span><em>已连通 · 仅状态</em></div>
+          <div class="lg"><div class="r1"><i style="background:#3bff8e"></i><b>水光青绿</b></div><span>#3BFF8E</span><em>已连通 · 仅状态</em></div>
         </div>
         <div class="mini-row">
           <div class="mini"><i style="background:#04070c"></i><b>#04070C</b></div>
@@ -968,7 +1140,7 @@ body{background:#04070c}
           <div class="mini"><i style="background:#e08a34"></i><b>#E08A34</b></div>
           <div class="mini"><i style="background:#57c8ff"></i><b>#57C8FF</b></div>
           <div class="mini"><i style="background:#a678f0"></i><b>#A678F0</b></div>
-          <div class="mini"><i style="background:#6fe8d2"></i><b>#6FE8D2</b></div>
+          <div class="mini"><i style="background:#3bff8e"></i><b>#3BFF8E</b></div>
         </div>
       </div>
 
@@ -984,6 +1156,9 @@ body{background:#04070c}
           <div class="mat"><div class="disc yx-phosphor"></div><div class="n">磷光点</div></div>
           <div class="mat"><div class="disc yx-sea"></div><div class="n">深海</div></div>
           <div class="mat"><div class="disc yx-carbon"></div><div class="n">机身碳板</div></div>
+          <div class="mat"><div class="disc yx-bars"></div><div class="n">彩条</div></div>
+          <div class="mat"><div class="disc yx-tracking"></div><div class="n">磁迹带</div></div>
+          <div class="mat"><div class="disc yx-label"></div><div class="n">盒面贴纸</div></div>
         </div>
       </div>
 
@@ -991,10 +1166,10 @@ body{background:#04070c}
         <div class="panel">
           <div class="sec-h">Geometry · 模度 1 : 1.618</div>
           <div class="mod-scale">
-            <div class="ms"><i style="width:100%"></i><b>100</b></div>
-            <div class="ms"><i style="width:61.8%"></i><b>62</b></div>
-            <div class="ms"><i style="width:38.2%"></i><b>38</b></div>
-            <div class="ms"><i style="width:23.6%"></i><b>24</b></div>
+            <div class="ms"><span class="tk"><i style="width:100%"></i></span><b>100</b></div>
+            <div class="ms"><span class="tk"><i style="width:61.8%"></i></span><b>62</b></div>
+            <div class="ms"><span class="tk"><i style="width:38.2%"></i></span><b>38</b></div>
+            <div class="ms"><span class="tk"><i style="width:23.6%"></i></span><b>24</b></div>
           </div>
           <div class="geo-grid">
             <i class="on"></i><i></i><i></i><i class="gl"></i><i></i><i></i>
@@ -1046,6 +1221,33 @@ body{background:#04070c}
         </div>
         <div class="spec-cell"><div class="cp-progress"><span></span></div><span class="cap">PROGRESS</span></div>
       </div>
+
+    </div>
+  </section>
+
+  <!-- 九族陈列带（2026-12-01）：导航 / 表 / 引语——此前预览页里根本不出现的三族。
+       三族全部走主题的真实选择器（.deck-nav / table / .lede），模板不另发通用样品。 -->
+  <section class="fams" aria-label="九族陈列带">
+    <div class="fams-h"><span>九族陈列 · FAMILY STRIP</span><em>导航 / 表 / 引语：三族 11/11，闸门数得出，眼睛也验得过</em></div>
+    <div class="fams-nav">
+      <nav class="deck-nav">
+        <span class="nv on">序</span><span class="nv">现状</span><span class="nv">判据</span>
+        <span class="nv">做法</span><span class="nv">风险</span>
+      </nav>
+      <b class="fams-k">NAV · 导航</b>
+    </div>
+    <div class="fams-row">
+      <table class="t fams-t">
+        <thead><tr><th>族</th><th>要表态的形态</th><th>表态</th></tr></thead>
+        <tbody>
+          <tr><td>导航</td><td>条高 · 分隔节奏 · 当前节标记</td><td>11 / 11</td></tr>
+          <tr><td>表</td><td>格线 · 表头 · 行高与斑马纹</td><td>11 / 11</td></tr>
+          <tr><td>引语</td><td>引号 · 缩进 · 字号差</td><td>11 / 11</td></tr>
+        </tbody>
+      </table>
+      <p class="fams-q lede quote">「瓦作不是调色板，是工艺。」
+        <span class="fams-c">QUOTE · 引语 —— 来雪亭 · 主题卷</span>
+      </p>
     </div>
   </section>
 
@@ -1114,10 +1316,30 @@ body{background:#04070c}
         <div class="sub">PHOSPHOR & SCAN / 磷光与扫描</div>
         <p>近黑玻璃底、1px 棱镜边、三层磷光字影；层次靠字的晕与卡的光，不靠厚倒角，也不铺彩虹。</p>
       </div>
-      <div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实商场公告</div>
+      <div class="g-foot"><span class="osd osd-play">PLAY</span> <span class="osd osd-tc">00:12:04</span> · 示例文案 · 用于展示层级与材质，不代表真实商场公告</div>
     </div>
   </section>
 
 </div>
+<script>
+/* 画布锁（2026-12-01）：预览板是固定 1080×720 的「版面」，窗口窄于 1120 时
+   整页等比缩小，不再出现横向滚动条。⛔ 板内一个 px 都不改——缩放只加在
+   documentElement 上，宽屏（≥1120）恒等于 1，出图与切片读数不受影响。
+   为什么不用媒体查询改宽度：板内大量绝对定位与 1080 基准，压窄会互相压字；
+   等比缩放是唯一不动版面的解法。 */
+(function () {
+  var W = 1080, PAD = 40;
+  function fit() {
+    var avail = Math.max(320, window.innerWidth) - PAD;
+    var z = Math.min(1, avail / W);
+    /* 允许两位小数，避免 1440→1417 这类窗口被误判成 1.00 却仍差几像素 */
+    z = Math.max(0.5, Math.round(z * 100) / 100);
+    document.documentElement.style.zoom = (z === 1 ? '' : z);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+})();
+</script>
 </body>
 </html>

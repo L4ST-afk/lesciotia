@@ -206,10 +206,6 @@ body{background:linear-gradient(180deg,#f7efdd 0%,#f2e8d2 46%,#efe4cb 100%)}
 
 /* ---- 模度阶梯：最长条（100）必须是主色鎏金，越短越轻。
    原顺序把最浅的乳黄给了最长条，主次颠倒，读作「越重要越淡」。 ---- */
-.mod-scale .ms:nth-child(1) i{background:linear-gradient(90deg,var(--gold-lo),var(--gold))}
-.mod-scale .ms:nth-child(2) i{background:var(--gold-hi)}
-.mod-scale .ms:nth-child(3) i{background:var(--mint)}
-.mod-scale .ms:nth-child(4) i{background:var(--terrazzo-deep)}
 .geo-grid i{background:var(--stone);border-color:rgba(90,74,48,.18)}
 .geo-grid i.on{background:var(--gold);border-color:rgba(90,66,10,.40)}
 .geo-grid i.gl{background:rgba(156,34,38,.16);border-color:rgba(156,34,38,.42)}
@@ -727,15 +723,11 @@ body{
 /* ⚠️ 2026-11-21：原 --bg-soft(#e8e1d4) 落在面板底 --surface-2(#efe9db) 上，
    相邻 ΔL* 仅约 3，100 那根读作空条。模度阶梯要从浅到深可辨，
    第 1 根取香灰中调（比面板底深一档，仍是最浅的一级）。 */
-.mod-scale .ms:nth-child(1) i{background:#d5cbb6}
 /* ⚠️ 2026-11-21：色阶条前五根纸色（#EFE9DE/#E8E1D4/#F7F2E7/#EFE9DB/#DED5C3）相邻 ΔL*
    只有 2.78/5.85/3.14/6.93，15×15 方块并排分不出边界。这是展示问题不是配色问题
    （闸门第 197 行 chroma>0.08 门槛把低彩纸色豁免了，clean=1 合理）。
    补一道墨线描边 + 内白边，让每格有界。色值不动。 */
 .mini i{border:1px solid rgba(42,37,33,.34);box-shadow:inset 0 0 0 1px rgba(247,242,231,.55)}
-.mod-scale .ms:nth-child(2) i{background:var(--tower)}
-.mod-scale .ms:nth-child(3) i{background:var(--sandal)}
-.mod-scale .ms:nth-child(4) i{background:var(--ink)}
 /* 铺装网格：模板写死冷灰 + 天蓝。本主题是石灰墙与石面——白墙底 + 塔影青描边。 */
 .geo-grid i{background:var(--surface-2);border-color:rgba(42,37,33,.16)}
 .geo-grid i.on{background:var(--tower);border-color:rgba(53,70,74,.46)}
@@ -884,10 +876,6 @@ body{
    本主题没有这三个 token，第 1、2、4 条会落空成透明（2026-11-20 实测）。
    换成三枚套版色 + 墨，从浅到深读作「一道印、二道印、三道印、墨压」。
    ⚠️ 必须写在这段覆盖里（插在 style 块收尾标签之前）：写进主题 CSS 会被模板同名规则盖掉。 */
-.mod-scale .ms:nth-child(1) i{background:var(--ochre)}
-.mod-scale .ms:nth-child(2) i{background:var(--vermilion)}
-.mod-scale .ms:nth-child(3) i{background:var(--indigo)}
-.mod-scale .ms:nth-child(4) i{background:var(--ink)}
 /* 铺装网格：模板写死冷灰 #e4e4e0 与天蓝 rgba(0,144,205,.14)（世纪广场的混凝土与玻璃）。
    本主题是纸与套版，没有混凝土也没有玻璃——换成纸底 + 藤黄描边。 */
 .geo-grid i{background:var(--surface-2);border-color:rgba(36,29,21,.18)}
@@ -1068,11 +1056,6 @@ body{background:#eaf7ff}
 }
 
 /* 几何：模度直角阶梯 → 圆角 / 气泡 / 玻璃倒角 */
-.mod-scale .ms i{border-radius:20px}
-.mod-scale .ms:nth-child(1) i{background:linear-gradient(90deg,#1a7fb8,#8fd0ec)}
-.mod-scale .ms:nth-child(2) i{background:linear-gradient(90deg,#8b7ce8,#c8bff5)}
-.mod-scale .ms:nth-child(3) i{background:linear-gradient(90deg,#e0632f,#f5b28d)}
-.mod-scale .ms:nth-child(4) i{background:linear-gradient(90deg,#168f70,#8ccfae)}
 /* 气泡网格：底色统一为 Aqua 蓝，只用深浅区分选中态，不再三色轮转 */
 .geo-grid i{
   height:24px;border-radius:50%;
@@ -1164,10 +1147,6 @@ body{background:#120d0a}
 .spec-bar{box-shadow:inset 0 0 0 1px rgba(245,185,66,.20),0 5px 12px rgba(0,0,0,.45)}
 .spec-legend em{color:var(--text-3)}
 .panel{border-color:rgba(245,185,66,.14);background:rgba(58,46,36,.55)}
-.mod-scale .ms:nth-child(1) i{background:#7a6550}
-.mod-scale .ms:nth-child(2) i{background:#4a3c2f}
-.mod-scale .ms:nth-child(3) i{background:var(--primary)}
-.mod-scale .ms:nth-child(4) i{background:#6f8f5a}
 /* 铺装网格：中性暗底，选中格用钠灯黄实心、关联格用蓝酚醛描边（原先蓝绿随机散布＝噪声） */
 .geo-grid i{background:#3a2e24;border-color:rgba(245,185,66,.16)}
 .geo-grid i.on{background:var(--primary);border-color:rgba(245,185,66,.55)}
@@ -1297,10 +1276,6 @@ body{background:#05060a}
 .board::after{background:transparent;border-top:1px solid rgba(231,234,237,.20);box-shadow:none}
 /* 两块机制面板 */
 .panel{background:rgba(255,255,255,.03);border-color:rgba(231,234,237,.13)}
-.mod-scale .ms:nth-child(1) i{background:var(--accent)}
-.mod-scale .ms:nth-child(2) i{background:var(--accent-2)}
-.mod-scale .ms:nth-child(3) i{background:var(--accent-3)}
-.mod-scale .ms:nth-child(4) i{background:var(--metal-2)}
 .geo-grid i{background:#10141a;border-color:rgba(231,234,237,.12)}
 .geo-grid i.on{background:var(--accent);border-color:rgba(74,138,232,.55)}
 .geo-grid i.gl{background:rgba(174,182,190,.16);border-color:rgba(174,182,190,.50)}
@@ -1327,9 +1302,15 @@ body{background:#05060a}
 .g-head{border-bottom-color:rgba(231,234,237,.14)}
 .g-nav{border-bottom-color:rgba(231,234,237,.14)}
 .g-card{background:rgba(255,255,255,.035);border-color:rgba(231,234,237,.12)}
-.g-card .tag{background:var(--accent-2);color:#2a1505}
+.g-card .tag{background-color:#e3cda6;background-image:var(--label-paper);color:#3a2a12;
+  border-radius:2px;letter-spacing:.06em;
+  box-shadow:inset 3px 0 0 0 var(--accent),inset 0 0 0 1px rgba(96,74,44,.26)}
 .g-card p{color:var(--text-2)}
 .g-card .note{color:var(--text-3)}
+/* 页脚当作停机状态的 OSD：PLAY ▶ + 磁带计数器；数字等宽，免得跳动 */
+.g-foot .osd{font-size:11px}
+.g-foot .osd-play{margin-right:2px}
+.g-foot .osd-tc{color:var(--accent);margin-right:2px}
 .g-glow{background:
   radial-gradient(circle at 72% 16%,rgba(74,138,232,.22),transparent 58%),
   radial-gradient(circle at 26% 74%,rgba(232,177,92,.10),transparent 60%)}
@@ -1391,22 +1372,19 @@ body{background:#04070c}
 .board::after{background:transparent;border-top:1px solid rgba(150,200,235,.22);box-shadow:none}
 /* 两块机制面板 */
 .panel{background:rgba(255,255,255,.03);border-color:rgba(150,200,235,.14)}
-.mod-scale .ms:nth-child(1) i{background:var(--accent)}
-.mod-scale .ms:nth-child(2) i{background:var(--accent-2)}
-.mod-scale .ms:nth-child(3) i{background:var(--warn)}
-.mod-scale .ms:nth-child(4) i{background:var(--good)}
 .geo-grid i{background:#0b1420;border-color:rgba(150,200,235,.12)}
 .geo-grid i.on{background:var(--accent);border-color:rgba(87,200,255,.55)}
 .geo-grid i.gl{background:rgba(166,120,240,.16);border-color:rgba(166,120,240,.50)}
 .cp-btn-2{color:var(--text-1);background:rgba(255,255,255,.05);border:1.5px solid rgba(150,200,235,.26);box-shadow:none}
 .pill-ghost{color:var(--text-2);background:rgba(255,255,255,.04);border:1.5px solid rgba(150,200,235,.24);box-shadow:none}
-.tag-chip{background:var(--accent-2);color:#04121d;box-shadow:none}
+.tag-chip{background-color:#e3cda6;background-image:var(--label-paper);color:#3a2a12;
+  border-radius:2px;box-shadow:inset 4px 0 0 0 var(--accent),inset 0 0 0 1px rgba(96,74,44,.28);transform:rotate(-.6deg)}
 .cp-alert{background:var(--warn)}
 .cp-anchor{color:var(--accent);border-bottom-color:rgba(224,138,52,.50)}
 /* 导览板：深海厅 + 下方水光，替掉 CBD 天际线；面板本身必须转暗，模板底色是白日广场 */
-/* 九个样片一字排开：模板给的是 8 列（上游通用 .d-* 只有八个） */
-.mats{grid-template-columns:repeat(9,1fr);gap:6px}
-.mats .disc{width:76px;height:76px}
+/* 十二个样片一字排开：模板给 8 列（通用 .d-* 只有八个），本作九现象 + 三磁带片 */
+.mats{grid-template-columns:repeat(12,1fr);gap:5px}
+.mats .disc{width:66px;height:66px}
 .guide-panel{position:absolute;background:rgba(6,11,18,.94);border:1px solid rgba(150,200,235,.18);
   box-shadow:0 24px 50px rgba(0,0,0,.62)}
 /* ⚠️ 上面那条 .board>*{position:relative} 会把模板给 .guide-panel 的 absolute 顶掉
@@ -1431,7 +1409,8 @@ body{background:#04070c}
   box-shadow:0 0 6px rgba(224,138,52,.85)}
 .g-card{background:rgba(255,255,255,.035);border-color:rgba(150,200,235,.14)}
 .g-card h3{text-shadow:var(--phosphor-sm)}
-.g-card .tag{background:var(--accent-2);color:#04121d}
+.g-card .tag{background-color:#e3cda6;background-image:var(--label-paper);color:#3a2a12;
+  border-radius:2px;box-shadow:inset 3px 0 0 0 var(--accent),inset 0 0 0 1px rgba(96,74,44,.26)}
 .g-card p{color:var(--text-2)}
 .g-card .note{color:var(--text-3)}
 .g-glow{background:
@@ -1505,20 +1484,11 @@ def subset_fonts(s):
 
 
 def apply_mod_scale(s, theme):
-    """把本瓦作的四色写到 </style> 之前（晚于各主题 override，才盖得干净）。"""
-    cols = MOD_SCALE.get(theme)
-    if not cols:
-        return s
-    css = '\n/* ============ 模度阶梯四色（本瓦作自备） ============ */\n'
-    # 第 1 档必须也写 :nth-child(1)：各主题旧 override 用了该选择器，
-    # 裸 .ms i 的优先级更低，会盖不住（真踩过：暗色版 100 条仍是旧奶白）。
-    css += '.mod-scale .ms:nth-child(1) i{background:%s}\n' % cols[0]
-    for n, c in zip((2, 3, 4), cols[1:]):
-        css += '.mod-scale .ms:nth-child(%d) i{background:%s}\n' % (n, c)
-    # 用 index 而不是 rindex：番禺路页里另有一个游离的 </style>（正文里的样式片段），
-    # rindex 会挑到它，把 CSS 写成正文文字（真踩过，页顶出现 CSS 字符串）。
-    k = s.index('</style>')
-    return s[:k] + css + s[k:]
+    """停用（2026-12-01）：模度阶梯不再由生成器发四色。
+    读数条改读瓦作自备的九件条身 token（轨道/条身/覆层/内圈/圆角/外框），
+    模板 .mod-scale .ms .tk 直接吃 var(--bar-*)；这里再写一遍颜色会把表盘盖回模板色。
+    ⛔ 不要复活这个函数——要改条的皮，去改主题 CSS 的 --bar-*。"""
+    return s
 
 
 def _style_close_in_head(page):
@@ -1776,8 +1746,8 @@ def main():
     elif theme == 'guanghan-ave':
         PALETTE_SPEC = [
             ('--accent',   '地球蓝', '主色 · 按钮 / 比例条 / 链接'),
-            ('--accent-2', '面罩金', '分类标签 / 轻提示'),
-            ('--accent-3', '云顶蓝', '辅助标注 / 卡顶细条'),
+            ('--accent-2', '日光黄', '分类标签 / 轻提示'),
+            ('--accent-3', '云顶白', '辅助标注 / 卡顶细条'),
             ('--metal-2',  '金属银', '分隔线 / 页脚 / 小标签'),
             ('--accent-4', '新生绿', '仅指认新生 · 芽标 / 细线'),
         ]
@@ -2028,8 +1998,8 @@ def main():
             ('--text-1',    '纸白'),
             ('--text-2',    '月尘灰'),
             ('--accent',    '地球蓝'),
-            ('--accent-2',  '面罩金'),
-            ('--accent-3',  '云顶蓝'),
+            ('--accent-2',  '日光黄'),
+            ('--accent-3',  '云顶白'),
             ('--metal-2',   '金属银'),
         ]
     if theme == 'fuzhou-rd':
@@ -2132,9 +2102,9 @@ def main():
             ('<div class="k">PLAZA</div>\n          <h3>Century Sq</h3>\n          <p>导览面板示例页。标题台用磨光大理石，卡片用清水混凝土；正文按标题—正文—注释三级排布，行距与留白服从模度。</p>',
              '<div class="k">LUNAR BASE</div>\n          <h3>月面基地</h3>\n          <p>导览面板示例页。标题台压一条金属细线，卡片坐墨膜底；正文按标题—正文—注释三级排布，行距与留白服从模度。</p>'),
             ('<span class="tag">Category</span>\n          <h3>植被与休憩</h3>\n          <p>分类标记固定用 4 号线紫；草坪与瓷砖只作底部环境层，低透明度暗示材质，不盖住文字。</p>',
-             '<span class="tag">Category</span>\n          <h3>矿物与玻璃</h3>\n          <p>分类标记固定用面罩金；铜版颗粒与量测格网只作底部环境层，低透明度暗示材质，不盖住文字。</p>'),
+             '<span class="tag">Category</span>\n          <h3>矿物与玻璃</h3>\n          <p>分类标记固定用日光黄；铜版颗粒与量测格网只作底部环境层，低透明度暗示材质，不盖住文字。</p>'),
             ('<p>6 号线玫红仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>',
-             '<p>云顶蓝仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>'),
+             '<p>云顶白仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>'),
             ('<div class="sub">FROSTED GLASS / 磨砂浮层</div>\n        <p>半透明雾面、轻微背景模糊、淡天光蓝调；边缘只有柔和高光，不做厚倒角与强折射。</p>',
              '<div class="sub">PLATE & GRID / 铜版与格网</div>\n        <p>不透明墨底、1px 金属细边、零方向柔影；层次靠四角排线的疏密，不靠影的方向，也不铺彩色雾。</p>'),
             ('<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实广场公告</div>',
@@ -2181,7 +2151,10 @@ def main():
              '<div class="disc yx-phosphor"></div><div class="n">磷光点</div>'),
             ('<div class="disc d-day"></div><div class="n">Soft Daylight</div></div>',
              '<div class="disc yx-sea"></div><div class="n">深海</div></div>\n'
-             '          <div class="mat"><div class="disc yx-carbon"></div><div class="n">机身碳板</div></div>'),
+             '          <div class="mat"><div class="disc yx-carbon"></div><div class="n">机身碳板</div></div>\n'
+             '          <div class="mat"><div class="disc yx-bars"></div><div class="n">彩条</div></div>\n'
+             '          <div class="mat"><div class="disc yx-tracking"></div><div class="n">磁迹带</div></div>\n'
+             '          <div class="mat"><div class="disc yx-label"></div><div class="n">盒面贴纸</div></div>'),
             # 导航：当前项磷光青实心，其余描边幽灵
             ('<span class="pill pill-accent">首页</span>\n        <span class="pill pill-accent">广场</span>\n        <span class="pill pill-accent">餐饮</span>\n        <span class="pill pill-accent">服务</span>\n        <span class="pill pill-accent">公园</span>\n        <span class="pill pill-accent">植被</span>\n        <span class="pill pill-accent">休憩</span>\n        <span class="pill">关于我们</span>',
              '<span class="pill pill-accent">首页</span>\n        <span class="pill pill-ghost">荧屏</span>\n        <span class="pill pill-ghost">水光</span>\n        <span class="pill pill-ghost">带仓</span>\n        <span class="pill pill-ghost">试听</span>\n        <span class="pill pill-ghost">维修</span>\n        <span class="pill pill-ghost">清仓</span>\n        <span class="pill">关于我们</span>'),
@@ -2194,7 +2167,7 @@ def main():
             ('<div class="sub">FROSTED GLASS / 磨砂浮层</div>\n        <p>半透明雾面、轻微背景模糊、淡天光蓝调；边缘只有柔和高光，不做厚倒角与强折射。</p>',
              '<div class="sub">PHOSPHOR & SCAN / 磷光与扫描</div>\n        <p>近黑玻璃底、1px 棱镜边、三层磷光字影；层次靠字的晕与卡的光，不靠厚倒角，也不铺彩虹。</p>'),
             ('<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实广场公告</div>',
-             '<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实商场公告</div>'),
+             '<div class="g-foot"><span class="osd osd-play">PLAY</span> <span class="osd osd-tc">00:12:04</span> · 示例文案 · 用于展示层级与材质，不代表真实商场公告</div>'),
             ('<span class="pill">Submit</span>', '<span class="pill">提交</span>'),
             ('<div class="tile-corner l cp-tile"></div>\n    <div class="tile-corner r cp-tile"></div>',
              '<div class="tile-corner l"></div>\n    <div class="tile-corner r"></div>'),

@@ -72,11 +72,14 @@
   --bar-rim:rgba(255,255,255,.90);
   --bar-rim-bottom:rgba(30,50,70,.10);
   --bar-well:rgba(30,50,70,.10);
-  --bar-fill:linear-gradient(180deg,#f2de66 0%,#dab406 58%,#b28f04 100%);
-  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.45) 0,rgba(255,255,255,.10) 32%,rgba(255,255,255,0) 64%);
-  --bar-fill-ring:inset 0 0 0 1px var(--accent-edge), inset 0 1px 0 rgba(255,255,255,.55), 0 2px 6px rgba(40,60,80,.12);
-  --bar-radius:999px;
-  --bar-border:none;
+  --bar-track:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(34,34,34,.20) calc(10% - 1px) 10%),linear-gradient(180deg,#ffffff 0%,#e6edf2 100%);
+  --bar-fill:linear-gradient(180deg,#f6d64a 0%,#e2bd0a 100%);
+  --bar-fill-gloss:none;
+  --bar-fill-ring:inset 0 0 0 1px var(--accent-edge),0 2px 6px rgba(40,60,80,.10);
+  --bar-radius:0;
+  --bar-border:1px solid var(--accent-edge);
+  /* 计量条（2026-12-01）：制图条——直角、1px 实线框、条身平涂无高光，轨道每 10% 一道 hairline 刻度。
+   理由：模度网格与瑞士制图是同一套「测量」语言，条本身就是尺。⛔ 不加玻璃高光、⛔ 不改圆角。 */
   --good:#5f8a5b;
   --warn:#b4791c;
   --bad:#b23a4d;
@@ -443,3 +446,38 @@ h4,.h4{font-size:var(--t-body-sm);margin:0 0 8px}
 
 /* 正文语境不拿亮黄当文字色（对浅底只有 1.6:1），改主文字色 + 主黄下划线 */
 a{color:var(--text-1);text-decoration-color:var(--accent)}
+
+/* ===== 导航族（2026-12-01，瓦作不是调色板·第一步）=========================
+   材料：清水混凝土 + 路面标线黄。形态：**分仓 + 标线断口**。
+   普通 deck 的导航是「一排字 + 一条下划线」，那是模板的默认解，任何主题都能套。
+   这里的导航是**画在混凝土上的路面**：每节一个仓，仓与仓之间一道模板缝（1px 竖线），
+   通长压一条分缝线；当前节的标记是**标线断口**——主黄实块，两端各留 6px 不放，
+   像车位线画到柱子前主动断开。读者看到的是「这段路被选中了」，不是「这行字变黄了」。
+   ⛔ 不做圆角、不做悬浮阴影（混凝土不飘）；⛔ 不把当前节做成实心药丸；
+   ⛔ 别在仓里加图标——这套瓦作没有图标体系。 */
+.deck-nav{height:38px;gap:0;align-items:center;letter-spacing:.16em;
+  border-bottom:1px solid rgba(34,34,34,.16)}
+.deck-nav .nv{display:flex;align-items:center;height:100%;padding:0 22px;
+  border-left:1px solid rgba(34,34,34,.12);color:var(--text-3)}
+.deck-nav .nv:first-child{border-left:0;padding-left:0}
+.deck-nav .nv.on{color:var(--text-1)}
+.deck-nav .nv.on::after{content:"";left:6px;right:6px;bottom:-1px;height:4px;background:var(--accent)}
+/* ===== 表族（2026-12-01，瓦作不是调色板·第二步）：**石印清单** =====
+   材料：清水混凝土 + 路面标线黄。形态：**台面压顶 + 模板缝 + 行首标线**。
+   默认表格是「一条灰底线通吃」；这栋楼的清单是**浇筑出来的**：表头上方压一道 3px 标线黄
+   （像混凝土台面的分色带），表头下方是一道较深的模板缝，行与行之间是浅模板缝。
+   被选中的那一行不刷底（混凝土不铺地毯），而是在行首立一段 4px 标线黄——和导航的断口同族。
+   ⛔ 不用斑马纹（那是最省事的假条纹）；⛔ 不做圆角卡表；⛔ 表头不居中（清单要左读）。 */
+table.t th{border-top:3px solid var(--accent);border-bottom:1px solid color-mix(in srgb,var(--text-1) 40%,transparent);
+  letter-spacing:.1em;font-weight:700}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--text-1) 13%,transparent)}
+table.t tbody tr:nth-child(2) td{background:transparent;border-bottom-color:color-mix(in srgb,var(--text-1) 28%,transparent)}
+table.t tbody tr:nth-child(2) td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+
+/* ===== 引语族（2026-12-01）：**碑刻** =====
+   谁在说话：一块刻在混凝土上的碑。形态＝**两字缩进 + 额线 + 底脚线**。
+   中文碑刻第一行永远退两格，额上压一道黄线当碑额，碑脚一道细线收住。
+   ⛔ 不用引号（刻在石上的字不带引号）；⛔ 不做左侧竖线（那是模板的默认解）；⛔ 不居中。 */
+.lede.quote,[data-style="quote"] blockquote{font-family:var(--font-serif);text-indent:2em;
+  padding:20px 0 16px;border-top:3px solid var(--accent);
+  border-bottom:1px solid color-mix(in srgb,var(--text-1) 22%,transparent)}

@@ -49,7 +49,12 @@ MATERIAL_SKIP_PREFIX = ("tag-", "chip-", "btn-")
 # 又不能进全局表——全局表会让别的主题里同名类被顺带导出。故按主题名隔离。
 THEME_MATERIAL_WORDS = {
     "yinxiang-cheng": ("scan", "caustic", "bloom", "prism", "vignette",
-                       "phosphor", "sea", "carbon"),
+                       "phosphor", "sea", "carbon", "bars", "tracking", "label"),
+}
+# 直接以 var() 贴纹理、又不含 gradient 的选择器，词表那套 `.x-<word>` 正则认不出来（word 已带前缀）。
+# 它们确实是材质，登记在这里免得被 unknown_material_like 当漏网报出来。
+EXTRA_MATERIAL_SELECTORS = {
+    "yinxiang-cheng": (".yx-label", ".tag-chip"),
 }
 
 MATERIAL_WORDS = (
@@ -248,7 +253,10 @@ def build_theme(path, chrome, workdir, force=False):
     mats = material_classes(css, theme)
     texs = svg_tokens(css)
     theme_bg = bg_token(css)
-    suspects = unknown_material_like(css, set(mats))
+    mats = list(mats) + [s for s in EXTRA_MATERIAL_SELECTORS.get(theme, ())
+                         if s.lstrip(".") and s not in mats]
+    known = set(mats) | set(s for m in mats for s in ("." + m.lstrip("."),))
+    suspects = unknown_material_like(css, known)
     if not mats:
         return {"theme": theme, "ok": False, "error": "没有可导出的材质类（先查词表）", "files": []}
 
