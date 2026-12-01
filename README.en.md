@@ -11,7 +11,7 @@
 > the frame is raised first, the tilework laid after;
 > the material settles in, and the page is made.
 
-The line is from Wen Tianxiang's *Returning North to Rest at Zhongchuan Temple*. Laixue Pavilion takes its name from this imagery, and Guo Moruo inscribed its name. See `references/naming.md` for textual variants and dates that remain unverified. The Latin name `Lesciotia` is a sound frame, used only as a retrieval anchor and not parsed for meaning.
+The line is from Wen Tianxiang's *Returning North to Rest at Zhongchuan Temple*. Laixue Pavilion takes its name from this imagery, and Guo Moruo inscribed its name. Textual variants and unverified dates are omitted here. The Latin name `Lesciotia` is a sound frame, used only as a retrieval anchor and not parsed for meaning.
 
 One manuscript, three things you can hand over — named by what the recipient gets, not by a letter:
 

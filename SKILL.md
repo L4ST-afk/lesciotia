@@ -25,7 +25,7 @@ metadata:
 
 **双槽分工**：中文槽承载意象——雪从外来、落进亭中＝接料成景；拉丁槽只承载「可念、可搜、不撞名」，不拆字义解释。
 
-**名字溯源**：来雪亭取文天祥《北归宿中川寺》「罗浮山下雪来未」诗意，亭名由郭沫若题写；诗题与用字的版本异文、尚待原书或碑刻核验的年份细节见 [naming.md](references/naming.md)。拉丁槽 `Lesciotia` 是音骨架（`Le`／`sci`／`tia` 三段对三字，中段 `o` 承「雪」的圆唇韵），只作检索锚，⛔ 不拆字义解释；读音以本页 §读音钉死 为准。
+**名字溯源**：来雪亭取文天祥《北归宿中川寺》「罗浮山下雪来未」诗意，亭名由郭沫若题写；诗题与用字的版本异文、尚待原书或碑刻核验的年份细节从略。拉丁槽 `Lesciotia` 是音骨架（`Le`／`sci`／`tia` 三段对三字，中段 `o` 承「雪」的圆唇韵），只作检索锚，⛔ 不拆字义解释；读音以本页 §读音钉死 为准。
 
 ### 三层词汇（2026-11-21 定）
 
@@ -386,7 +386,7 @@ python3 scripts/check_doc_claims.py                                    # 文档�
 
 全部 66 份，文件名即 `references/` 下的路径，按用途分组：
 
-- **流程**：`references/naming.md`（名称与读音、典故与未核声明）/ `references/workflow.md` / `references/prose-gate.md`（成稿闸九条）/ `references/prose-recipes.md`（五型配方）/ `references/analysis-framework.md` / `references/archetypes.md` / `references/confirmation.md` / `references/confirmation-more.md` / `references/outline-template.md` / `references/outline-slide-templates.md` / `references/page-record.md` / `references/page-contract.md`（逐页契约、选版与影响面验证）
+- **流程**：`references/workflow.md` / `references/prose-gate.md`（成稿闸九条）/ `references/prose-recipes.md`（五型配方）/ `references/analysis-framework.md` / `references/archetypes.md` / `references/confirmation.md` / `references/confirmation-more.md` / `references/outline-template.md` / `references/outline-slide-templates.md` / `references/page-record.md` / `references/page-contract.md`（逐页契约、选版与影响面验证）
 - **出口**：`references/path-a-image.md` / `references/path-b-html.md` / `references/path-c-editable.md` / `references/effects-lens.md`（可选：玻璃透镜位移场）
 - **风格与四维**：`references/styles-unified.md` / `references/styles-blueprint.md` / `references/styles-corporate.md` / `references/styles-minimal.md` / `references/styles-notion.md` / `references/styles-bold-editorial.md` / `references/styles-editorial-infographic.md` / `references/styles-intuition-machine.md` / `references/styles-scientific.md` / `references/styles-dark-atmospheric.md` / `references/styles-pixel-art.md` / `references/styles-vintage.md` / `references/styles-watercolor.md` / `references/styles-sketch-notes.md` / `references/styles-hand-drawn-edu.md` / `references/styles-chalkboard.md` / `references/styles-vector-illustration.md` / `references/styles-fantasy-animation.md` / `references/styles-curio-cabinet.md` / `references/dimensions-texture.md` / `references/dimensions-mood.md` / `references/dimensions-typography.md` / `references/dimensions-density.md` / `references/dimensions-presets.md`
 - **设计与文案**：`references/design-guidelines.md` / `references/design-visual.md` / `references/layouts.md` / `references/layout-corpus.md`（50 版式结构语料，择族规则回归金样本）/ `references/style-audit.md`（外面真件的字号与几何实测）/ `references/chart-grammar.md`（数据形状→图型判据） / `references/palette-atlas.md`（备选配色起手式） / `references/content-rules.md` / `references/base-prompt.md` / `references/讲法与视觉判据.md`（H 组六条：格位、表格、平滑切换、数据包装、被看见、图片排版的判据正本）

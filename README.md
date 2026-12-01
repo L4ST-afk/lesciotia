@@ -11,7 +11,7 @@
 > 而梁架先立，瓦色后施，
 > 料落其间，遂成一篇。
 
-「罗浮山下雪来未」出文天祥《北归宿中川寺》；来雪亭取此诗意，亭名由郭沫若题写。诗题异文与待核年份见 `references/naming.md`。拉丁名 `Lesciotia` 是音骨架，只作检索锚，不拆字义。
+「罗浮山下雪来未」出文天祥《北归宿中川寺》；来雪亭取此诗意，亭名由郭沫若题写。诗题异文与待核年份从略。拉丁名 `Lesciotia` 是音骨架，只作检索锚，不拆字义。
 
 一份讲稿，三种能拿到手的东西：
 
@@ -79,23 +79,23 @@
 
 <table>
 <tr>
-<td width="33%"><img src="docs/themes/century-sq.png" width="290"><br><b>世纪广场</b> Century Sq<br>标线黄压清水混凝土，模度 1:1.618</td>
-<td width="33%"><img src="docs/themes/century-ave.png" width="290"><br><b>世纪大道</b> Century Ave<br>同族暗色版：钠灯暖光、酚醛板</td>
-<td width="33%"><img src="docs/themes/guanglan-rd.png" width="290"><br><b>广兰路</b> Guanglan Rd<br>Aqua 玻璃、青蓝高光、胶囊圆角</td>
+<td width="33%"><img src="docs/themes/century-sq.png" alt="世纪广场配色：标线黄压在清水混凝土灰上" width="290"><br><b>世纪广场</b> Century Sq<br>标线黄压清水混凝土，模度 1:1.618</td>
+<td width="33%"><img alt="世纪大道：配色与材质样例" src="docs/themes/century-ave.png" width="290"><br><b>世纪大道</b> Century Ave<br>同族暗色版：钠灯暖光、酚醛板</td>
+<td width="33%"><img alt="广兰路：配色与材质样例" src="docs/themes/guanglan-rd.png" width="290"><br><b>广兰路</b> Guanglan Rd<br>Aqua 玻璃、青蓝高光、胶囊圆角</td>
 </tr>
 <tr>
-<td><img src="docs/themes/friendship-bldg.png" width="290"><br><b>友好大厦</b> Friendship Bldg<br>乳黄水刷石、鎏金、白桦木</td>
-<td><img src="docs/themes/qiu-r.png" width="290"><br><b>虬江</b> Qiu R<br>宣纸、河青、靛蓝细线、砖红图版号</td>
-<td><img src="docs/themes/panyu-rd.png" width="290"><br><b>番禺路</b> Panyu Rd<br>拱券与柱身凹槽，排印走新粗野主义</td>
+<td><img alt="友好大厦：配色与材质样例" src="docs/themes/friendship-bldg.png" width="290"><br><b>友好大厦</b> Friendship Bldg<br>乳黄水刷石、鎏金、白桦木</td>
+<td><img alt="虬江：配色与材质样例" src="docs/themes/qiu-r.png" width="290"><br><b>虬江</b> Qiu R<br>宣纸、河青、靛蓝细线、砖红图版号</td>
+<td><img alt="番禺路：配色与材质样例" src="docs/themes/panyu-rd.png" width="290"><br><b>番禺路</b> Panyu Rd<br>拱券与柱身凹槽，排印走新粗野主义</td>
 </tr>
 <tr>
-<td><img src="docs/themes/fuzhou-rd.png" width="290"><br><b>福州路</b> Fuzhou Rd<br>新闻纸、套版靛、套版朱、45° 网点</td>
-<td><img src="docs/themes/wanhang-fy.png" width="290"><br><b>万航渡</b> Wanhang Ferry<br>画稿纸、梧桐绿、水墨晕、河岸</td>
-<td><img src="docs/themes/longhua-si.png" width="290"><br><b>龙华寺</b> Longhua Si<br>香灰、塔檐、白墙，鎏金只走线</td>
+<td><img alt="福州路：配色与材质样例" src="docs/themes/fuzhou-rd.png" width="290"><br><b>福州路</b> Fuzhou Rd<br>新闻纸、套版靛、套版朱、45° 网点</td>
+<td><img alt="万航渡：配色与材质样例" src="docs/themes/wanhang-fy.png" width="290"><br><b>万航渡</b> Wanhang Ferry<br>画稿纸、梧桐绿、水墨晕、河岸</td>
+<td><img alt="龙华寺：配色与材质样例" src="docs/themes/longhua-si.png" width="290"><br><b>龙华寺</b> Longhua Si<br>香灰、塔檐、白墙，鎏金只走线</td>
 </tr>
 <tr>
-<td><img src="docs/themes/guanghan-ave.png" width="290"><br><b>广寒大道</b> Guanghan Ave<br>铜版墨膜、无空气硬边、1px 棱镜</td>
-<td><img src="docs/themes/yinxiang-cheng.png" width="290"><br><b>音像城</b> Audio &amp; Video Ctr<br>深海暗底、钨丝琥珀、磷光字、扫描线</td>
+<td><img alt="广寒大道：配色与材质样例" src="docs/themes/guanghan-ave.png" width="290"><br><b>广寒大道</b> Guanghan Ave<br>铜版墨膜、无空气硬边、1px 棱镜</td>
+<td><img alt="音像城：配色与材质样例" src="docs/themes/yinxiang-cheng.png" width="290"><br><b>音像城</b> Audio &amp; Video Ctr<br>深海暗底、钨丝琥珀、磷光字、扫描线</td>
 <td></td>
 </tr>
 </table>

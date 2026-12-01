@@ -4,6 +4,11 @@
 
 This file starts on 2026-11-24. The five earlier commits are backfilled from their commit messages.
 
+## Unreleased (2026-12-02) · naming detail retired
+
+- **`references/naming.md` removed**: textual variants and unverified dates are dropped; the README keeps the pavilion's source, its calligrapher and one line on the Latin slot. `SKILL.md` points accordingly.
+- Added `alt` text to ten palette screenshots in the README.
+
 ## Unreleased (2026-12-01 — eleventh theme, "Yinxiang Cheng")
 
 - **Added `assets/themes/yinxiang-cheng.css` (音像城 · Audio & Video Ctr, "Screen Hall")**: the CRT-on look of the Tianmingdu Aurora web GUI turned into a layout theme — phosphor type, 1px/3px scanlines (α≤.05), caustic water-light along the lower edge, 1px prism edges. No tubes, speakers or remotes are drawn; no rainbow fills or rainbow type.
