@@ -332,7 +332,7 @@ python3 scripts/selftest.py; echo "EXIT=$?"
 | Path | What it is |
 |---|---|
 | `SKILL.md` | Main entry: routing, command surface, size budget |
-| `references/` | Per-topic volumes (layouts, themes, naming, paths, QA) |
+| `references/` | Per-topic volumes (layouts, themes, paths, QA) |
 | `assets/themes/` | 9 tileworks (theme CSS), such as `qiu-r.css` |
 | `assets/layouts/` | 17 frame families (41 styles, one style per section) |
 | `assets/full-decks/` | 5 complete decks |

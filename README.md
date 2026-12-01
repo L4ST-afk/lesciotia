@@ -451,7 +451,7 @@ Chrome/Chromium 的 `--headless --screenshot`（`scripts/render-png.sh` 就用�
 | 路径 | 是什么 |
 |---|---|
 | `SKILL.md` | 主入口：路由、命令面、体量门 |
-| `references/` | 分卷细则（版式、主题、命名、路径、质检等） |
+| `references/` | 分卷细则（版式、主题、路径、质检等） |
 | `assets/themes/` | 9 种瓦作（主题 CSS），`qiu-r.css` 等 |
 | `assets/layouts/` | 17 族梁架（41 式，族内一段一式） |
 | `assets/full-decks/` | 5 套整册 |
