@@ -1,3 +1,8 @@
+## Unreleased (2026-12-02) · cloud white becomes flag red (user request)
+
+- **`--accent-3` moves from `#cbd5dd` cloud white to `#c8322c` flag red**, sampled by eye from the flag the Chang'e lander unfurled on the Moon (the photo's flag face reads `#f45e56`, L*59.8). That brightness collides with Earth blue at L*57.5 on the greyscale ladder, so it is deepened to L*45.3 / C0.612 / H2°: 3.8:1 on `#05060a`, 4.6:1 under paper-white type, 12.2 from blue, 24.0 from green, ΔH 46° from yellow. The four now sit at L* 45 / 57 / 69 / 85 with no ambiguous pair.
+- Follow-through: `.card-accent` top rule and `.cp-alert` shadow move from warm yellow to flag red; the preview palette and guide copy follow. Red stays on 1px edges, card-top rules and small alerts — never a page ground, never a large gradient.
+
 # Lesciotia · Change Log
 
 `[中文](CHANGELOG.md) · English`
