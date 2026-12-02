@@ -1,3 +1,12 @@
+## Unreleased (2026-12-02) · Yinxiang Cheng palette and gradient follow a dark volumetric-light reference (user request)
+
+- **Reference**: a dark stage image — magenta/violet spreading at the centre, coral-orange sweeping in from the lower left, a sliver of teal at each edge. No image is used as a ground; only its colour family and light direction.
+- **`--accent-2` `#57c8ff` → `#4fd2e8`**: phosphor cyan steps toward the teal edge light (H200 → 189, 11.3:1 on `#04070c`), 44° of hue and 10.9 L* from phosphor green, outside the ambiguity band.
+- **`--warn` `#a678f0` → `#c04bd8` prism magenta**: the old blue-violet sat a step away from the reference's magenta; alert chips and glass chamfers now use it.
+- **`--bad` `#ff6f91` → `#ff6b5e` coral red**: the REC dot and error marks take the coral beam from the lower left.
+- **`--grad` rebuilt as one beam**: amber `#e08a34` → coral `#df6053` → magenta `#b03a8e` → deep violet `#5a2a86` (oklch interpolation, L* 65 → 57 → 45 → 28, monotonic); segments 3 and 4 of `--bars` follow. Teal stays an edge light only — inside the gradient it would turn the beam into a four-colour rainbow.
+- Preview palette label 棱镜紫 → 棱镜洋红; the `--good` swatch, mislabelled 水光青绿, is corrected to 荧光绿; slice and 15 material tiles regenerated.
+
 ## Unreleased (2026-12-02) · cloud white becomes flag red (user request)
 
 - **`--accent-3` moves from `#cbd5dd` cloud white to `#c8322c` flag red**, sampled by eye from the flag the Chang'e lander unfurled on the Moon (the photo's flag face reads `#f45e56`, L*59.8). That brightness collides with Earth blue at L*57.5 on the greyscale ladder, so it is deepened to L*45.3 / C0.612 / H2°: 3.8:1 on `#05060a`, 4.6:1 under paper-white type, 12.2 from blue, 24.0 from green, ΔH 46° from yellow. The four now sit at L* 45 / 57 / 69 / 85 with no ambiguous pair.

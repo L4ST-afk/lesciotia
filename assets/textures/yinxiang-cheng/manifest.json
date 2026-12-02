@@ -1,22 +1,22 @@
 {
   "theme": "yinxiang-cheng",
   "source": "../themes/yinxiang-cheng.css",
-  "source_sha256": "9381e1c4b55799b13f2a964cd6bebc1140eccde136cb08fa3eb6eff3b62cf280",
-  "generated": "2026-12-01T13:22:48",
+  "source_sha256": "1e4042ee802ba23d9c43582bef487127e5ad8f793a1834576e099849f26cdebb",
+  "generated": "2026-12-02T15:56:48",
   "renderer": "chrome-headless",
   "palette": [
     "#04070C",
     "#070C14",
     "#1B1206",
     "#3BFF8E",
-    "#57C8FF",
+    "#4FD2E8",
     "#6FE8D2",
     "#7D94A8",
     "#A3BDD2",
-    "#A678F0",
+    "#C04BD8",
     "#E08A34",
     "#E7F3FF",
-    "#FF6F91"
+    "#FF6B5E"
   ],
   "files": [
     {
@@ -41,7 +41,7 @@
       "class": "yx-bars",
       "w": 320,
       "h": 320,
-      "sha256": "fc3eb471cfa129d533a5529e74de141efd30168a86b24c2e14a3dbd7fa3b116a"
+      "sha256": "9c481247dc864281ece950d93b10de7265e6e8beb84a85928515c67485fa5b9e"
     },
     {
       "file": "mat-yx-bloom.png",
@@ -136,7 +136,7 @@
       "kind": "board",
       "w": 1128,
       "h": 2140,
-      "sha256": "4b9b3a574525e5e8761d7a6368ec57050da42908e010df50747bf594063c83ab"
+      "sha256": "3d9500b0eae67dad3808ec7587e42b645f9eb81fb086a2e900827fbf577fb9e7"
     }
   ],
   "unknown_material_like": []
