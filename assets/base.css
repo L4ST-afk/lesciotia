@@ -72,7 +72,7 @@
   --font-mono:'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,monospace;
   --font-display:var(--font-sans);
 
-  /* 罗蛇 T07：中文不用负字距，默认 0；要收紧的拉丁大标题在该条规则里单独写。 */
+  /* T07：中文不用负字距，默认 0；要收紧的拉丁大标题在该条规则里单独写。 */
   --letter-tight:0;
   --letter-normal:0;
   --ease:cubic-bezier(.4,0,.2,1);
@@ -83,7 +83,7 @@
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text-1);
   font-family:var(--font-sans);font-weight:400;line-height:1.6;letter-spacing:var(--letter-normal);
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  /* 罗蛇 T08：中文无真斜体，font-style 会让字形硬歪；全局禁合成，英文该斜的走真 italic */
+  /* T08：中文无真斜体，font-style 会让字形硬歪；全局禁合成，英文该斜的走真 italic */
   font-synthesis:none;
   /* 中西文自动四分空；不支持的浏览器忽略，不坏版 */
   text-autospace:normal;

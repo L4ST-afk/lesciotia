@@ -1,8 +1,8 @@
 {
   "theme": "yinxiang-cheng",
   "source": "../themes/yinxiang-cheng.css",
-  "source_sha256": "1e4042ee802ba23d9c43582bef487127e5ad8f793a1834576e099849f26cdebb",
-  "generated": "2026-12-02T15:56:48",
+  "source_sha256": "0fea28a934b6cc1bfa41c4a76e5dc2850ce62324f7eaa5156f039c53d0786b82",
+  "generated": "2026-12-03T18:22:32",
   "renderer": "chrome-headless",
   "palette": [
     "#04070C",
@@ -136,7 +136,7 @@
       "kind": "board",
       "w": 1128,
       "h": 2140,
-      "sha256": "3d9500b0eae67dad3808ec7587e42b645f9eb81fb086a2e900827fbf577fb9e7"
+      "sha256": "53e30e9df2335385eddde4219c64393f956abc71e3c5d45e52e53b239b27bcf0"
     }
   ],
   "unknown_material_like": []

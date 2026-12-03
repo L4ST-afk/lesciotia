@@ -11,3 +11,7 @@ __pycache__/
 
 # selftest 装得下闸负例探针（跑完 finally 自删；强杀才残留，⛔ 不进公开仓）
 assets/layouts/_fitprobe.html
+
+# 本地执行器配置与回滚备份（过程件，⛔ 不进公开仓）
+.perch/
+*.bak-*

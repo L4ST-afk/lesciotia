@@ -1113,6 +1113,272 @@ def main():
                 shutil.copyfile(backup, metrics_path)
                 os.remove(backup)
 
+
+    # ── 2026-12-02 61201LO 改件（restyle）自检：四类手术／零漂移／可回滚／回读隔离 ──
+    rs = os.path.join(HERE, "restyle-deck.py")
+    lhg = os.path.join(HERE, "check-layout-health.py")
+    if os.path.isfile(rs) and os.path.isfile(lhg):
+        work = tempfile.mkdtemp(prefix="lescio-restyle-")
+
+        def run_tool(args, expect, label, must=()):
+            nonlocal ok
+            r = subprocess.run([sys.executable] + args, capture_output=True, text=True, timeout=180)
+            blob = (r.stdout or "") + (r.stderr or "")
+            if r.returncode != expect or any(m not in blob for m in must):
+                print("FAIL %s：rc=%s（盼 %s）%s" % (label, r.returncode, expect, blob[-240:]))
+                ok = False
+            else:
+                print("PASS %s" % label)
+            return blob
+
+        def el(eid, kind, x, y, w, h, font, text):
+            return {"id": eid, "kind": kind, "tag": "div", "x": x, "y": y, "w": w, "h": h,
+                    "font_pt": font, "text": text}
+
+        model = {
+            "canvas": {"w": 1280, "h": 720}, "format": "html", "source": "fixture",
+            "pages": [
+                {"index": 1, "title": "封面", "style": "cover", "canvas": {"w": 1280, "h": 720},
+                 "elements": [
+                     el("p1c1", "text", 40, 40, 1200, 90, 44, "封面标题"),
+                     el("p1c2", "text", 40, 150, 900, 40, 24, "副标题 2026"),
+                     el("p1c3", "text", 40, 230, 900, 120, 18, "正文若干字，用于版面读数。"),
+                     el("p1c4", "text", 40, 380, 900, 40, 14, "正文若干字，用于版面读数。"),
+                     el("p1c5", "image", 0, 0, 1280, 720, 0, "")]},
+                {"index": 2, "title": "小结", "style": "body", "canvas": {"w": 1280, "h": 720},
+                 "elements": [el("p2c1", "text", 40, 40, 600, 40, 18, "小结")]},
+                {"index": 3, "title": "章节", "style": "section", "canvas": {"w": 1280, "h": 720},
+                 "elements": [el("p3c1", "text", 500, 300, 300, 60, 32, "第二章 展开")]},
+            ]}
+        mpath = os.path.join(work, "model.json")
+        with open(mpath, "w", encoding="utf-8") as fh:
+            json.dump(model, fh, ensure_ascii=False)
+
+        html_path = os.path.join(work, "deck.html")
+        with open(html_path, "w", encoding="utf-8") as fh:
+            fh.write("<!DOCTYPE html><html><head><meta charset='utf-8'></head><body>"
+                     "<div class='deck'>"
+                     "<section class='slide' data-style='cover' data-title='封面'>"
+                     "<div>封面标题</div><div>副标题 2026</div><div>正文若干字，用于版面读数。</div>"
+                     "<div>正文若干字，用于版面读数。</div><img src='x.png' alt=''></section>"
+                     "<section class='slide' data-style='body' data-title='小结'><div>小结</div></section>"
+                     "<section class='slide' data-style='section' data-title='章节'><div>第二章 展开</div></section>"
+                     "</div></body></html>")
+
+        def plan_of(intensity, name):
+            out = os.path.join(work, name)
+            run_tool([rs, "plan", "--input", html_path, "--model", mpath,
+                      "--intensity", intensity, "--out", out], 0, "改件 plan 出得来（%s）" % intensity)
+            with open(out, encoding="utf-8") as fh:
+                return out, json.load(fh)
+
+        p_light, d_light = plan_of("light", "plan-light.json")
+        p_med, d_med = plan_of("medium", "plan-med.json")
+        p_heavy, d_heavy = plan_of("heavy", "plan-heavy.json")
+
+        if (d_light["merges"] or d_light["reorder"] or
+                any(o["surgery"] not in ("delete", "align") for o in d_light["ops"])):
+            print("FAIL 轻改越档：出现了并页／重排／hierarchy／ratio")
+            ok = False
+        elif len(d_light["ops"]) > len(d_med["ops"]) or len(d_med["ops"]) > len(d_heavy["ops"]):
+            print("FAIL 三档改动量不是递增：轻 %d／中 %d／重 %d"
+                  % (len(d_light["ops"]), len(d_med["ops"]), len(d_heavy["ops"])))
+            ok = False
+        elif d_heavy.get("reorder") is None:
+            print("FAIL 重排档没排出页序：fixture 的 section 页在后，应重排")
+            ok = False
+        else:
+            print("PASS 三档强度：轻改不并页不改序且改动量最小，重排档排出页序")
+
+        bad = json.loads(json.dumps(d_light))
+        bad["ops"][0]["surgery"] = "改文案"
+        bad_path = os.path.join(work, "plan-bad.json")
+        with open(bad_path, "w", encoding="utf-8") as fh:
+            json.dump(bad, fh, ensure_ascii=False)
+        run_tool([rs, "apply", "--plan", bad_path, "--out", os.path.join(work, "bad.html")],
+                 2, "plan schema 拒收第五类手术（改文案）", ("拒收", "ops[0]"))
+
+        norb = json.loads(json.dumps(d_heavy))
+        norb["readback"]["required"] = False
+        norb_path = os.path.join(work, "plan-norb.json")
+        with open(norb_path, "w", encoding="utf-8") as fh:
+            json.dump(norb, fh, ensure_ascii=False)
+        run_tool([rs, "apply", "--plan", norb_path, "--out", os.path.join(work, "norb.html")],
+                 2, "重排档缺回读被拒", ("readback",))
+
+        run_tool([rs, "apply", "--plan", os.path.join(work, "no-such-plan.json")],
+                 2, "无 plan 拒改", ("没有 plan",))
+
+        out_prod = os.path.join(work, "deck-restyled.html")
+        before_sha = __import__("hashlib").sha256(open(html_path, "rb").read()).hexdigest()
+        run_tool([rs, "apply", "--plan", p_light, "--out", out_prod], 0,
+                 "轻改落产物：原件只读、产物另存")
+        with open(out_prod, encoding="utf-8") as fh:
+            prod = fh.read()
+        after_sha = __import__("hashlib").sha256(open(html_path, "rb").read()).hexdigest()
+        if before_sha != after_sha or "封面标题" not in prod or "restyled" in html_path:
+            print("FAIL 改件动了原件或丢了文本")
+            ok = False
+
+        part = os.path.join(work, "deck-cut.html")
+        run_tool([rs, "apply", "--plan", p_light, "--out", part, "--interrupt-after", "1"],
+                 75, "模拟中断：原件哈希不变、产物不落")
+        if before_sha != __import__("hashlib").sha256(open(html_path, "rb").read()).hexdigest() or os.path.exists(part):
+            print("FAIL 中断后原件变了或产物落了盘")
+            ok = False
+
+        pa = json.loads(json.dumps(model))
+        pa["pages"][0]["elements"][2]["text"] = "正文若干字，用于版面读数 2027。"
+        pa_path = os.path.join(work, "model-after.json")
+        with open(pa_path, "w", encoding="utf-8") as fh:
+            json.dump(pa, fh, ensure_ascii=False)
+        run_tool([rs, "parity", "--before", mpath, "--after", pa_path], 1,
+                 "内容对账：数字一改就红", ("numbers",))
+
+        bad_pdf = os.path.join(work, "deck.pdf")
+        open(bad_pdf, "wb").write(b"%PDF-1.4")
+        run_tool([lhg, bad_pdf], 2, "入口分级：PDF 拒收并点名依赖", ("结构重建双入口",))
+        run_tool([rs, "plan", "--input", bad_pdf, "--intensity", "light",
+                  "--out", os.path.join(work, "pdf-plan.json")], 2,
+                 "入口分级：restyle 也不收 PDF", ("结构重建双入口",))
+
+        diff_bad = {"round": 1, "items": [{"page": 1, "issue": "misalign", "current": "x=40",
+                                            "expected": "x=0", "criterion": "L2-4",
+                                            "instruction": "再往左一点"}]}
+        db_path = os.path.join(work, "diff-bad.json")
+        with open(db_path, "w", encoding="utf-8") as fh:
+            json.dump(diff_bad, fh, ensure_ascii=False)
+        run_tool([rs, "review", "--diff", db_path], 2,
+                 "回读隔离：拒收自然语言字段", ("非结构化字段",))
+
+        diff_ok = {"round": 1, "reviewer": "fixture-multimodal",
+                   "items": [{"page": 1, "issue": "misalign", "current": "x=40",
+                              "expected": "x=0", "criterion": "L2-4"}]}
+        dok = os.path.join(work, "diff-ok.json")
+        with open(dok, "w", encoding="utf-8") as fh:
+            json.dump(diff_ok, fh, ensure_ascii=False)
+        run_tool([rs, "review", "--diff", dok], 0, "回读单：结构化 diff 收下")
+
+        r = subprocess.run([sys.executable, lhg, "--model", mpath, "--json"],
+                           capture_output=True, text=True, timeout=120)
+        try:
+            rep = json.loads(r.stdout)
+            row = rep["pages"][0]
+            need = {"columns", "spacing_cv", "centroid_offset", "levels", "size_ratio", "repeat_rate"}
+            if not need.issubset(row):
+                print("FAIL 诊断表缺列：%s" % sorted(need - set(row)))
+                ok = False
+            else:
+                print("PASS 诊断表七列齐全（跨列／间距／重心／层级／字号比／重复率）")
+        except Exception as exc:
+            print("FAIL 诊断 JSON 解析不了：%s" % exc)
+            ok = False
+
+        shutil.rmtree(work, ignore_errors=True)
+
+    # ── 2026-12-02 61201LN 大纲蒸馏（outline）自检：逐页判据／点页返修／一次确认 ──
+    og = os.path.join(HERE, "check-outline.py")
+    fx = os.path.join(os.path.dirname(HERE), "tests", "outline")
+    if os.path.isfile(og) and os.path.isdir(fx):
+        work = tempfile.mkdtemp(prefix="lescio-outline-")
+        good = os.path.join(fx, "outline-good.md")
+        bad = os.path.join(fx, "outline-bad.md")
+        source = os.path.join(fx, "source.md")
+
+        def run_og(args, expect, label, must=()):
+            nonlocal ok
+            r = subprocess.run([sys.executable, og] + args, capture_output=True, text=True, timeout=120)
+            blob = (r.stdout or "") + (r.stderr or "")
+            miss = [m for m in must if m not in blob]
+            if r.returncode != expect or miss:
+                print("FAIL %s：rc=%s（盼 %s）缺 %s：%s"
+                      % (label, r.returncode, expect, miss, blob[-240:]))
+                ok = False
+            else:
+                print("PASS %s" % label)
+            return blob
+
+        run_og(["check", "--outline", good, "--source", source], 0,
+               "合格大纲：逐页全绿且证据 5/5", ("全绿", "证据命中：5/5"))
+
+        blob = run_og(["check", "--outline", bad, "--source", source], 1,
+                      "目录复述负样本：判红并点名类型",
+                      ("D6-3", "D2-1", "D1-2"))
+        hit_pages = sum(1 for line in blob.splitlines() if "红：" in line)
+        pages_named = all(re.search(r"^\s*%d\s" % n, blob, re.M) for n in range(1, 6))
+        if hit_pages < 3 or not pages_named:
+            print("FAIL 目录复述负样本命中页数不足 3（%d 页，逐页行齐=%s）"
+                  % (hit_pages, pages_named))
+            ok = False
+        else:
+            print("PASS 目录复述负样本命中 5 页（≥3 页且逐页给行）")
+
+        run_og(["check", "--outline", os.path.join(fx, "outline-hedge.md"), "--source", source], 0,
+               "证据标待证：放行但不算命中（4/5）", ("4/5", "待证"))
+        run_og(["check", "--outline", os.path.join(fx, "outline-miss.md"), "--source", source], 1,
+               "指针落空未标待证：判红", ("D2-2",))
+
+        src_text = open(good, encoding="utf-8").read()
+        rep = os.path.join(work, "r1.md")
+        run_og(["repair", "--outline", good, "--page", "4", "--patch", os.path.join(fx, "patch4.json"),
+                "--out", rep, "--source", source, "--recheck"], 0,
+               "点页返修：只重判第 4／5 页且全绿", ("rechecked_pages",))
+        new_text = open(rep, encoding="utf-8").read()
+
+        def split_pages(t):
+            parts = re.split(r"^(?=## 第\d+页)", t, flags=re.M)
+            return {int(re.match(r"## 第(\d+)页", b).group(1)): b for b in parts if re.match(r"## 第\d+页", b)}
+
+        old_pg, new_pg = split_pages(src_text), split_pages(new_text)
+        head_same = src_text.split("## 第4页")[0] == new_text.split("## 第4页")[0]
+        unchanged_others = all(old_pg[n] == new_pg[n] for n in old_pg if n not in (4, 5))
+        p5_same_except_carry = (
+            re.sub(r"^- 承接：.*$", "", old_pg[5], flags=re.M)
+            == re.sub(r"^- 承接：.*$", "", new_pg[5], flags=re.M))
+        changed = [(a, b) for a, b in zip(src_text.splitlines(), new_text.splitlines()) if a != b]
+        if (not head_same or not unchanged_others or not p5_same_except_carry
+                or old_pg[4] == new_pg[4] or len(changed) > 3
+                or len(src_text.splitlines()) != len(new_text.splitlines())):
+            print("FAIL 点页返修越界：头不变=%s 其余页不变=%s 第5页仅承接变=%s 改动 %d 行"
+                  % (head_same, unchanged_others, p5_same_except_carry, len(changed)))
+            ok = False
+        else:
+            print("PASS 点页返修只改 %d 行（第 4 页标题／主张＋第 5 页承接），其余页字节级不变" % len(changed))
+
+        d5 = os.path.join(work, "d5.md")
+        open(d5, "w", encoding="utf-8").write(src_text.replace("5 分钟 × 1 页/分钟 = 5 页",
+                                                               "8 分钟 × 1 页/分钟 = 5 页"))
+        run_og(["check", "--outline", d5, "--source", source], 1,
+               "页数算式不自洽：判红 D5-2", ("D5-2",))
+        run_og(["check", "--outline", good, "--source", source, "--minutes", "12"], 0,
+               "覆盖时长 12 分钟：重算并报差 7 页", ("应 12 页", "差 7 页"))
+
+        run_og(["confirm", "--outline", good, "--source", source,
+                "--candidates", os.path.join(fx, "candidates-unsigned.json")], 0,
+               "交付分档：未签 → 可审", ("可审",))
+        run_og(["confirm", "--outline", good, "--source", source,
+                "--candidates", os.path.join(fx, "candidates.json")], 0,
+               "交付分档：已签 → 可交", ("可交",))
+        chosen = os.path.join(work, "chosen.md")
+        run_og(["confirm", "--outline", good, "--source", source,
+                "--candidates", os.path.join(fx, "candidates.json"),
+                "--choose", "1:B,5:B", "--apply-out", chosen], 0,
+               "人签选择后零改稿落地并重判绿", ("选择落盘", "pass"))
+
+        badc = os.path.join(work, "bad-cand.json")
+        with open(badc, "w", encoding="utf-8") as fh:
+            json.dump({"signed": True, "items": [{"page": 1, "field": "标题",
+                                                  "options": ["市场现状", "老管网吃掉一半预算"]}]},
+                      fh, ensure_ascii=False)
+        run_og(["confirm", "--outline", good, "--source", source, "--candidates", badc], 2,
+               "人签候选不过闸：拒收，不许把标签当选项", ("没过闸",))
+
+        legacy = os.path.join(os.path.dirname(HERE), "references", "outline-template.md")
+        run_og(["check", "--outline", legacy], 2,
+               "旧模板只有骨架：rc=2 明示不可直接交付", ("骨架", "不能直接当大纲交付"))
+
+        shutil.rmtree(work, ignore_errors=True)
+
     print("PASS 冒烟自检" if ok else "FAIL 冒烟自检")
     return 0 if ok else 1
 

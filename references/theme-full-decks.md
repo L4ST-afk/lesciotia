@@ -69,7 +69,7 @@
 ## 模板页照样不许绕过 token（中文混排）
 
 模板没有私有 CSS 之后，混排仍可能被**页内手写样式**破坏——一个 `style="font-family:…"`
-就够。`base.css` 里写着「罗蛇 T07：中文不用负字距」、`--letter-tight: 0`、
+就够。`base.css` 里写着「T07：中文不用负字距」、`--letter-tight: 0`、
 `text-autospace`、`line-break: strict`，页内写死等于把已修好的判据改回去。三类必须走 token：
 
 | 写死的形态 | 后果 | 应该写成 |

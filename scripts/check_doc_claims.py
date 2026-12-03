@@ -298,6 +298,10 @@ def check_dangling(problems: list[str]) -> int:
             continue
         if _skipped(p) or p.resolve() == SELF:
             continue
+        # 变更台账是史料：条目里提到的「曾加入／已撤下」的件不是当前功能引用，
+        # 不对其做悬空断言（与 SELFTEST.md 历史读数同口径）。
+        if p.name in ('CHANGELOG.md', 'CHANGELOG.en.md'):
+            continue
         n += 1
         rel = p.relative_to(ROOT)
         for ref in pat.findall(p.read_text(encoding='utf-8', errors='replace')):

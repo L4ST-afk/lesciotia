@@ -15,7 +15,7 @@
 | 脚本 | 用途 | 依赖 |
 |---|---|---|
 | `scripts/md2deck.py` | **Markdown 入口**：`.md` → 单册 HTML（`#` 封面 / `##` 切页；≥2 图→image-set 族（窄图过半→image-phone；4-5 张→band bento 主图 2×2；≤3 张→gal three），代码块→code，表→split，列表→text 卡列、编号≥3→process、单图→image-single、纯引用→quote、`###` 分节各自成页；首部 `<!-- nav: 序 > 现状 -->` + 每页 `<!-- sec: 现状 -->` 长出册级导航条（`nav-block:` 出色块型）；页级 `<!-- layout: ride|cols3|bleed|gantt|modules|arc|timeline-arc -->` 与 `<!-- chips: A｜B｜C -->` 出反哺六式，字段全角「｜」切；甘特按表的起止日期算月份刻度，弧线的 clipPath 与时间轴的贝塞尔坐标都由 Python 算好再写进页里，`band` 挂页底口号带，`---` 分隔线不再进正文；C 侧对应降级并在导出时打印；`--inline` 走 `build-deck.py` 出单文件；`--pptx` 把同一份 md 映射成 C 出口 spec 并调 `export-pptx.py`（cover/bullets/quote/table/end/figure 有对应，图组与代码页跳过并列出；长句自动拆「主句+小注」）。只认这几条映射，装不下仍要跑 `check-fit.py` | 无 |
-| `scripts/build-deck.py` | 把 B 出口的 deck 内联成**单文件 HTML**（css/js/本地图全内联，主题收敛）；打包前先扫**中文半角标点**（罗蛇 T03，`--allow-punct` 降级为警告） | 无 |
+| `scripts/build-deck.py` | 把 B 出口的 deck 内联成**单文件 HTML**（css/js/本地图全内联，主题收敛）；打包前先扫**中文半角标点**（T03，`--allow-punct` 降级为警告） | 无 |
 | `scripts/render-png.sh` | headless Chrome 逐页截图（QA 与 A 出口的图片核验） | Google Chrome / Chromium |
 | `scripts/selftest.py` | **冒烟自检**：编译全部脚本＋入口 `--help` 探测，并对瓦作/位图/染层三道闸跑负例（3＋5＋4 条），另加布尔数值、双出口漂移、morph 配对（正例必须配、跨页型零同名必须红）、曲线布尔（装了 pathops 就与解析 lens 对账；`curves=require` 在屏蔽 pathops 的环境里必须红）与 PPTX→HTML（页数与文字必须过来）、往返闭环（改字后几何指纹必须一模一样）；⛔ 只证「脚本没坏到语法都过不去」，不证业务口径 | 无 |
 | `scripts/check-installed-fonts.py` | **系统字体分发检查**：`local()` 族名与 `unicode-range` 是否撑得住（han-only 主题的标点回落），`--html` 出浏览器实测页 | 无 |
@@ -36,7 +36,7 @@
 | `scripts/check-shape-parity.py` | **几何三出口对账闸**（P0）：出件 pptx × 降级声明表逐页逐形状对账。硬判据三条——G1c 图片圆角（读 `roundRect` 的 `adj` 反算 r，与 CSS `--radius` 换算值比，差 ≤0.5px）、G9 bento 主图宽占比（0.60±0.01）、G10 图片纵横比（与源图差 ≤0.5%）；外加声明覆盖（`DECLARABLE` 七项须有 schema 六字段行）。**坐标系显式写死**：CSS 1920×1080 → PPT 1600×900，系数 0.8333，⛔ 不靠注释。退出码三态带子码：`0` 无 FAIL / `1` 有 FAIL（含该有声明却没有）/ `2a` 环境错 / `2b` 输入错（画布不符＝两件不同册）；子码同时进 stderr 与 `--json` 的 `subcode` | python-pptx |
 | `scripts/verify-pptx-editable.py` | 判一份 pptx 是否**真可编辑**（形状层：每页文本形状数 + 整页位图占比） | python-pptx |
 | `scripts/merge-to-pdf.py` | 逐页 PNG → PDF | Pillow |
-| `scripts/check_doc_claims.py` | **维护闸**：文档里写的数字/名字/路径逐条对回磁盘事实；另含**罗蛇字符级红线 T07/T08**（中文容器的负字距与假斜体，含内联 `style` 与代码注释豁免）（改完文档必跑，见下方体量段） | 无 |
+| `scripts/check_doc_claims.py` | **维护闸**：文档里写的数字/名字/路径逐条对回磁盘事实；另含**字符级红线 T07/T08**（中文容器的负字距与假斜体，含内联 `style` 与代码注释豁免）（改完文档必跑，见下方体量段） | 无 |
 | `scripts/gen-theme-slices.py` | 从九份预览板截「风格切片」写 `docs/themes/<slug>.png`（隐藏字体提示条、固定裁切框 380,8–1520,700、缩到 900 宽），给 README 主页九宫格用 | Pillow + Chrome（走 `render-png.sh`） |
 | `scripts/gen-theme-preview.py` | 生成 B 出口主题预览 HTML（自包含单文件；三种 flavor 见 `references/theme-preview.md`，配色判据见 `references/palette-check.md`） | 无 |
 | 广寒专用预览生成器（文件已删） | 已于 1.2.81 撤除：广寒大道改走 `scripts/gen-theme-preview.py` 的 `guanghan-ave` 分支，不再单开版式 | 无 |

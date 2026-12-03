@@ -400,8 +400,7 @@ h3,.h3,h4,.h4{font-weight:700}
 /* 大尺寸 CTA：240×64 的真路径胶囊（超椭圆端 n=2.4）。端头比半圆略满一点，
    直段与端头之间不再有曲率跳变——`border-radius` 做不出这个形状（Chrome 的
    `superellipse()` 参数语义不同，会直接画成"板"）。
-   ⛔ 只给固定尺寸用：路径按 240×64 算死，改宽改高必须用
-   `浮龟Vudgio/scripts/squircle_path.mjs --width W --height H --radius H/2 --n 2.4` 重生成。
+   ⛔ 只给固定尺寸用：路径按 240×64 算死，改宽改高要按新宽高与半径重算超椭圆路径。
    ⛔ 别套在流式胶囊上——宽度一变，端头就被拉扁。 */
 .cta-hero{
   position:relative;display:inline-block;width:240px;height:64px;

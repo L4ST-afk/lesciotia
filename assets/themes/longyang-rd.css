@@ -1,0 +1,423 @@
+/* theme: longyang-rd - 龙阳路 Longyang Rd ｜ Y2K 淡紫铬壳遥测 HUD · 低空飞行 · 2002 无参照物的未来
+   命名：上海浦东 · 龙阳路（地铁 2/7/16/18 号线换乘枢纽，世界第一条商业高速磁浮示范线西端起点）。
+         2002-12-31 通车，德国 Transrapid SMT，龙阳路 ↔ 浦东机场约 30.5 km、7 分 20 秒，
+         商业运营时速 431 km/h（2003-11-12 试验 501 km/h），磁浮离地约 1 cm，无轮轨接触。
+   母题意象（本作要传达的不是列车造型，是那次搭乘的身体感）：
+         ① 静漂（levitation）：车体不接触轨道，加速没有铁轨接缝的哐当声——
+            界面上一切都「浮」在一层空气垫层上：面板与白场底之间留 1px 悬浮缝，投影是
+            贴近底缘的一圈浅紫灰晕，不是落地的重压；高起的部件只被托起 2px，像被磁场顶起来。
+         ② 失重（weightlessness）：被推着走、脚下不实；竖向节奏是水平滑轨而非竖向堆叠，
+            块体有前后错层与轻微漂移偏移，留白里悬着几道低 α 的水平速度线。
+         ③ 脱节重构（distance unplugged）：物理距离与心理距离在这 8 分钟里快速脱节——
+            车外景物齐刷刷甩向后，目光在车厢速度屏与窗外之间来回切。界面用「断开的滑轨／
+            断口导航」与一条细轨线表达：两点之间被悬浮位移连起来，而不是贴着一张平面。
+         ④ 2002 无参照物：当年中国没有任何可比的东西——这是一种「借来的未来」：
+            德国磁浮技术 + 千禧年 Y2K 金属未来主义 + 冷白站厅，冷、轻、安静、带一点过早的科幻。
+   视觉定位（与近邻两作彻底拉开）：
+         · 不是广兰路的 Aqua 果冻：本作是亮冷白场，面板是白／淡紫铬半透壳，紫灰细边、
+           硬边高光、工程微直角；没有水线气泡、没有柔化白瓷托。
+         · 不是音像城的深海磷光屏：本作无磷光字晕、无扫描线、无水光焦散、无暗角、
+           无深色屏幕自发光；光是铬面反射的冷白与淡紫，深墨字压亮底。
+   Y2K 淡紫铬金属语汇（1997–2004 千禧未来主义）：
+         铬银渐变（亮白→冷银→灰钢）、薰衣草淡紫 → 灰紫渐变、紫蓝强调、半透明硬塑料壳、
+         液体金属高光、宽体技术无衬线 + 等宽读数、HUD 数据叠加（编号／条码／点阵／十字走线）、
+         线框网格与轨道线；第三色只做小面积指认（淡紫粉细条），⛔ 不铺面、不做霓虹大色块。
+   四条物理纪律：
+         ① 浮有缝：每个浮起件与底之间留 1px 空隙 + 一圈贴底浅晕，投影不压成一团。
+         ② 线走水平：速度线、滑轨、分隔都沿水平方向；竖向堆叠让位给横向滑行。
+         ③ 铬为面、紫为骨：铬银白壳压面板与边框，紫蓝压结构件与主边，淡薰衣草紫做次级，
+            淡紫粉只做卡顶细条（≤2% 面积）。
+         ④ 硬是底：微直角、硬边高光、细 1px 紫灰线；速度感靠位移与断口，不靠柔化与高饱和。
+   换轴登记：
+     amb-ok: accent/accent-3 | 紫蓝与深紫粉同属紫色一族（结构件 vs 卡顶 ≤2% 细条），不同框、面积悬殊、形状一整块一细条
+   骨架承 guanglan-rd.css：token 名、组件选择器、六档字号与 CJK 行盒补偿沿用，只换视觉。 */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#eef0f5;
+  --bg-soft:#e3e5ee;
+  --surface:rgba(255,255,255,.64);
+  --surface-2:rgba(169,166,214,.14);
+  /* 铬金属壳：顶缘一道硬白高光 → 白半透 → 下缘淡紫灰；外暗环是紫灰铬边 */
+  --aero-gloss:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.30) 10px,rgba(255,255,255,.14) 22px,rgba(255,255,255,.10) 50%,rgba(255,255,255,.16) 82%,rgba(255,255,255,.30) 100%);
+  --aero-rim:rgba(110,104,160,.24);
+  --aero-ring:0 0 0 1px rgba(99,89,189,.22);        /* 紫蓝铬环 */
+  --aero-ring-violet:0 0 0 1px rgba(182,176,226,.32); /* 淡薰衣草紫环 */
+  --aero-ring-coral:0 0 0 1px rgba(183,154,214,.30); /* 淡紫粉环 */
+  --aero-ink:rgba(80,74,130,.10);
+  /* 计量条（滑轨条）：白灰凹槽 + 紫凝胶车体，顶部一道硬高光，直角 */
+  --bar-track:repeating-linear-gradient(90deg,rgba(80,74,130,.14) 0 7px,rgba(0,0,0,0) 7px 12px),linear-gradient(180deg,rgba(255,255,255,.70) 0%,rgba(226,228,238,.50) 100%);
+  --bar-rim:rgba(255,255,255,.60);
+  --bar-well:rgba(80,74,130,.16);
+  --bar-rim-bottom:rgba(110,104,160,.16);
+  --bar-fill:linear-gradient(180deg,#c3bdee 0%,#8f82d8 46%,#6359bd 100%);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.60) 0,rgba(255,255,255,.22) 8px,rgba(255,255,255,.03) 14px,rgba(255,255,255,0) 100%);
+  --bar-fill-ring:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(40,32,90,.28),0 0 10px rgba(99,89,189,.20);
+  --bar-radius:3px;
+  --bar-border:1px solid rgba(110,104,160,.18);
+  --border:rgba(110,104,160,.22);
+  --border-strong:rgba(110,104,160,.38);
+  --text-1:#26262f;             /* 深墨：压冷白场 12:1 */
+  --text-2:#565664;             /* 灰紫：图注与副标题 */
+  --text-3:#828293;             /* 灰紫：读数与页脚 */
+  /* 三强调色按 L* 拉开：紫蓝 L*46 / 淡薰衣草紫 L*72 / 淡紫粉 L*66；第三色只做细条 */
+  --accent:#6359bd;             /* 紫蓝：结构件、链接下划线、主强调 */
+  --accent-2:#b6b0e2;           /* 淡薰衣草紫：次级标签、分类标记 */
+  --accent-3:#9c78c0;           /* 深紫粉：卡顶细条 / 轻提示，面积 ≤2% */
+  --accent-ink:#ffffff;          /* 主色实心块上的字：白 */
+  --good:#4fb896;
+  --warn:#d9a84e;
+  --bad:#d96a78;
+  /* 换乘线路指认色（龙阳路站 2/7/16/18 号线 + 磁浮线）：色相借官方线路色，降饱和、贴淡紫铬壳亮场；
+     只做线路编号点与小面积标识，⛔ 不铺面、不进主色板、不做状态色，各 chip 永不同框。
+     命名 route-* 而非 line-*：line-* 在色板闸里归品牌编码色做灰阶排序，线路码不参与那套排序。 */
+  --route-2:#8FB46E;      /* 2 号线 · 鼠尾草绿（官方浅草绿柔化） */
+  --route-7:#E08F4E;      /* 7 号线 · 陶橙（官方橙柔化） */
+  --route-16:#54B7A6;     /* 16 号线 · 雾中青（官方水青压深） */
+  --route-18:#BE9356;     /* 18 号线 · 暖沙金（官方土金棕柔化） */
+  --route-maglev:#2E8E82; /* 磁浮线 · 深松石（官方青绿压深） */
+  --grad:linear-gradient(135deg,#8f82d8 0%,#b6b0e2 34%,#d6d2f0 54%,#c9a8d8 76%,#b79ad6 100%);
+  --grad-soft:linear-gradient(135deg,#e6e4f2,#d8d6ea 58%,#ece4f0);
+  /* 工程微直角：不是广兰路的 20px 软圆角 */
+  --radius:6px;
+  --radius-sm:4px;
+  --radius-lg:10px;
+  --shadow:0 14px 30px rgba(70,64,110,.16),0 3px 10px rgba(99,89,189,.10);
+  --shadow-lg:0 26px 56px rgba(70,64,110,.22),0 8px 22px rgba(99,89,189,.12);
+  --font-sans:'Lato','华文黑体','STHeiti','Heiti SC','Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-display:'Nunito','PingFang SC','华文黑体','STHeiti','Heiti SC','Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,'华文黑体','STHeiti','Heiti SC',monospace;
+  --letter-tight:0;
+  --letter-normal:0;
+}
+
+html,body{
+  background:#eceaf3;
+  color:var(--text-1);
+  font-family:var(--font-sans);
+  font-weight:500;
+}
+
+body{background:linear-gradient(150deg,#eceaf3 0%,#e9e7f0 100%)}
+.deck{
+  background:
+    /* 线框网格：24px 节距，紫灰极低 α，HUD 量测底纹 */
+    repeating-linear-gradient(0deg,rgba(110,104,160,.06) 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(90deg,rgba(110,104,160,.06) 0 1px,transparent 1px 24px),
+    /* 两束淡紫光晕：左上薰衣草、右下灰紫，白场里的反射光 */
+    radial-gradient(60% 40% at 18% 8%,rgba(182,176,226,.20) 0%,rgba(182,176,226,0) 62%),
+    radial-gradient(56% 42% at 86% 92%,rgba(143,130,216,.13) 0%,rgba(143,130,216,0) 64%),
+    /* 水平速度带：车外甩向后的景物拖影，压中下部 */
+    linear-gradient(0deg,rgba(143,130,216,0) 0%,rgba(143,130,216,.08) 8%,rgba(182,176,226,.07) 16%,rgba(183,154,214,.05) 24%,rgba(183,154,214,0) 36%),
+    /* 冷白场底，带一点紫灰调 */
+    linear-gradient(168deg,#f0f1f6 0%,#eceaf3 50%,#e9e8f1 100%);
+}
+.slide{padding:80px 104px}
+
+h1.title,h2.title,.h1,.h2,h3,.h3,h4,.h4{
+  font-family:var(--font-display);
+  color:var(--text-1);
+}
+h1.title,.h1{font-weight:700;line-height:1.06}
+h2.title,.h2{font-weight:700;line-height:1.1}
+h3,.h3,h4,.h4{font-weight:700}
+.lede{color:var(--text-2);font-weight:500}
+.kicker,.eyebrow{
+  font-family:var(--font-mono);
+  font-weight:700;
+  color:var(--text-3);
+  letter-spacing:.08em;
+}
+
+/* 铬金属面板：白／淡紫半透壳 + 1px 紫灰边 + 顶缘硬高光；投影贴底浅紫灰晕，不落地重压 */
+.card{
+  background:var(--aero-gloss),linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.50) 46%,rgba(230,228,242,.42) 100%);
+  border:1px solid var(--aero-rim);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.70),
+    inset 0 -1px 0 rgba(110,104,160,.10),
+    var(--aero-ring),
+    0 16px 32px -14px rgba(70,64,110,.28),
+    0 4px 12px rgba(99,89,189,.08);
+  backdrop-filter:blur(14px) saturate(116%);
+  -webkit-backdrop-filter:blur(14px) saturate(116%);
+}
+.card-soft{
+  background:var(--aero-gloss),linear-gradient(180deg,rgba(182,176,226,.18) 0%,rgba(182,176,226,.08) 46%,rgba(120,110,170,.06) 100%);
+  border-color:var(--aero-rim);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.60),inset 0 -1px 0 rgba(182,176,226,.12),var(--aero-ring-violet),0 16px 32px -14px rgba(70,64,110,.24),0 4px 12px rgba(99,89,189,.10);
+}
+.card-outline{
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.28) 20%,rgba(255,255,255,.14) 44%,rgba(255,255,255,0) 100%),
+    linear-gradient(180deg,rgba(99,89,189,.10),rgba(80,74,130,.06));
+  border-color:rgba(99,89,189,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--aero-ring),0 10px 22px -16px rgba(70,64,110,.24);
+}
+.card-accent{
+  border-top:3px solid var(--accent-3);
+  border-left:0;
+  background:var(--aero-gloss),linear-gradient(180deg,rgba(183,154,214,.14) 0%,rgba(183,154,214,.06) 46%,rgba(120,80,130,.05) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(183,154,214,.12),
+    var(--aero-ring-coral),
+    0 -1px 0 rgba(183,154,214,.20),
+    0 16px 32px -14px rgba(70,64,110,.26);
+}
+.card-hover:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.62),var(--aero-ring),0 24px 42px -18px rgba(70,64,110,.32),0 6px 14px rgba(99,89,189,.12);transform:translateY(-2px)}
+
+/* 大板 .glass：悬浮在垫层上——上缘硬高光、中部铬壳透光、下缘接地反光；position:relative 不可省 */
+.glass{
+  position:relative;
+  border-radius:var(--radius-lg);
+  background:
+    linear-gradient(180deg,
+      rgba(255,255,255,.50) 0,
+      rgba(255,255,255,.36) 12px,
+      rgba(255,255,255,.22) 13px,
+      rgba(255,255,255,.18) calc(100% - 26px),
+      rgba(255,255,255,.16) calc(100% - 22px),
+      rgba(255,255,255,.26) calc(100% - 10px),
+      rgba(255,255,255,.40) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(112%);
+  backdrop-filter:blur(22px) saturate(112%);
+  border:1px solid rgba(110,104,160,.28);
+  box-shadow:
+    0 26px 56px rgba(70,64,110,.24),
+    inset 0 1px 0 rgba(255,255,255,.62),
+    inset 0 -1px 0 rgba(110,104,160,.12),
+    inset 0 0 0 1px rgba(255,255,255,.18);
+}
+
+/* 铬金属按钮：方角 4px（非全圆角胶囊），铬银渐变 + 顶部硬高光条；上下内距 10/14 补偿 CJK 字墨下沉 */
+.pill{
+  position:relative;
+  padding:10px 20px 14px;
+  border-radius:var(--radius-sm);
+  font-family:var(--font-sans);
+  font-weight:700;
+  font-size:var(--t-cap);
+  color:#1c242c;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.30) 0,rgba(255,255,255,.10) 8px,rgba(255,255,255,0) 12px),
+    linear-gradient(180deg,#f2f4f8 0,#ccd2dc 14px,#a6b0be 38%,#8894a4 62%,#6e7c8c 78%,#93a2b2 92%,#ccd6de 100%);
+  border:1px solid rgba(60,72,88,.40);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.60),
+    inset 0 -1px 0 rgba(40,50,64,.26),
+    0 7px 18px rgba(70,64,110,.18),
+    0 2px 4px rgba(99,89,189,.08);
+}
+.pill-accent{
+  position:relative;
+  padding:10px 20px 14px;
+  border-radius:var(--radius-sm);
+  font-family:var(--font-sans);
+  font-weight:700;
+  font-size:var(--t-cap);
+  color:#ffffff;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.06) 8px,rgba(255,255,255,0) 12px),
+    linear-gradient(180deg,#a9a1e6 0,#7e72d4 16px,#6359bd 38%,#4f45a8 62%,#3f368c 78%,#6a5fc0 92%,#9aa0e0 100%);
+  border:1px solid rgba(40,32,90,.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.40),
+    inset 0 -1px 0 rgba(28,22,70,.28),
+    0 7px 18px rgba(70,64,110,.22),
+    0 2px 4px rgba(99,89,189,.12);
+}
+.pill-good{
+  position:relative;
+  padding:10px 20px 14px;
+  border-radius:var(--radius-sm);
+  font-family:var(--font-sans);
+  font-weight:700;
+  font-size:var(--t-cap);
+  color:#04281e;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.06) 8px,rgba(255,255,255,0) 12px),
+    linear-gradient(180deg,#a9ecd2 0,#57cba0 16px,#27a87e 38%,#178a66 62%,#0f6e50 78%,#2a9a76 92%,#7cd6b4 100%);
+  border:1px solid rgba(6,64,44,.50);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.50),
+    inset 0 -1px 0 rgba(4,36,26,.28),
+    0 7px 18px rgba(70,64,110,.18),
+    0 2px 4px rgba(79,184,150,.10);
+}
+/* 金属压印态：按下时高光下沉、投影收窄、整体沉 1px——铬按钮被按下去的那一瞬 */
+.pill:active,.pill-accent:active,.pill-good:active{
+  transform:translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(40,50,64,.30),
+    0 3px 8px rgba(70,64,110,.22),
+    0 1px 2px rgba(99,89,189,.08);
+}
+
+.divider{background:var(--border)}
+/* 铬玻璃棒：一道有厚度的水平高光条（滑轨感），直角 */
+.divider-accent{
+  height:6px;width:72px;border-radius:var(--radius-sm);
+  background:linear-gradient(180deg,#c3bdee 0%,#8f82d8 46%,#6359bd 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.50),inset 0 -1px 3px rgba(40,32,90,.30),0 1px 2px rgba(70,64,110,.20);
+}
+
+.deck-header,.deck-footer{
+  font-family:var(--font-mono);
+  letter-spacing:.06em;
+  color:var(--text-3);
+}
+.progress-bar > span{background:linear-gradient(180deg,#c3bdee 0%,#8f82d8 55%,#6359bd 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.50),0 0 0 1px rgba(99,89,189,.16)}
+
+/* 选项：亮白底盘铬面，判对/选错换凝胶糖（方角，同一套硬反光） */
+.quiz-opt{
+  border:1px solid rgba(110,104,160,.22);
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.42) 54%,rgba(230,228,242,.36) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.50),
+    inset 0 -4px 0 rgba(182,176,226,.06),
+    0 1px 0 rgba(255,255,255,.30),
+    0 12px 26px rgba(70,64,110,.16),
+    0 3px 7px rgba(70,64,110,.10);
+  font-family:var(--font-sans);
+  font-weight:700;
+}
+.quiz-opt:hover{
+  border-color:rgba(99,89,189,.55);
+  background:linear-gradient(180deg,rgba(182,176,226,.16) 0%,rgba(182,176,226,.07) 58%,rgba(120,110,170,.06) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.44),
+    inset 0 -4px 0 rgba(182,176,226,.06),
+    0 0 0 1px rgba(99,89,189,.18),
+    0 14px 28px rgba(70,64,110,.18);
+}
+.quiz-opt.correct{
+  border:1px solid rgba(23,138,102,.52);
+  color:#04281e;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.06) 4px,rgba(255,255,255,.02) 9px,rgba(255,255,255,0) 11px),
+    linear-gradient(180deg,#a9ecd2 0,#57cba0 9px,#27a87e 10.5px,#178a66 32%,#0f6e50 46%,#178a66 58%,#0f6e50 70%,#178a66 78%,#2a9a76 86%,#7cd6b4 93%,#c4efdd 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.50),inset 0 -8px 16px -12px rgba(4,36,26,.24),0 9px 20px rgba(70,64,110,.16),0 3px 6px rgba(79,184,150,.10);
+}
+.quiz-opt.chosen-wrong{
+  border:1px solid rgba(194,60,76,.52);
+  color:#5c141f;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.18) 0,rgba(255,255,255,.05) 4px,rgba(255,255,255,.02) 9px,rgba(255,255,255,0) 11px),
+    linear-gradient(180deg,#f6a9b3 0,#e05868 9px,#cf3c50 10.5px,#c22c40 32%,#a81f34 46%,#9c1a2e 58%,#861626 70%,#a82a3e 78%,#cb485e 86%,#ea8a98 93%,#f6c4cc 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -8px 16px -12px rgba(58,4,12,.26),0 9px 20px rgba(70,64,110,.16),0 3px 6px rgba(217,106,120,.10);
+}
+
+.quiz-reveal{border-top:3px solid var(--accent);background:var(--aero-gloss),linear-gradient(180deg,#eceaf4,#e6e4f0);box-shadow:inset 0 1px 0 rgba(255,255,255,.50),var(--aero-ring)}
+
+/* 相框：铬框 + 半透明壳，像把人像卡进一块金属亚克力 */
+.img-frame{
+  border-radius:var(--radius);
+  padding:8px;
+  background:var(--aero-gloss),linear-gradient(180deg,rgba(255,255,255,.62),rgba(230,228,242,.42));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--aero-ring),0 16px 32px -14px rgba(70,64,110,.24);
+}
+.mono{font-family:var(--font-mono)}
+
+/* 字号与间距：六档收口，基准在 .slide */
+h1.title,.h1{font-size:var(--t-h1);margin:32px 0 16px}
+h2.title,.h2{font-size:var(--t-h2);margin:24px 0 12px}
+h3,.h3{font-size:var(--t-h4);margin:0 0 12px}
+h4,.h4{font-size:var(--t-body-sm);margin:0 0 8px}
+.lede{font-size:var(--t-body-sm);margin-top:16px}
+.eyebrow{font-size:var(--t-cap)}
+.kicker{font-size:var(--t-cap)}
+.pill{font-size:var(--t-cap);padding:10px 18px 14px}
+.img-cap{font-size:var(--t-cap)}
+.img-tag{font-size:var(--t-cap);padding:8px 16px}
+.deck-header,.deck-footer{font-size:var(--t-cap)}
+.card{padding:32px 40px}
+.row,.grid{gap:32px}
+.notes-overlay{font-size:var(--t-cap)}
+
+/* 链接：正文语境不拿品牌色当文字色，改主文字色 + 品牌色下划线 */
+a{color:var(--text-1);text-decoration-color:var(--accent)}
+
+/* ============ 组件类（cp-*） ============ */
+/* 次按钮：铬描边幽灵，紫蓝 */
+.cp-btn-2{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:10px 22px;border-radius:var(--radius-sm);font-size:var(--t-cap);font-weight:700;
+  color:var(--accent);background:rgba(255,255,255,.40);border:1.5px solid var(--accent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.44);
+}
+/* 轻警示细条：淡紫粉，只作卡顶细条 */
+.cp-alert{width:64px;height:10px;border-radius:var(--radius-sm);background:var(--accent-3);box-shadow:0 3px 8px rgba(183,154,214,.28)}
+/* 分类标签：淡薰衣草紫小面积标记，深墨字 */
+.tag-chip{background:var(--accent-2);color:#2c2746;box-shadow:0 3px 8px rgba(99,89,189,.18)}
+/* 换乘线路 chip：左一颗线路色点 + 线路号；色点取 --line-* 指认色，壳体沿用铬白半透与紫灰细边 */
+.line-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.44);border:1px solid rgba(110,104,160,.26);font-size:var(--t-cap);
+  color:var(--text-1);box-shadow:inset 0 1px 0 rgba(255,255,255,.44)}
+.line-chip i{width:9px;height:9px;border-radius:50%;background:var(--route-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.line-chip[data-line="7"] i{background:var(--route-7)}
+.line-chip[data-line="16"] i{background:var(--route-16)}
+.line-chip[data-line="18"] i{background:var(--route-18)}
+.line-chip[data-line="maglev"] i{background:var(--route-maglev)}
+/* 导航未选中项：紫蓝描边幽灵 */
+.pill-ghost{color:var(--accent);background:rgba(255,255,255,.40);border:1.5px solid rgba(99,89,189,.46);box-shadow:inset 0 1px 0 rgba(255,255,255,.44)}
+/* 已选锚点：实心主色方角条 */
+.cp-anchor{
+  display:inline-block;padding:7px 16px;border-radius:var(--radius-sm);font-size:var(--t-cap);font-weight:700;
+  color:var(--accent-ink);background:var(--accent);box-shadow:0 4px 10px rgba(70,64,110,.22);
+}
+/* 进度条 */
+.cp-progress{height:8px;border-radius:var(--radius-sm);background:rgba(99,89,189,.14);overflow:hidden}
+.cp-progress span{display:block;height:100%;width:62%;border-radius:var(--radius-sm);background:var(--accent)}
+/* 导航条：铬金属横条（.g-nav 用它） */
+.cp-steel{
+  background-color:var(--bg-soft);
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.34),rgba(120,110,170,.08) 58%,rgba(80,74,130,.10)),
+    radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.30),rgba(255,255,255,0) 62%);
+  border-bottom:1px solid rgba(99,89,189,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.44),inset 0 -1px 0 rgba(110,104,160,.10);
+}
+/* 转角砖：铬金属砖拼贴，微直角硬反光 */
+.cp-tile{
+  background-color:var(--bg-soft);
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 23px,rgba(99,89,189,.16) 23px 24px),
+    repeating-linear-gradient(90deg,transparent 0 23px,rgba(99,89,189,.16) 23px 24px),
+    radial-gradient(90% 70% at 30% 10%,rgba(255,255,255,.34),rgba(255,255,255,0) 66%),
+    linear-gradient(150deg,#e6e4f2,#dcd9ec 60%,#e2e0ee);
+}
+
+/* ===== 导航族（2026-12-03）：**断口滑轨** ==================================
+   材料：铬金属 + 悬浮空气。形态：每节是一枚漂在滑轨上的方角铬条，节与节之间留断口；
+   当前节被磁浮托起 2px，套一圈 1px 紫蓝环 + 浅紫晕，读作「它被顶起来了」。
+   未选中项不加光环；⛔ 浮起量不超过 2px，铬条会离轨。 */
+.deck-nav{height:40px;gap:10px;align-items:center;letter-spacing:.06em}
+.deck-nav .nv{padding:5px 16px 7px;border-radius:var(--radius-sm);
+  background:linear-gradient(180deg,rgba(255,255,255,.40),rgba(255,255,255,.14));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.44),inset 0 -1px 0 rgba(99,89,189,.16),
+             0 2px 8px rgba(70,64,110,.14));color:var(--text-2)}
+.deck-nav .nv.on{color:var(--accent);transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.44),0 0 0 1px rgba(99,89,189,.42),0 8px 18px -6px rgba(99,89,189,.40)}
+.deck-nav .nv.on::after{display:none}
+
+/* ===== 表族：**悬浮层压表** =====
+   表头一片压在上面的铬玻璃 + 行间 hairline + 反光行；选中行铺一道 105° 极淡反光。
+   ⛔ 不用实底表头；⛔ 格线不粗过 1px；⛔ 斑马纹换成反光。 */
+table.t th{background:color-mix(in srgb,var(--text-1) 8%,transparent);
+  border-top:1px solid color-mix(in srgb,var(--text-1) 24%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--text-1) 14%,transparent);
+  letter-spacing:.14em;font-weight:600}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--text-1) 8%,transparent)}
+table.t tbody tr:nth-child(2) td{background:linear-gradient(105deg,color-mix(in srgb,var(--text-1) 9%,transparent),transparent 46%)}
+
+/* ===== 引语族：**轨道浮标** =====
+   左上角一颗 7px 圆点（浮标），下面一条 1px 竖线垂到句末（滑轨垂线），整段右移一格。
+   ⛔ 不用大引号；⛔ 竖线不粗过 1px 也不发光；⛔ 不做卡片底。 */
+.lede.quote,[data-style="quote"] blockquote{position:relative;padding-left:26px;text-indent:0;
+  border-left:1px solid color-mix(in srgb,var(--text-1) 26%,transparent)}
+.lede.quote::before,[data-style="quote"] blockquote::before{content:"";position:absolute;
+  left:-3.5px;top:.35em;width:7px;height:7px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 10px color-mix(in srgb,var(--accent) 50%,transparent)}

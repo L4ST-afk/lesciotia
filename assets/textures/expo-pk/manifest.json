@@ -1,0 +1,55 @@
+{
+  "theme": "expo-pk",
+  "source": "../themes/expo-pk.css",
+  "source_sha256": "664ec56d9677f9b8d81f11db045b0bb83c9259ac80dba23a978b743539eec02b",
+  "generated": "2026-12-03T17:13:24",
+  "renderer": "chrome-headless",
+  "palette": [
+    "#161314",
+    "#1E1A1B",
+    "#2A9BCE",
+    "#4FB896",
+    "#8F8281",
+    "#C6B9B7",
+    "#CF473F",
+    "#D96A78",
+    "#D9A84E",
+    "#DAA353",
+    "#F3EDEC",
+    "#FFFFFF"
+  ],
+  "files": [
+    {
+      "file": "mat-cp-steel.png",
+      "kind": "material-class",
+      "class": "cp-steel",
+      "w": 320,
+      "h": 320,
+      "sha256": "7fb9585966e05ddc8c13867b5a3cd542e1cf853f9420c0dcc70e260c5ea8a1e6"
+    },
+    {
+      "file": "mat-cp-tile.png",
+      "kind": "material-class",
+      "class": "cp-tile",
+      "w": 320,
+      "h": 320,
+      "sha256": "dc8a3f6313bb12f233ef524070e03f07a0c34c82b58efacf2a4ccf107cd3efeb"
+    },
+    {
+      "file": "mat-glass.png",
+      "kind": "material-class",
+      "class": "glass",
+      "w": 320,
+      "h": 320,
+      "sha256": "4e48b5fb9ea18f8922f88dda329e773e3028cdb8832c82155c1327ed7ce368ea"
+    },
+    {
+      "file": "board.png",
+      "kind": "board",
+      "w": 1128,
+      "h": 524,
+      "sha256": "83024da677013e5886119e4b81626e61a37595cd24d559679a979e1ef4427878"
+    }
+  ],
+  "unknown_material_like": []
+}

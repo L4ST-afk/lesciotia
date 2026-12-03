@@ -1,0 +1,60 @@
+{
+  "theme": "longyang-rd",
+  "source": "../themes/longyang-rd.css",
+  "source_sha256": "be1664320a5d0071a3e327fb4460573e2fbf754d20412cd5106976efa071677b",
+  "generated": "2026-12-03T17:24:57",
+  "renderer": "chrome-headless",
+  "palette": [
+    "#26262F",
+    "#2E8E82",
+    "#4FB896",
+    "#54B7A6",
+    "#565664",
+    "#6359BD",
+    "#828293",
+    "#8FB46E",
+    "#9C78C0",
+    "#B6B0E2",
+    "#BE9356",
+    "#D96A78",
+    "#D9A84E",
+    "#E08F4E",
+    "#E3E5EE",
+    "#EEF0F5",
+    "#FFFFFF"
+  ],
+  "files": [
+    {
+      "file": "mat-cp-steel.png",
+      "kind": "material-class",
+      "class": "cp-steel",
+      "w": 320,
+      "h": 320,
+      "sha256": "771181212d443b1205fe82c9fb40f16843de60c60b5fd9d1ed1042a4161cac9a"
+    },
+    {
+      "file": "mat-cp-tile.png",
+      "kind": "material-class",
+      "class": "cp-tile",
+      "w": 320,
+      "h": 320,
+      "sha256": "101d2292a7708db4e262d3e2662f871f2d8699cc9460179b0981f70b319fb1d8"
+    },
+    {
+      "file": "mat-glass.png",
+      "kind": "material-class",
+      "class": "glass",
+      "w": 320,
+      "h": 320,
+      "sha256": "4dea089e339b605b316453b88286146bde2613043660e06cb3dc7a59dde43340"
+    },
+    {
+      "file": "board.png",
+      "kind": "board",
+      "w": 1128,
+      "h": 524,
+      "sha256": "d4da92a5df0b05964c077386f23b5ac05432c176accae1480a2305a459160873"
+    }
+  ],
+  "unknown_material_like": []
+}

@@ -1,0 +1,406 @@
+/* theme: expo-pk - 世博园 Expo Pk ｜ 冠冕夜场 · 曾经的未来 · 2010 地球村
+   命名：上海浦东 · 2010 上海世界博览会园区（一轴四馆：世博轴 + 中国国家馆 / 主题馆 /
+         世博中心 / 文化中心）。主题「城市，让生活更美好」，246 个国家与国际组织参展，
+         7308 万人次入园；本作取的不是某一座馆，是全球化浪潮那个顶点上、回头看已是
+         「曾经的未来」的夜场印象。
+   母题意象（本作传达的是那个年代对未来城市的乐观想象，不是建筑测绘）：
+         ① 冠冕出挑（crown cantilever）：中国国家馆「东方之冠」，斗冠造型、层叠出挑、
+            倒金字塔向上展开。界面上每个浮起件顶缘都有一道由宽到窄、层层上挑的水平檐口线，
+            读作「斗拱把它托起来」；挑檐只在顶部，不包整条边。
+         ② 膜壳光谷（membrane valley）：世博轴六个倒锥形阳光谷敞向天空，EFTE 膜壳 +
+            三角网格铸钢节点，透光混凝土把光从下方带进夜场。卡片是一层半透膜壳，底纹压
+            极低 α 的三角网，暖光从下缘漫上来——是本作唯一允许的大面积低 α 渐变。
+         ③ 世界大同（one world）：246 国比邻而居、多元文明并置。界面上各色只做小面积
+            指认（朱红主结构、海宝蓝次级、暖金细条），⛔ 不铺成彩虹面、不做霓虹大色块。
+         ④ 曾经的未来（future that was）：2010 年想象的未来城市，到今天已带着旧科幻的
+            温度。暗炭夜场为底，光是馆体与膜壳反射的暖白与青蓝；不做赛博朋克的高饱和紫黑，
+            不做深海荧屏。
+   视觉定位（与近邻三作彻底拉开）：
+         · 不是音像城的深海磷光屏：本作无磷光字晕、无扫描线、无水光焦散、无磁带噪带；
+            光是馆体反射的暖光，字不带自发光晕。
+         · 不是广寒大道的月面铜版：本作没有等高圈、没有金属银档排、没有新生绿芽；
+            三角网是膜壳肌理，不是量测格网。
+         · 不是龙阳路的亮场铬壳遥测：本作是暗炭夜场，面板是深膜壳半透，紫灰细边换成
+            暖炭边；没有冷白 HUD 量测底纹。
+   三条材料纪律：
+         ① 红为冠、蓝为水、金为缝：朱红压结构件与主边，海宝青蓝做次级标签与链接，
+            暖金只做卡顶 ≤2% 细条与光谷端点；金与红同族，靠面积与形状拉开（换轴登记见下）。
+         ② 挑檐是线不是面：冠冕感靠顶部一道水平檐口高光与层叠出挑的宽度递减，不靠厚倒角、
+            不靠整圈描边。
+         ③ 暗是炭不是黑：底色取 #161314（带一点暖炭），纯黑会把朱红衬成荧光棒。
+   换轴登记：
+     amb-ok: accent/accent-3 | 冠冕朱红与阳光谷暖金同属暖色一族（主结构件 vs 卡顶 ≤2% 细条），不同框、面积悬殊、形状一整块一细条
+   骨架承 longyang-rd.css：token 名、组件选择器、六档字号与 CJK 行盒补偿沿用，只换视觉。 */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#161314;
+  --bg-soft:#1e1a1b;
+  --surface:rgba(255,255,255,.05);
+  --surface-2:rgba(255,255,255,.09);
+  /* 膜壳：上缘挑檐暖白高光 → 半透炭壳 → 下缘光谷暖反光；外沿是暖炭膜边 */
+  --aero-gloss:linear-gradient(180deg,rgba(255,238,230,.16) 0,rgba(255,238,230,.07) 12px,rgba(255,255,255,.04) 22px,rgba(255,255,255,.03) 50%,rgba(255,255,255,.05) 82%,rgba(255,238,230,.10) 100%);
+  --aero-rim:rgba(214,186,172,.18);
+  --aero-ring:0 0 0 1px rgba(207,71,63,.26);          /* 朱红冠冕环 */
+  --aero-ring-violet:0 0 0 1px rgba(42,155,206,.28);  /* 海宝蓝环 */
+  --aero-ring-coral:0 0 0 1px rgba(218,163,83,.30);  /* 暖金环 */
+  --aero-ink:rgba(120,60,52,.10);
+  /* 计量条（世博轴主动脉）：炭槽 + 朱红凝胶车带，顶部一道挑檐高光，直角；暖金只在端点 */
+  --bar-track:repeating-linear-gradient(90deg,rgba(255,238,230,.10) 0 7px,rgba(0,0,0,0) 7px 12px),linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(0,0,0,.40) 100%);
+  --bar-rim:rgba(255,238,230,.40);
+  --bar-well:rgba(0,0,0,.56);
+  --bar-rim-bottom:rgba(214,186,172,.14);
+  --bar-fill:linear-gradient(180deg,#e06a5f 0%,#cf473f 46%,#a5322b 100%);
+  --bar-fill-gloss:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.06) 8px,rgba(255,255,255,0) 14px);
+  --bar-fill-ring:inset 0 1px 0 rgba(255,238,230,.30),inset 0 -1px 0 rgba(60,16,12,.30),0 0 10px rgba(207,71,63,.22);
+  --bar-radius:3px;
+  --bar-border:1px solid rgba(214,186,172,.16);
+  --border:rgba(214,186,172,.18);
+  --border-strong:rgba(214,186,172,.34);
+  --text-1:#f3edec;             /* 暖白：压炭夜场 14:1 */
+  --text-2:#c6b9b7;             /* 暖灰：图注与副标题 */
+  --text-3:#8f8281;             /* 炭灰：读数与页脚 */
+  /* 三强调色按 L* 拉开：朱红 L*50 / 海宝蓝 L*60 / 暖金 L*71；暖金只做细条 */
+  --accent:#cf473f;             /* 冠冕朱红：结构件、链接下划线、主强调 */
+  --accent-2:#2a9bce;           /* 海宝青蓝：次级标签、分类标记、冷光 */
+  --accent-3:#daa353;           /* 阳光谷暖金：卡顶细条 / 光谷端点，面积 ≤2% */
+  --accent-ink:#ffffff;          /* 主色实心块上的字：白 */
+  --good:#4fb896;
+  --warn:#d9a84e;
+  --bad:#d96a78;
+  --grad:linear-gradient(135deg,#7e231e 0%,#cf473f 40%,#da7a4a 72%,#daa353 100%);
+  --grad-soft:linear-gradient(135deg,#2a2122,#221d1e 58%,#2b2324);
+  /* 工程微直角：不是广兰路的 20px 软圆角，也不是音像城的荧屏硬边 */
+  --radius:6px;
+  --radius-sm:4px;
+  --radius-lg:10px;
+  --shadow:0 14px 30px rgba(0,0,0,.42),0 3px 10px rgba(120,50,44,.18);
+  --shadow-lg:0 26px 56px rgba(0,0,0,.52),0 8px 22px rgba(120,50,44,.22);
+  --font-sans:'Lato','华文黑体','STHeiti','Heiti SC','Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-display:'Nunito','PingFang SC','华文黑体','STHeiti','Heiti SC','Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,'华文黑体','STHeiti','Heiti SC',monospace;
+  --letter-tight:0;
+  --letter-normal:0;
+}
+
+html,body{
+  background:#161314;
+  color:var(--text-1);
+  font-family:var(--font-sans);
+  font-weight:500;
+}
+
+body{background:linear-gradient(150deg,#161314 0%,#1a1617 100%)}
+.deck{
+  background:
+    /* 膜壳三角网：24px 节距，暖炭极低 α，只作肌理不压线 */
+    repeating-linear-gradient(60deg,rgba(214,186,172,.05) 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(-60deg,rgba(214,186,172,.05) 0 1px,transparent 1px 24px),
+    /* 两束夜场光：左上冠冕朱红低光、右下光谷暖金反光，炭夜里的反射 */
+    radial-gradient(60% 40% at 18% 8%,rgba(207,71,63,.14) 0%,rgba(207,71,63,0) 62%),
+    radial-gradient(56% 42% at 86% 92%,rgba(218,163,83,.12) 0%,rgba(218,163,83,0) 64%),
+    /* 光谷暖反光：从下缘漫上来的一束低 α 暖光，膜壳透光混凝土 */
+    linear-gradient(0deg,rgba(218,163,83,0) 0%,rgba(218,163,83,.08) 10%,rgba(214,186,172,.06) 20%,rgba(218,163,83,0) 34%),
+    /* 炭夜底，带一点暖调 */
+    linear-gradient(168deg,#1b1718 0%,#161314 50%,#1a1617 100%);
+}
+.slide{padding:80px 104px}
+
+h1.title,h2.title,.h1,.h2,h3,.h3,h4,.h4{
+  font-family:var(--font-display);
+  color:var(--text-1);
+}
+h1.title,.h1{font-weight:700;line-height:1.06}
+h2.title,.h2{font-weight:700;line-height:1.1}
+h3,.h3,h4,.h4{font-weight:700}
+.lede{color:var(--text-2);font-weight:500}
+.kicker,.eyebrow{
+  font-family:var(--font-mono);
+  font-weight:700;
+  color:var(--text-3);
+  letter-spacing:.08em;
+}
+
+/* 膜壳面板：深炭半透壳 + 1px 暖炭边 + 顶缘挑檐暖白高光；投影贴底炭晕，不落地重压 */
+.card{
+  background:var(--aero-gloss),linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.035) 46%,rgba(20,16,17,.30) 100%);
+  border:1px solid var(--aero-rim);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,238,230,.22),
+    inset 0 -1px 0 rgba(214,186,172,.10),
+    var(--aero-ring),
+    0 16px 32px -14px rgba(0,0,0,.50),
+    0 4px 12px rgba(120,50,44,.12);
+  backdrop-filter:blur(14px) saturate(112%);
+  -webkit-backdrop-filter:blur(14px) saturate(112%);
+}
+.card-soft{
+  background:var(--aero-gloss),linear-gradient(180deg,rgba(42,155,206,.10) 0%,rgba(42,155,206,.05) 46%,rgba(20,16,17,.24) 100%);
+  border-color:var(--aero-rim);
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.18),inset 0 -1px 0 rgba(42,155,206,.12),var(--aero-ring-violet),0 16px 32px -14px rgba(0,0,0,.46),0 4px 12px rgba(42,155,206,.10);
+}
+.card-outline{
+  background:linear-gradient(180deg,rgba(255,238,230,.10) 0%,rgba(255,238,230,.05) 20%,rgba(255,255,255,.03) 44%,rgba(255,255,255,0) 100%),
+    linear-gradient(180deg,rgba(207,71,63,.10),rgba(120,50,44,.06));
+  border-color:rgba(207,71,63,.34);
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.18),var(--aero-ring),0 10px 22px -16px rgba(0,0,0,.44);
+}
+.card-accent{
+  border-top:3px solid var(--accent-3);
+  border-left:0;
+  background:var(--aero-gloss),linear-gradient(180deg,rgba(218,163,83,.12) 0%,rgba(218,163,83,.05) 46%,rgba(80,50,20,.05) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,238,230,.18),
+    inset 0 -1px 0 rgba(218,163,83,.12),
+    var(--aero-ring-coral),
+    0 -1px 0 rgba(218,163,83,.20),
+    0 16px 32px -14px rgba(0,0,0,.48);
+}
+.card-hover:hover{box-shadow:inset 0 1px 0 rgba(255,238,230,.20),var(--aero-ring),0 24px 42px -18px rgba(0,0,0,.52),0 6px 14px rgba(120,50,44,.14);transform:translateY(-2px)}
+
+/* 大板 .glass：膜壳悬浮在炭垫层上——上缘挑檐高光、中部半透、下缘光谷反光；position:relative 不可省 */
+.glass{
+  position:relative;
+  border-radius:var(--radius-lg);
+  background:
+    linear-gradient(180deg,
+      rgba(255,238,230,.14) 0,
+      rgba(255,238,230,.10) 12px,
+      rgba(255,238,230,.06) 13px,
+      rgba(255,255,255,.05) calc(100% - 26px),
+      rgba(255,255,255,.05) calc(100% - 22px),
+      rgba(255,238,230,.10) calc(100% - 10px),
+      rgba(255,238,230,.16) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(108%);
+  backdrop-filter:blur(22px) saturate(108%);
+  border:1px solid rgba(214,186,172,.22);
+  box-shadow:
+    0 26px 56px rgba(0,0,0,.50),
+    inset 0 1px 0 rgba(255,238,230,.24),
+    inset 0 -1px 0 rgba(214,186,172,.10),
+    inset 0 0 0 1px rgba(255,255,255,.06);
+}
+
+/* 斗冠按钮：方角 4px（非全圆角胶囊），朱红/炭钢渐变 + 顶部挑檐高光条；上下内距 10/14 补偿 CJK 字墨下沉 */
+.pill{
+  position:relative;
+  padding:10px 20px 14px;
+  border-radius:var(--radius-sm);
+  font-family:var(--font-sans);
+  font-weight:700;
+  font-size:var(--t-cap);
+  color:#f3edec;
+  background:
+    linear-gradient(180deg,rgba(255,238,230,.18) 0,rgba(255,238,230,.05) 8px,rgba(255,238,230,0) 12px),
+    linear-gradient(180deg,#3a3233 0,#2c2627 14px,#221d1e 38%,#1b1718 62%,#241f20 78%,#332c2d 92%,#453c3d 100%);
+  border:1px solid rgba(120,100,96,.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255,238,230,.28),
+    inset 0 -1px 0 rgba(20,16,17,.30),
+    0 7px 18px rgba(0,0,0,.36),
+    0 2px 4px rgba(120,50,44,.10);
+}
+.pill-accent{
+  position:relative;
+  padding:10px 20px 14px;
+  border-radius:var(--radius-sm);
+  font-family:var(--font-sans);
+  font-weight:700;
+  font-size:var(--t-cap);
+  color:#ffffff;
+  background:
+    linear-gradient(180deg,rgba(255,238,230,.22) 0,rgba(255,238,230,.05) 8px,rgba(255,238,230,0) 12px),
+    linear-gradient(180deg,#e06a5f 0,#cf473f 16px,#b8372f 38%,#9c2c26 62%,#7e231e 78%,#b8372f 92%,#d95a50 100%);
+  border:1px solid rgba(70,16,12,.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255,238,230,.34),
+    inset 0 -1px 0 rgba(60,12,10,.30),
+    0 7px 18px rgba(120,30,26,.30),
+    0 2px 4px rgba(207,71,63,.14);
+}
+.pill-good{
+  position:relative;
+  padding:10px 20px 14px;
+  border-radius:var(--radius-sm);
+  font-family:var(--font-sans);
+  font-weight:700;
+  font-size:var(--t-cap);
+  color:#04281e;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.06) 8px,rgba(255,255,255,0) 12px),
+    linear-gradient(180deg,#a9ecd2 0,#57cba0 16px,#27a87e 38%,#178a66 62%,#0f6e50 78%,#2a9a76 92%,#7cd6b4 100%);
+  border:1px solid rgba(6,64,44,.50);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.40),
+    inset 0 -1px 0 rgba(4,36,26,.28),
+    0 7px 18px rgba(0,0,0,.30),
+    0 2px 4px rgba(79,184,150,.10);
+}
+/* 挑檐压印态：按下时高光下沉、投影收窄、整体沉 1px——斗冠被按下去的那一瞬 */
+.pill:active,.pill-accent:active,.pill-good:active{
+  transform:translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,238,230,.18),
+    inset 0 -1px 0 rgba(20,16,17,.32),
+    0 3px 8px rgba(0,0,0,.34),
+    0 1px 2px rgba(120,50,44,.10);
+}
+
+.divider{background:var(--border)}
+/* 冠冕挑檐条：一道有厚度的水平上挑檐口，直角 */
+.divider-accent{
+  height:6px;width:72px;border-radius:var(--radius-sm);
+  background:linear-gradient(180deg,#e06a5f 0%,#cf473f 46%,#a5322b 100%);
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.34),inset 0 -1px 3px rgba(60,12,10,.30),0 1px 2px rgba(0,0,0,.30);
+}
+
+.deck-header,.deck-footer{
+  font-family:var(--font-mono);
+  letter-spacing:.06em;
+  color:var(--text-3);
+}
+.progress-bar > span{background:linear-gradient(180deg,#e06a5f 0%,#cf473f 55%,#a5322b 100%);box-shadow:inset 0 1px 0 rgba(255,238,230,.30),0 0 0 1px rgba(207,71,63,.18)}
+
+/* 选项：炭壳底盘，判对/选错换凝胶糖（方角，同一套硬反光） */
+.quiz-opt{
+  border:1px solid rgba(214,186,172,.20);
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.03) 54%,rgba(20,16,17,.24) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,238,230,.18),
+    inset 0 -4px 0 rgba(42,155,206,.05),
+    0 1px 0 rgba(255,238,230,.14),
+    0 12px 26px rgba(0,0,0,.30),
+    0 3px 7px rgba(0,0,0,.22);
+  font-family:var(--font-sans);
+  font-weight:700;
+}
+.quiz-opt:hover{
+  border-color:rgba(207,71,63,.52);
+  background:linear-gradient(180deg,rgba(207,71,63,.12) 0%,rgba(207,71,63,.05) 58%,rgba(20,16,17,.18) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,238,230,.16),
+    inset 0 -4px 0 rgba(42,155,206,.05),
+    0 0 0 1px rgba(207,71,63,.18),
+    0 14px 28px rgba(0,0,0,.32);
+}
+.quiz-opt.correct{
+  border:1px solid rgba(23,138,102,.52);
+  color:#04281e;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.20) 0,rgba(255,255,255,.05) 4px,rgba(255,255,255,.02) 9px,rgba(255,255,255,0) 11px),
+    linear-gradient(180deg,#a9ecd2 0,#57cba0 9px,#27a87e 10.5px,#178a66 32%,#0f6e50 46%,#178a66 58%,#0f6e50 70%,#178a66 78%,#2a9a76 86%,#7cd6b4 93%,#c4efdd 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.40),inset 0 -8px 16px -12px rgba(4,36,26,.24),0 9px 20px rgba(0,0,0,.28),0 3px 6px rgba(79,184,150,.10);
+}
+.quiz-opt.chosen-wrong{
+  border:1px solid rgba(194,60,76,.52);
+  color:#f6d3d8;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.04) 4px,rgba(255,255,255,.02) 9px,rgba(255,255,255,0) 11px),
+    linear-gradient(180deg,#f6a9b3 0,#e05868 9px,#cf3c50 10.5px,#c22c40 32%,#a81f34 46%,#9c1a2e 58%,#861626 70%,#a82a3e 78%,#cb485e 86%,#ea8a98 93%,#f6c4cc 100%);
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.22),inset 0 -8px 16px -12px rgba(58,4,12,.26),0 9px 20px rgba(0,0,0,.28),0 3px 6px rgba(217,106,120,.10);
+}
+
+.quiz-reveal{border-top:3px solid var(--accent);background:var(--aero-gloss),linear-gradient(180deg,#221c1d,#1d1819);box-shadow:inset 0 1px 0 rgba(255,238,230,.20),var(--aero-ring)}
+
+/* 相框：膜框 + 半透壳，像把人像卡进一块金属亚克力 */
+.img-frame{
+  border-radius:var(--radius);
+  padding:8px;
+  background:var(--aero-gloss),linear-gradient(180deg,rgba(255,255,255,.06),rgba(20,16,17,.24));
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.18),var(--aero-ring),0 16px 32px -14px rgba(0,0,0,.36);
+}
+.mono{font-family:var(--font-mono)}
+
+/* 字号与间距：六档收口，基准在 .slide */
+h1.title,.h1{font-size:var(--t-h1);margin:32px 0 16px}
+h2.title,.h2{font-size:var(--t-h2);margin:24px 0 12px}
+h3,.h3{font-size:var(--t-h4);margin:0 0 12px}
+h4,.h4{font-size:var(--t-body-sm);margin:0 0 8px}
+.lede{font-size:var(--t-body-sm);margin-top:16px}
+.eyebrow{font-size:var(--t-cap)}
+.kicker{font-size:var(--t-cap)}
+.pill{font-size:var(--t-cap);padding:10px 18px 14px}
+.img-cap{font-size:var(--t-cap)}
+.img-tag{font-size:var(--t-cap);padding:8px 16px}
+.deck-header,.deck-footer{font-size:var(--t-cap)}
+.card{padding:32px 40px}
+.row,.grid{gap:32px}
+.notes-overlay{font-size:var(--t-cap)}
+
+/* 链接：正文语境不拿品牌色当文字色，改主文字色 + 品牌色下划线 */
+a{color:var(--text-1);text-decoration-color:var(--accent)}
+
+/* ============ 组件类（cp-*） ============ */
+/* 次按钮：海宝蓝描边幽灵 */
+.cp-btn-2{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:10px 22px;border-radius:var(--radius-sm);font-size:var(--t-cap);font-weight:700;
+  color:var(--accent-2);background:rgba(255,255,255,.05);border:1.5px solid var(--accent-2);
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.16);
+}
+/* 轻警示细条：阳光谷暖金，只作卡顶细条 */
+.cp-alert{width:64px;height:10px;border-radius:var(--radius-sm);background:var(--accent-3);box-shadow:0 3px 8px rgba(218,163,83,.24)}
+/* 分类标签：海宝青蓝小面积标记，暖白字 */
+.tag-chip{background:var(--accent-2);color:#06222e;box-shadow:0 3px 8px rgba(42,155,206,.18)}
+/* 导航未选中项：朱红描边幽灵 */
+.pill-ghost{color:var(--accent);background:rgba(255,255,255,.05);border:1.5px solid rgba(207,71,63,.46);box-shadow:inset 0 1px 0 rgba(255,238,230,.16)}
+/* 已选锚点：实心朱红方角条 */
+.cp-anchor{
+  display:inline-block;padding:7px 16px;border-radius:var(--radius-sm);font-size:var(--t-cap);font-weight:700;
+  color:var(--accent-ink);background:var(--accent);box-shadow:0 4px 10px rgba(0,0,0,.30);
+}
+/* 进度条 */
+.cp-progress{height:8px;border-radius:var(--radius-sm);background:rgba(207,71,63,.16);overflow:hidden}
+.cp-progress span{display:block;height:100%;width:62%;border-radius:var(--radius-sm);background:var(--accent)}
+/* 导航条：膜壳横条（.g-nav 用它） */
+.cp-steel{
+  background-color:var(--bg-soft);
+  background-image:
+    linear-gradient(180deg,rgba(255,238,230,.16),rgba(120,60,52,.06) 58%,rgba(0,0,0,.10)),
+    radial-gradient(120% 60% at 50% 0%,rgba(255,238,230,.16),rgba(255,238,230,0) 62%);
+  border-bottom:1px solid rgba(207,71,63,.18);
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.18),inset 0 -1px 0 rgba(214,186,172,.10);
+}
+/* 转角砖：膜壳三角网格拼贴，微直角硬反光 */
+.cp-tile{
+  background-color:var(--bg-soft);
+  background-image:
+    repeating-linear-gradient(60deg,transparent 0 23px,rgba(42,155,206,.14) 23px 24px),
+    repeating-linear-gradient(-60deg,transparent 0 23px,rgba(42,155,206,.14) 23px 24px),
+    radial-gradient(90% 70% at 30% 10%,rgba(255,238,230,.18),rgba(255,238,230,0) 66%),
+    linear-gradient(150deg,#2a2324,#221d1e 60%,#2b2324);
+}
+
+/* ===== 导航族（2026-12-03）：**斗拱分仓** ==================================
+   材料：炭钢膜壳 + 冠冕挑檐。形态：每节是一枚停在分仓里的方角炭条，节与节之间留缝；
+   当前节被斗拱托起 2px，套一圈 1px 朱红环 + 炭晕，读作「它被挑出来了」。
+   未选中项不加光环；⛔ 浮起量不超过 2px，构件会离仓。 */
+.deck-nav{height:40px;gap:10px;align-items:center;letter-spacing:.06em}
+.deck-nav .nv{padding:5px 16px 7px;border-radius:var(--radius-sm);
+  background:linear-gradient(180deg,rgba(255,238,230,.12),rgba(255,255,255,.04));
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.16),inset 0 -1px 0 rgba(207,71,63,.14),
+             0 2px 8px rgba(0,0,0,.16));color:var(--text-2)}
+.deck-nav .nv.on{color:#fff;background:linear-gradient(180deg,#e06a5f,#b8372f);transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.24),0 0 0 1px rgba(207,71,63,.42),0 8px 18px -6px rgba(120,30,26,.42)}
+.deck-nav .nv.on::after{display:none}
+
+/* ===== 表族：**冠冕压顶表头** =====
+   表头一片压在上面的膜壳 + 行间暖炭 hairline + 反光行；选中行铺一道 105° 极淡反光。
+   ⛔ 不用实底表头；⛔ 格线不粗过 1px；⛔ 斑马纹换成反光。 */
+table.t th{background:color-mix(in srgb,var(--text-1) 9%,transparent);
+  border-top:1px solid color-mix(in srgb,var(--text-1) 26%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--text-1) 15%,transparent);
+  letter-spacing:.14em;font-weight:600}
+table.t td{border-bottom:1px solid color-mix(in srgb,var(--text-1) 9%,transparent)}
+table.t tbody tr:nth-child(2) td{background:linear-gradient(105deg,color-mix(in srgb,var(--text-1) 10%,transparent),transparent 46%)}
+
+/* ===== 引语族：**光谷垂线** =====
+   左上角一颗 7px 倒锥光点（光谷标记），下面一条 1px 竖线垂到句末（膜壳垂线），整段右移一格。
+   ⛔ 不用大引号；⛔ 竖线不粗过 1px 也不发光；⛔ 不做卡片底。 */
+.lede.quote,[data-style="quote"] blockquote{position:relative;padding-left:26px;text-indent:0;
+  border-left:1px solid color-mix(in srgb,var(--text-1) 26%,transparent)}
+.lede.quote::before,[data-style="quote"] blockquote::before{content:"";position:absolute;
+  left:-3.5px;top:.35em;width:7px;height:7px;border-radius:50%;background:var(--accent-2);
+  box-shadow:0 0 10px color-mix(in srgb,var(--accent-2) 50%,transparent)}

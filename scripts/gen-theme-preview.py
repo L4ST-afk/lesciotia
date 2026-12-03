@@ -501,7 +501,7 @@ body{
 .board .card,.board .g-card{border-radius:2px}
 .board .glass,.board .g-modal{border-radius:2px}
 /* 字号：模板把材质名压到 9.5px、图注压到 10px——1080px 板上中文 9.5px 已不可读，
-   且 12/16 两档挤在 25% 级差线内（浮龟「相邻级差 ≥25%」）。中文最小 12px 起。 */
+   且 12/16 两档挤在 25% 级差线内（相邻级差 ≥25%）。中文最小 12px 起。 */
 .mat .n{font-size:12px;letter-spacing:0}
 .sec-h{font-size:12px}
 .g-foot{font-size:12px}
