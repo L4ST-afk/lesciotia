@@ -19,7 +19,7 @@
 | 路径 | 内容 |
 |---|---|
 | `{baseDir}/assets/base.css` | token + 版式原语 + 1920×1080 固定画布（不要按 deck 改它） |
-| `{baseDir}/assets/themes/*.css` | 11 个主题（全部自建实体，含 2026-11-26 fork 的 `guanghan-ave` 暗色月面版、2026-12-01 新建的 `yinxiang-cheng` 荧屏厅），各是一组 `:root` 变量覆盖（含 2026-11-19 fork 的 `century-sq` 亮色版与 `century-ave` 暗色版）；备选配色只在 `references/palette-atlas.md` 记 token，不落成主题文件 |
+| `{baseDir}/assets/themes/*.css` | 13 个主题（全部自建实体，含 2026-11-26 fork 的 `guanghan-ave` 暗色月面版、2026-12-01 新建的 `yinxiang-cheng` 荧屏厅、2026-12-03 新建的 `longyang-rd` 磁浮静漂与 `expo-pk` 冠冕夜场），各是一组 `:root` 变量覆盖（含 2026-11-19 fork 的 `century-sq` 亮色版与 `century-ave` 暗色版）；备选配色只在 `references/palette-atlas.md` 记 token，不落成主题文件 |
 | `{baseDir}/assets/layouts/*.html` | 17 族版式（族页内一段一式），带真实示例数据 |
 | `{baseDir}/assets/full-decks/*/` | 5 套成套模板（course-module / pitch-deck / tech-sharing / weekly-report / presenter-mode-reveal） |
 | `{baseDir}/assets/animations/` | 26 个 CSS 动效类（`data-anim`）＋1 个 JS 计数器（`counter-up`），runtime `ANIMS` 共 27 项 |

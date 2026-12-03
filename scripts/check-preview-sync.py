@@ -54,6 +54,8 @@ PALETTE_SPEC = {
     "longhua-si": ["--sandal", "--tower", "--gold", "--peach"],
     "guanghan-ave": ["--accent", "--accent-2", "--accent-3", "--metal-2", "--accent-4"],
     "yinxiang-cheng": ["--accent", "--accent-2", "--warn", "--good"],
+    "longyang-rd": ["--accent", "--accent-2", "--accent-3", "--good"],
+    "expo-pk": ["--accent", "--accent-2", "--accent-3", "--good"],
 }
 
 # 各主题「导览面板」必须出现的自有语汇，以及必须消失的上游语汇。
@@ -98,6 +100,14 @@ GUIDE_LEXICON = {
     "longhua-si": {
         "must_have": ["塔檐", "香灰"],
         "must_not": ["植被与休憩", "Century Sq", "PLAZA", "公园</span>", "STUDIO GHIBLI"],
+    },
+    "longyang-rd": {
+        "must_have": ["站台", "悬浮"],
+        "must_not": ["植被与休憩", "Century Sq", "PLAZA", "公园</span>", "园区", "绿化"],
+    },
+    "expo-pk": {
+        "must_have": ["展馆", "冠冕"],
+        "must_not": ["植被与休憩", "Century Sq", "PLAZA", "公园</span>", "园区", "绿化"],
     },
 }
 

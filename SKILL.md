@@ -36,7 +36,7 @@ metadata:
 | **梁架** | 骨架：信息怎么排、几栏、什么顺序 | `assets/layouts/` + `assets/layouts.css` | 17 族 / 41 式（族页给式，`layouts.css` 给结构；每段 `data-style` 与 `_families.json` 的 `styles` 对账） |
 
 梁架闸 `scripts/check-layouts.py`：族↔文件、段落数↔式数、旧名不得复活、文档不得再用旧名、族页不许指外网。
-| **瓦作** | 表面：配色、字体、材质 | `assets/themes/` | 10 |
+| **瓦作** | 表面：配色、字体、材质 | `assets/themes/` | 13 |
 | **落雪** | 用户投进来的原始素材 | 无（输入侧） | — |
 
 **梁架**取木构承重骨架义，且能拆出具体式样（三架梁、五架梁），对上 17 族、41 式：一族一文件，族页里一段一式；**同骨架的变体不再单列成段，而是同段的一个参数**（`g2/g3`、`mark=pc/diff`、`chrome`、`media`…），注记写在段的 `.params` 行。
@@ -49,13 +49,15 @@ metadata:
 
 把内容炼成一份 deck。**一份 plan，三条渲染路径**：大纲、逐页记录、风格映射共享；出口只决定「最后长成什么文件」。
 
-**主题预览（2026-11-20 内化，2026-11-24 补齐九份，2026-11-26 增第十份，2026-12-01 增第十一份）**：十一个主题各有一份预览页在 `examples/previews/<slug>-theme-preview.html`（`century-sq` 世纪广场、`century-ave` 世纪大道、`guanglan-rd` 广兰路、`friendship-bldg` 友好大厦、`qiu-r` 虬江、`panyu-rd` 番禺路、`fuzhou-rd` 福州路、`wanhang-fy` 万航渡、`longhua-si` 龙华寺、`guanghan-ave` 广寒大道、`yinxiang-cheng` 音像城），均为自包含单文件（字体 data URI，可直接发人）。生成脚本 `scripts/gen-theme-preview.py` + 模板 `scripts/preview-template.html` 已放进 skill，自定位、不依赖工作区。预览板是固定 1080×720 的版面，模板自带**画布锁**（2026-12-01）：窗口窄于 1120 时整页按 `100vw-40` 等比缩放（`documentElement.style.zoom`，下限 .5），⛔ 不允许出现横向滚动条——板内大量绝对定位都按 1080 基准写，压窄只会互相压字，等比缩放是唯一不动版面的解法；宽屏与出图（1920）恒为 1，所以切片读数不受影响：
+**主题预览（2026-11-20 内化，2026-11-24 补齐九份，2026-11-26 增第十份，2026-12-01 增第十一份，2026-12-03 增第十二、十三份）**：十三个主题各有一份预览页在 `examples/previews/<slug>-theme-preview.html`（`century-sq` 世纪广场、`century-ave` 世纪大道、`guanglan-rd` 广兰路、`friendship-bldg` 友好大厦、`qiu-r` 虬江、`panyu-rd` 番禺路、`fuzhou-rd` 福州路、`wanhang-fy` 万航渡、`longhua-si` 龙华寺、`guanghan-ave` 广寒大道、`yinxiang-cheng` 音像城、`longyang-rd` 龙阳路、`expo-pk` 世博园），均为自包含单文件（字体 data URI，可直接发人）。生成脚本 `scripts/gen-theme-preview.py` + 模板 `scripts/preview-template.html` 已放进 skill，自定位、不依赖工作区。预览板是固定 1080×720 的版面，模板自带**画布锁**（2026-12-01）：窗口窄于 1120 时整页按 `100vw-40` 等比缩放（`documentElement.style.zoom`，下限 .5），⛔ 不允许出现横向滚动条——板内大量绝对定位都按 1080 基准写，压窄只会互相压字，等比缩放是唯一不动版面的解法；宽屏与出图（1920）恒为 1，所以切片读数不受影响：
 
 ```bash
 python3 scripts/gen-theme-preview.py <主题名> <中文名> <英文名> [--dark|--aero]
 # 世纪广场不加标志；世纪大道 --dark；广兰路 --aero；⛔ 两者互斥
 python3 scripts/gen-theme-preview.py guanghan-ave 广寒大道 "GUANGHAN AVE"   # 广寒大道：走统一板，不加 --aero / --dark
 python3 scripts/gen-theme-preview.py yinxiang-cheng 音像城 "Audio & Video Ctr"   # 音像城：同走统一板
+python3 scripts/gen-theme-preview.py longyang-rd 龙阳路 "Longyang Rd"      # 龙阳路：铬金属遥测 HUD，走统一板，不加 --aero / --dark
+python3 scripts/gen-theme-preview.py expo-pk 世博园 "Expo Pk"              # 世博园：冠冕夜场膜壳，走统一板，不加 --aero / --dark
 python3 scripts/make-guanghan-tiles.py          # 重出广寒底板：四角铜版排线 plate / 量测格网 reseau
 ```
 
@@ -285,6 +287,14 @@ python3 scripts/check-theme-colors.py assets/themes --md theme-colors.md      # 
 ## 逐页改版
 
 先改 `pages/NN.md`，再按出口同步产物；`NN` 会变、`slug` 不变。改/加/删/换风格的完整分支见 `references/modification-guide.md`。
+
+## 大纲入口（outline-distill，2026-12-02）
+
+Step 3 出大纲前先过大纲闸：每页一句可证伪主张＋可定位证据＋承上启下，⛔ 目录复述。`scripts/check-outline.py check --outline outline.md --source 原文.md` 逐页判 D1–D8（主张／证据／链／字数／页数算式／标题／结论／正文），任一页红 rc=1，单位是「页」不是总分；证据落不到必须标 `待证`，待证单列不算命中。确认只问一次：一张页表＋人签选择题，点页返修 `repair --page 4 --patch p.json` 只改被点页与相邻承接、其余页字节级不动；`confirm --choose 1:B` 直接落盘重判。三档标注草稿／可审／可交。完整判据、改写样例与四件指导留痕见 [outline-distill.md](references/outline-distill.md)，取舍出处见 [taste-sources.md](references/taste-sources.md)。
+
+## 改件入口（restyle，2026-12-02）
+
+给**已能读**的现成 deck 做审美升级，⛔ 不碰内容：只四类手术（delete／align／hierarchy／ratio），先诊断、再 `restyle-plan.json`、后落 `<name>-restyled.<ext>`；原件只读、plan 记 sha256、可回滚。三档强度 light／medium／heavy（轻改不并页不改页序；重排必须回读）。入口只收原生 `.pptx` 与 `.html`；截图／PDF 直接拒收并点名「结构重建双入口」依赖。改完必须过 `parity`（数字／单位／专名／备注零漂移）与 `check-layout-health.py`（L2 栅格／L3 层级；L1 优先调 `check-density.py`）。完整判据、命令与已知边界见 [restyle.md](references/restyle.md)。
 
 ## 执行纪律
 

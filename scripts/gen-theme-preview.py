@@ -1107,6 +1107,202 @@ body{background:#eaf7ff}
 .board .cp-btn-2{font-size:13px;padding:8px 14px;border-radius:999px}
 '''
 
+LONGYANG_OVERRIDE = r'''
+/* ===================== 龙阳路 · 淡紫铬壳遥测 HUD 预览版式（仅 longyang-rd） =====================
+   亮冷白场 + 白／淡紫铬半透壳 + 紫蓝结构件 + 24px HUD 线框网格。
+   ⛔ 区别于音像城：无磷光字晕、无扫描线、无水光焦散、无暗角、无深色屏自发光；
+      光是铬面反射的冷白与淡紫，深墨字压亮底。⛔ 不新增分区、不改骨架。 */
+:root{--primary:var(--accent);--line-2:var(--accent-2);--line-4:var(--accent-3);--line-6:var(--good);
+  --shadow:0 18px 38px rgba(70,64,110,.18)}
+body{background:#eceaf3}
+.lead{border-bottom-color:rgba(110,104,160,.18)}
+.lead .mono,.lead .meta{color:var(--text-3)}
+.lead .meta code{color:var(--text-2)}
+.lead h1{color:var(--text-1)}
+.lead h1 small{color:var(--accent)}
+.board{background:
+  repeating-linear-gradient(0deg,rgba(110,104,160,.06) 0 1px,transparent 1px 24px),
+  repeating-linear-gradient(90deg,rgba(110,104,160,.06) 0 1px,transparent 1px 24px),
+  radial-gradient(60% 40% at 18% 8%,rgba(182,176,226,.20) 0%,transparent 62%),
+  radial-gradient(56% 42% at 86% 92%,rgba(143,130,216,.13) 0%,transparent 64%),
+  linear-gradient(168deg,#f0f1f6 0%,#eceaf3 50%,#e9e8f1 100%);
+  border-color:rgba(110,104,160,.24);
+  box-shadow:0 26px 56px rgba(70,64,110,.20),inset 0 1px 0 rgba(255,255,255,.55)}
+.board>*{position:relative;z-index:1}
+.hair{background:rgba(110,104,160,.18)}
+.board-tag{color:var(--text-3)}
+.board-tag span{background:var(--accent);color:var(--accent-ink)}
+.sec-h{color:var(--text-3)}
+.titlebar{border-color:rgba(110,104,160,.26);box-shadow:0 12px 28px rgba(70,64,110,.16)}
+.titlebar .mark,.spec-title .mark,.g-head .mark{background:var(--accent)}
+.titlebar h2,.spec-title h2,.g-head h2{color:var(--text-1)}
+.titlebar .en,.spec-title .en,.g-head .en{color:var(--accent)}
+.titlebar .rule,.spec-title .rule,.g-head .rule{height:1px;background:var(--border-strong)}
+.spec-bar{box-shadow:inset 0 0 0 1px rgba(110,104,160,.22),0 6px 14px rgba(70,64,110,.16)}
+.spec-legend span{color:var(--text-2)}
+.spec-legend em{color:var(--text-3)}
+.mini i{border-color:rgba(110,104,160,.22)}
+.mat .disc{box-shadow:inset 0 0 0 1px rgba(110,104,160,.22),inset 0 1px 0 rgba(255,255,255,.55)}
+.mat .disc::after{background:
+  radial-gradient(circle at 30% 18%,rgba(255,255,255,.40) 0,transparent 30%),
+  radial-gradient(circle at 74% 86%,rgba(70,64,110,.18) 0,transparent 55%)}
+.mat .n{color:var(--text-2)}
+/* 八枚材质盘：亮面铬银 / 淡紫半透 / 滑轨 / HUD 格 / 速度带 */
+.mat .disc.d-concrete{background:radial-gradient(rgba(99,89,189,.20) .8px,transparent .8px) 0 0/4px 4px,linear-gradient(150deg,#f2f3f8,#dcdce8)}
+.mat .disc.d-marble{background:linear-gradient(64deg,transparent 0 62%,rgba(255,255,255,.50) 63%,transparent 66%),linear-gradient(150deg,#e8e9f1,#d4d4e2)}
+.mat .disc.d-steel{background:repeating-linear-gradient(90deg,rgba(99,89,189,.14) 0 1px,transparent 1px 3px),linear-gradient(150deg,#e2e3ec,#ccd0dc)}
+.mat .disc.d-frost{background:linear-gradient(150deg,rgba(182,176,226,.34),rgba(143,130,216,.20) 55%,rgba(120,110,170,.16)),radial-gradient(circle at 30% 30%,rgba(255,255,255,.34),transparent 45%)}
+.mat .disc.d-tile{background:repeating-linear-gradient(0deg,transparent 0 15px,rgba(99,89,189,.18) 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,rgba(99,89,189,.18) 15px 16px),#eef0f5}
+.mat .disc.d-square{background:repeating-linear-gradient(0deg,transparent 0 15px,rgba(110,104,160,.26) 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,rgba(110,104,160,.26) 15px 16px),#e4e5ee}
+.mat .disc.d-lawn{background:repeating-linear-gradient(90deg,rgba(143,130,216,.34) 0 1px,rgba(255,255,255,.14) 1px 3px,transparent 3px 6px),radial-gradient(circle at 40% 40%,#c3bdee,#9c92d0)}
+.mat .disc.d-day{background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.92),transparent 46%),linear-gradient(150deg,#f0f1f6,#e2e3ec 48%,#dcdce8)}
+.mini:nth-child(6) i{background:var(--accent-2) !important}
+.board::after{background:transparent;border-top:1px solid rgba(110,104,160,.24);box-shadow:none}
+.panel{background:rgba(255,255,255,.50);border-color:rgba(110,104,160,.22)}
+.geo-grid i{background:#eef0f5;border-color:rgba(110,104,160,.20)}
+.geo-grid i.on{background:var(--accent);border-color:rgba(99,89,189,.60)}
+.geo-grid i.gl{background:rgba(182,176,226,.20);border-color:rgba(143,130,216,.50)}
+.cp-btn-2{color:var(--accent);background:rgba(255,255,255,.44);border:1.5px solid rgba(99,89,189,.46);box-shadow:inset 0 1px 0 rgba(255,255,255,.44)}
+.pill-ghost{color:var(--text-2);background:rgba(255,255,255,.40);border:1.5px solid rgba(110,104,160,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.40)}
+.tag-chip{background:var(--accent-2);color:#2c2746;border-radius:4px;box-shadow:0 3px 8px rgba(99,89,189,.18)}
+.cp-alert{background:var(--accent-3)}
+.cp-anchor{color:var(--accent-ink);background:var(--accent)}
+.mats{grid-template-columns:repeat(12,1fr);gap:5px}
+.mats .disc{width:66px;height:66px}
+.guide-panel{position:absolute;background:rgba(246,245,251,.94);border:1px solid rgba(110,104,160,.24);
+  box-shadow:0 22px 44px rgba(70,64,110,.24)}
+.guide-board{background:
+  radial-gradient(120% 70% at 24% 108%,rgba(143,130,216,.14) 0%,transparent 70%),
+  radial-gradient(90% 60% at 82% 96%,rgba(182,176,226,.12) 0%,transparent 60%),
+  linear-gradient(180deg,#f0f1f6 0%,#eceaf3 100%)}
+.skyline{display:none}
+.tile-corner{opacity:0}
+.g-head{border-bottom-color:rgba(110,104,160,.18)}
+.g-nav{border-bottom-color:rgba(110,104,160,.18)}
+.g-nav .pill-accent{color:var(--accent-ink);background:linear-gradient(180deg,#a9a1e6,#6359bd);
+  border:1px solid rgba(40,32,90,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 4px 10px rgba(70,64,110,.20)}
+.g-card{background:var(--aero-gloss),linear-gradient(180deg,rgba(255,255,255,.66),rgba(230,228,242,.42));border-color:rgba(110,104,160,.22)}
+.g-card h3{color:var(--text-1)}
+.g-card .tag{background:var(--accent-2);color:#2c2746;border-radius:4px}
+.g-card p{color:var(--text-2)}
+.g-card .note{color:var(--text-3)}
+.g-glow{background:
+  radial-gradient(circle at 72% 16%,rgba(143,130,216,.16),transparent 58%),
+  radial-gradient(circle at 26% 78%,rgba(182,176,226,.12),transparent 60%)}
+.g-modal.glass{background:linear-gradient(150deg,rgba(250,249,253,.94),rgba(238,237,246,.93));
+  border:1px solid rgba(110,104,160,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 22px 44px rgba(70,64,110,.26)}
+.g-modal .x,.g-modal .sub{color:var(--text-2)}
+.g-modal p{color:var(--text-1)}
+.g-foot{color:var(--text-3)}
+.spec-title{border-color:rgba(110,104,160,.26)}
+.spec-cell{background:rgba(255,255,255,.50);border-color:rgba(110,104,160,.20)}
+.spec-cell .cap{color:var(--text-3)}
+.spec-cell.glass-cell::before{background:
+  radial-gradient(circle at 30% 40%,rgba(143,130,216,.30),transparent 55%),
+  radial-gradient(circle at 70% 62%,rgba(182,176,226,.22),transparent 55%)}
+.spec-grid > .spec-cell:first-child .pill{background:var(--accent);color:var(--accent-ink);border-color:rgba(120,110,190,.60)}
+.spec-grid > .spec-cell:first-child .pill::after{background:conic-gradient(from 200deg,#c3bdee,#6359bd 30%,#c3bdee 58%,#6359bd 82%,#c3bdee)}
+'''
+
+EXPO_OVERRIDE = r'''
+/* ===================== 世博园 · 冠冕夜场膜壳预览版式（仅 expo-pk） =====================
+   深炭夜场 + 深炭膜壳半透 + 朱红冠冕结构件 + 三角网肌理。
+   ⛔ 区别于音像城：无磷光字晕、无扫描线、无水光焦散、无磁带噪带；光是馆体反射的暖光。
+      ⛔ 区别于广寒：无金属银档排、无等高圈、无新生绿芽。⛔ 不新增分区、不改骨架。 */
+:root{--primary:var(--accent);--line-2:var(--accent-2);--line-4:var(--accent-3);--line-6:var(--good);
+  --shadow:0 18px 38px rgba(0,0,0,.42)}
+body{background:#161314}
+.lead{border-bottom-color:rgba(214,186,172,.16)}
+.lead .mono,.lead .meta{color:var(--text-3)}
+.lead .meta code{color:var(--text-2)}
+.lead h1{color:var(--text-1)}
+.lead h1 small{color:var(--accent)}
+.board{background:
+  repeating-linear-gradient(60deg,rgba(214,186,172,.05) 0 1px,transparent 1px 24px),
+  repeating-linear-gradient(-60deg,rgba(214,186,172,.05) 0 1px,transparent 1px 24px),
+  radial-gradient(60% 40% at 18% 8%,rgba(207,71,63,.14) 0%,transparent 62%),
+  radial-gradient(56% 42% at 86% 92%,rgba(218,163,83,.12) 0%,transparent 64%),
+  linear-gradient(168deg,#1b1718 0%,#161314 50%,#1a1617 100%);
+  border-color:rgba(214,186,172,.22);
+  box-shadow:0 26px 56px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,238,230,.10)}
+.board>*{position:relative;z-index:1}
+.hair{background:rgba(214,186,172,.16)}
+.board-tag{color:var(--text-3)}
+.board-tag span{background:var(--accent);color:var(--accent-ink)}
+.sec-h{color:var(--text-3)}
+.titlebar{border-color:rgba(214,186,172,.24);box-shadow:0 12px 28px rgba(0,0,0,.36)}
+.titlebar .mark,.spec-title .mark,.g-head .mark{background:var(--accent)}
+.titlebar h2,.spec-title h2,.g-head h2{color:var(--text-1)}
+.titlebar .en,.spec-title .en,.g-head .en{color:var(--accent)}
+.titlebar .rule,.spec-title .rule,.g-head .rule{height:1px;background:var(--border-strong)}
+.spec-bar{box-shadow:inset 0 0 0 1px rgba(214,186,172,.20),0 6px 14px rgba(0,0,0,.30)}
+.spec-legend span{color:var(--text-2)}
+.spec-legend em{color:var(--text-3)}
+.mini i{border-color:rgba(214,186,172,.20)}
+.mat .disc{box-shadow:inset 0 0 0 1px rgba(214,186,172,.20),inset 0 1px 0 rgba(255,238,230,.16)}
+.mat .disc::after{background:
+  radial-gradient(circle at 30% 18%,rgba(255,238,230,.22) 0,transparent 30%),
+  radial-gradient(circle at 74% 86%,rgba(0,0,0,.30) 0,transparent 55%)}
+.mat .n{color:var(--text-2)}
+/* 八枚材质盘：斗冠红肌理 / 膜壳三角网 / 铸钢节点 / 透光砼 / 冠冕格 / 斗拱榫 / 海宝蓝带 / 夜场顶光 */
+.mat .disc.d-concrete{background:radial-gradient(rgba(207,71,63,.30) .8px,transparent .8px) 0 0/4px 4px,linear-gradient(150deg,#3a2322,#241716)}
+.mat .disc.d-marble{background:linear-gradient(64deg,transparent 0 62%,rgba(255,238,230,.14) 63%,transparent 66%),linear-gradient(150deg,#2a2324,#1d1819)}
+.mat .disc.d-steel{background:repeating-linear-gradient(90deg,rgba(255,238,230,.12) 0 1px,transparent 1px 3px),linear-gradient(150deg,#2c2627,#1e1a1b)}
+.mat .disc.d-frost{background:linear-gradient(150deg,rgba(218,163,83,.30),rgba(120,80,40,.18) 55%,rgba(20,16,17,.20)),radial-gradient(circle at 30% 70%,rgba(218,163,83,.28),transparent 45%)}
+.mat .disc.d-tile{background:repeating-linear-gradient(0deg,transparent 0 15px,rgba(42,155,206,.16) 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,rgba(42,155,206,.16) 15px 16px),#1d1819}
+.mat .disc.d-square{background:repeating-linear-gradient(0deg,transparent 0 15px,rgba(214,186,172,.22) 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,rgba(214,186,172,.22) 15px 16px),#221d1e}
+.mat .disc.d-lawn{background:repeating-linear-gradient(90deg,rgba(42,155,206,.34) 0 1px,rgba(255,255,255,.08) 1px 3px,transparent 3px 6px),radial-gradient(circle at 40% 40%,#2a7fa8,#1f5e7e)}
+.mat .disc.d-day{background:radial-gradient(circle at 28% 22%,rgba(255,238,230,.55),transparent 46%),linear-gradient(150deg,#221d1e,#1a1617 48%,#161314)}
+.mini:nth-child(6) i{background:var(--accent-2) !important}
+.board::after{background:transparent;border-top:1px solid rgba(214,186,172,.20);box-shadow:none}
+.panel{background:rgba(255,255,255,.05);border-color:rgba(214,186,172,.20)}
+.geo-grid i{background:#221d1e;border-color:rgba(214,186,172,.18)}
+.geo-grid i.on{background:var(--accent);border-color:rgba(207,71,63,.60)}
+.geo-grid i.gl{background:rgba(42,155,206,.18);border-color:rgba(42,155,206,.50)}
+.cp-btn-2{color:var(--accent-2);background:rgba(255,255,255,.05);border:1.5px solid rgba(42,155,206,.46);box-shadow:inset 0 1px 0 rgba(255,238,230,.16)}
+.pill-ghost{color:var(--text-2);background:rgba(255,255,255,.04);border:1.5px solid rgba(214,186,172,.26);box-shadow:inset 0 1px 0 rgba(255,238,230,.14)}
+.tag-chip{background:var(--accent-2);color:#06222e;border-radius:4px;box-shadow:0 3px 8px rgba(42,155,206,.18)}
+.cp-alert{background:var(--accent-3)}
+.cp-anchor{color:var(--accent-ink);background:var(--accent)}
+.mats{grid-template-columns:repeat(12,1fr);gap:5px}
+.mats .disc{width:66px;height:66px}
+.guide-panel{position:absolute;background:rgba(26,21,22,.94);border:1px solid rgba(214,186,172,.22);
+  box-shadow:0 22px 44px rgba(0,0,0,.46)}
+.guide-board{background:
+  radial-gradient(120% 70% at 24% 108%,rgba(218,163,83,.12) 0%,transparent 70%),
+  radial-gradient(90% 60% at 82% 96%,rgba(42,155,206,.10) 0%,transparent 60%),
+  linear-gradient(180deg,#1b1718 0%,#161314 100%)}
+.skyline{display:none}
+.tile-corner{opacity:0}
+.g-head{border-bottom-color:rgba(214,186,172,.16)}
+.g-nav{border-bottom-color:rgba(214,186,172,.16)}
+.g-nav .pill-accent{color:var(--accent-ink);background:linear-gradient(180deg,#e06a5f,#b8372f);
+  border:1px solid rgba(70,16,12,.48);box-shadow:inset 0 1px 0 rgba(255,238,230,.24),0 4px 10px rgba(0,0,0,.24)}
+.g-card{background:var(--aero-gloss),linear-gradient(180deg,rgba(255,255,255,.07),rgba(20,16,17,.30));border-color:rgba(214,186,172,.20)}
+.g-card h3{color:var(--text-1)}
+.g-card .tag{background:var(--accent-2);color:#06222e;border-radius:4px}
+.g-card p{color:var(--text-2)}
+.g-card .note{color:var(--text-3)}
+.g-glow{background:
+  radial-gradient(circle at 72% 16%,rgba(207,71,63,.14),transparent 58%),
+  radial-gradient(circle at 26% 78%,rgba(218,163,83,.10),transparent 60%)}
+.g-modal.glass{background:linear-gradient(150deg,rgba(30,24,25,.94),rgba(22,18,19,.93));
+  border:1px solid rgba(214,186,172,.26);
+  box-shadow:inset 0 1px 0 rgba(255,238,230,.12),0 22px 44px rgba(0,0,0,.48)}
+.g-modal .x,.g-modal .sub{color:var(--text-2)}
+.g-modal p{color:var(--text-1)}
+.g-foot{color:var(--text-3)}
+.spec-title{border-color:rgba(214,186,172,.24)}
+.spec-cell{background:rgba(255,255,255,.05);border-color:rgba(214,186,172,.18)}
+.spec-cell .cap{color:var(--text-3)}
+.spec-cell.glass-cell::before{background:
+  radial-gradient(circle at 30% 40%,rgba(218,163,83,.26),transparent 55%),
+  radial-gradient(circle at 70% 62%,rgba(42,155,206,.22),transparent 55%)}
+.spec-grid > .spec-cell:first-child .pill{background:var(--accent);color:var(--accent-ink);border-color:rgba(120,40,36,.60)}
+.spec-grid > .spec-cell:first-child .pill::after{background:conic-gradient(from 200deg,#e06a5f,#a5322b 30%,#e06a5f 58%,#a5322b 82%,#e06a5f)}
+'''
+
 DARK_OVERRIDE = r'''
 /* ===================== 暗色预览版式覆盖（灯箱夜景装饰，非主题本体） ===================== */
 body{background:#120d0a}
@@ -1223,6 +1419,7 @@ MOD_SCALE = {
     'longhua-si':      ('#c8a45c', '#5f2e1c', '#4a5a5e', '#2a2521'),
     'panyu-rd':        ('#ba4a33', '#141414', '#e0a32e', '#63594e'),
     'qiu-r':           ('#3c757e', '#1d2421', '#8a3932', '#4c5651'),
+    'expo-pk':         ('#cf473f', '#2a9bce', '#daa353', '#4fb896'),
     'wanhang-fy':      ('#3f6449', '#241c15', '#ad6a45', '#6f5f4d'),
 }
 
@@ -1711,6 +1908,12 @@ def main():
     elif theme == 'yinxiang-cheng':
         # 音像城：荧屏厅版。与广寒同板，环境层换成深海 / 水光 / 扫描线 / 棱镜 1px
         s = s[:k] + YINXIANG_OVERRIDE + '\n' + s[k:]
+    elif theme == 'longyang-rd':
+        # 龙阳路：遥测 HUD 版。亮冷白场 + 白／淡紫铬半透壳 + 紫蓝结构件 + HUD 线框网格
+        s = s[:k] + LONGYANG_OVERRIDE + '\n' + s[k:]
+    elif theme == 'expo-pk':
+        # 世博园：冠冕夜场版。深炭夜场 + 炭膜壳半透 + 朱红冠冕结构件 + 三角网肌理
+        s = s[:k] + EXPO_OVERRIDE + '\n' + s[k:]
     else:
         # 不锈钢强化 / 白大理石材质圆只作用于亮色版世纪广场；暗色版保持既有暖酚醛钢面与黑金大理石
         s = s[:k] + GHOST_BTN_OVERRIDE + '\n' + LIGHT_STEEL_OVERRIDE + '\n' + LIGHT_MARBLE_OVERRIDE + '\n' + s[k:]
@@ -1804,6 +2007,22 @@ def main():
             ('--red',      '红玻璃', '五角星 / 标记 / 轻警示'),
             ('--accent-3', '墨绿',   '分类标签 / 辅助标注'),
             ('--mint',     '薄荷绿', '序馆穹顶 / 柔和底'),
+        ]
+    elif theme == 'longyang-rd':
+        # 龙阳路：紫蓝主、薰衣草紫次、深紫粉细条、青绿状态
+        PALETTE_SPEC = [
+            ('--accent',   'Violet Blue', '紫蓝 · 结构件 / 链接 / 强调'),
+            ('--accent-2', 'Lavender',    '薰衣草紫 · 分类标签'),
+            ('--accent-3', 'Orchid Pink', '深紫粉 · 细饰条 / 卡顶'),
+            ('--good',     'Teal Green',  '平稳色 · 仅状态层'),
+        ]
+    elif theme == 'expo-pk':
+        # 世博园：朱红冠冕主、海宝青蓝次、阳光谷暖金细条、青绿状态
+        PALETTE_SPEC = [
+            ('--accent',   'Crown Red',  '冠冕朱红 · 结构件 / 主边 / 强调'),
+            ('--accent-2', 'Haibao Blue','海宝青蓝 · 分类标签 / 链接'),
+            ('--accent-3', 'Valley Gold','阳光谷暖金 · 细饰条 / 卡顶'),
+            ('--good',     'Teal Green', '平稳色 · 仅状态层'),
         ]
     else:
         PALETTE_SPEC = [
@@ -2285,6 +2504,8 @@ def main():
         'fuzhou-rd':       'FUZHOU RD',
         'longhua-si':      'LONGHUA SI',
         'yinxiang-cheng':  'AUDIO & VIDEO CTR',
+        'longyang-rd':     'LONGYANG RD',
+        'expo-pk':         'EXPO PK',
     }
     en_upper = EN_UPPER.get(theme) or re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', en).upper()
     s = (s.replace('Century Plaza', en).replace('CENTURY PLAZA', en_upper)
@@ -2363,6 +2584,146 @@ def main():
         for old, new in swaps:
             if old not in s:
                 print(f'WARN aero palette miss: {old[:60]}', file=sys.stderr)
+                continue
+            s = s.replace(old, new)
+
+    # 龙阳路 Longyang Rd：铬金属遥测 HUD 版。默认模板骨架是世纪广场，这里把导览语汇、
+    # 材质词、页眉事实换成本作语义（悬浮 / 滑轨 / 紫蓝 / 薰衣草紫 / 深紫粉）。
+    if theme == 'longyang-rd':
+        ly_swaps = [
+            # 页眉事实
+            ('<code>assets/themes/century-sq.css</code><br>\n      磨砂玻璃版 · 2026-11-19',
+             '<code>assets/themes/longyang-rd.css</code><br>\n      铬金属遥测 · Y2K 未来 · 2026-12-03'),
+            # 导览头
+            ('<h2>世纪广场</h2>', '<h2>龙阳路</h2>'),
+            ('<div class="en">CENTURY SQ</div>', '<div class="en">LONGYANG RD</div>'),
+            # 导览导航词：广场业态 → 站台 / 车厢 / 滑轨 / 磁浮 / 站厅 / 换乘 / 速度
+            ('<span class="pill pill-accent">首页</span>', '<span class="pill pill-accent">站台</span>'),
+            ('<span class="pill pill-accent">广场</span>', '<span class="pill pill-accent">车厢</span>'),
+            ('<span class="pill pill-accent">餐饮</span>', '<span class="pill pill-accent">滑轨</span>'),
+            ('<span class="pill pill-accent">服务</span>', '<span class="pill pill-accent">磁浮</span>'),
+            ('<span class="pill pill-accent">公园</span>', '<span class="pill pill-accent">站厅</span>'),
+            ('<span class="pill pill-accent">植被</span>', '<span class="pill pill-accent">换乘</span>'),
+            ('<span class="pill pill-accent">休憩</span>', '<span class="pill pill-accent">速度</span>'),
+            ('<span class="pill">关于我们</span>', '<span class="pill">时刻表</span>'),
+            # 导览卡 1
+            ('<div class="k">PLAZA</div>', '<div class="k">MAGLEV</div>'),
+            ('<h3>Century Sq</h3>', '<h3>龙阳路</h3>'),
+            ('<p>导览面板示例页。标题台用磨光大理石，卡片用清水混凝土；正文按标题—正文—注释三级排布，行距与留白服从模度。</p>',
+             '<p>站台导览示例页。标题台是铬金属半透壳，卡片浮在一层空气垫层上；正文按标题—正文—注释三级排布，节奏服从水平滑轨与断口。</p>'),
+            # 导览卡 2
+            ('<h3>植被与休憩</h3>', '<h3>悬浮与失重</h3>'),
+            ('<p>分类标记固定用 4 号线紫；草坪与瓷砖只作底部环境层，低透明度暗示材质，不盖住文字。</p>',
+             '<p>分类标记固定用薰衣草紫；紫蓝与速度带只作底部环境层，低透明度暗示悬浮，不盖住文字。</p>'),
+            # 导览卡 3
+            ('<p>6 号线玫红仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>',
+             '<p>深紫粉仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>'),
+            # 浮层
+            ('<div class="sub">FROSTED GLASS / 磨砂浮层</div>', '<div class="sub">CHROME HUD / 铬金属壳</div>'),
+            ('<p>半透明雾面、轻微背景模糊、淡天光蓝调；边缘只有柔和高光，不做厚倒角与强折射。</p>',
+             '<p>铬壳质感＝顶缘硬高光＋紫蓝铬边＋贴底浅晕；微直角、细 1px 紫灰线，光是铬面反射的冷白与淡紫，不做自发光晕。</p>'),
+            ('<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实广场公告</div>',
+             '<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实站台公告</div>'),
+            # 材质圆词：世纪广场石材 → 铬金属 / 滑轨 / HUD 格
+            ('<div class="n">Raw Concrete</div>', '<div class="n">Chrome Panel</div>'),
+            ('<div class="n">Polished Marble</div>', '<div class="n">Chrome Highlight</div>'),
+            ('<div class="n">Brushed Steel</div>', '<div class="n">Rail Strip</div>'),
+            ('<div class="n">Frosted Glass</div>', '<div class="n">Levitation Glass</div>'),
+            ('<div class="n">Matte Tile</div>', '<div class="n">HUD Grid</div>'),
+            ('<div class="n">Matte Square</div>', '<div class="n">Chrome Sleeper</div>'),
+            ('<div class="n">Green Lawn</div>', '<div class="n">Speed Band</div>'),
+            ('<div class="n">Soft Daylight</div>', '<div class="n">Dome Light</div>'),
+            # 几何标题：模度黄金比 → 直角铬边滑轨
+            ('<div class="sec-h">Geometry · 模度 1 : 1.618</div>',
+             '<div class="sec-h">Geometry · 直角铬边 1 : 0.618</div>'),
+            # 02 规格卡标注：线号/固定黄/磨砂玻璃 → 紫蓝 / 薰衣草 / 铬壳
+            ('<span class="cap">SECONDARY / LINE 2</span>', '<span class="cap">SECONDARY / VIOLET BLUE</span>'),
+            ('<span class="cap">CATEGORY / LINE 4</span>', '<span class="cap">CATEGORY / LAVENDER</span>'),
+            ('<span class="cap">ALERT STRIPE / LINE 6</span>', '<span class="cap">ALERT STRIPE / ORCHID PINK</span>'),
+            ('<span class="cap">SELECTED / FIXED YELLOW</span>', '<span class="cap">SELECTED / VIOLET BLUE</span>'),
+            ('<div class="sub">子标题 · FROSTED GLASS</div>', '<div class="sub">子标题 · CHROME HUD</div>'),
+            ('<span class="cap">FROSTED PANEL</span>', '<span class="cap">CHROME PANEL</span>'),
+            ('<span class="pill">首页</span><span class="pill pill-ghost">服务</span><span class="pill pill-ghost">产品</span>',
+             '<span class="pill">站台</span><span class="pill pill-ghost">车厢</span><span class="pill pill-ghost">滑轨</span>'),
+        ]
+        for old, new in ly_swaps:
+            if old not in s:
+                print(f'WARN longyang swap miss: {old[:60]}', file=sys.stderr)
+                continue
+            s = s.replace(old, new)
+
+    # 世博园 Expo Pk：冠冕夜场膜壳版。默认模板骨架是世纪广场，这里把导览语汇、
+    # 材质词、页眉事实换成本作语义（冠冕 / 膜壳 / 光谷 / 朱红 / 海宝蓝 / 暖金）。
+    if theme == 'expo-pk':
+        ex_swaps = [
+            # 页眉事实
+            ('<code>assets/themes/century-sq.css</code><br>\n      磨砂玻璃版 · 2026-11-19',
+             '<code>assets/themes/expo-pk.css</code><br>\n      冠冕夜场 · 曾经的未来 · 2026-12-03'),
+            # 导览头
+            ('<h2>世纪广场</h2>', '<h2>世博园</h2>'),
+            ('<div class="en">CENTURY SQ</div>', '<div class="en">EXPO PK</div>'),
+            # 导览导航词：广场业态 → 展馆 / 城市 / 斗冠 / 膜壳 / 光谷 / 海宝 / 大同
+            ('<span class="pill pill-accent">首页</span>', '<span class="pill pill-accent">展馆</span>'),
+            ('<span class="pill pill-accent">广场</span>', '<span class="pill pill-accent">城市</span>'),
+            ('<span class="pill pill-accent">餐饮</span>', '<span class="pill pill-accent">斗冠</span>'),
+            ('<span class="pill pill-accent">服务</span>', '<span class="pill pill-accent">膜壳</span>'),
+            ('<span class="pill pill-accent">公园</span>', '<span class="pill pill-accent">光谷</span>'),
+            ('<span class="pill pill-accent">植被</span>', '<span class="pill pill-accent">海宝</span>'),
+            ('<span class="pill pill-accent">休憩</span>', '<span class="pill pill-accent">大同</span>'),
+            ('<span class="pill">关于我们</span>', '<span class="pill">未来</span>'),
+            # 导览卡 1
+            ('<div class="k">PLAZA</div>', '<div class="k">EXPO</div>'),
+            ('<h3>Century Sq</h3>', '<h3>世博园</h3>'),
+            ('<p>导览面板示例页。标题台用磨光大理石，卡片用清水混凝土；正文按标题—正文—注释三级排布，行距与留白服从模度。</p>',
+             '<p>展馆导览示例页。标题台是冠冕挑檐膜壳，卡片浮在一层膜垫层上；正文按标题—正文—注释三级排布，节奏服从挑檐分仓与水平轴。</p>'),
+            # 导览卡 2
+            ('<h3>植被与休憩</h3>', '<h3>冠冕与挑檐</h3>'),
+            ('<p>分类标记固定用 4 号线紫；草坪与瓷砖只作底部环境层，低透明度暗示材质，不盖住文字。</p>',
+             '<p>分类标记固定用海宝青蓝；朱红与暖金只作结构件与卡顶细条，低透明度暗示膜壳，不盖住文字。</p>'),
+            # 导览卡 3
+            ('<p>6 号线玫红仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>',
+             '<p>阳光谷暖金仅作卡顶细条与轻提示，绝不铺底。此处为版式占位文案，非真实公告。</p>'),
+            # 浮层
+            ('<div class="sub">FROSTED GLASS / 磨砂浮层</div>', '<div class="sub">MEMBRANE SHELL / 膜壳</div>'),
+            ('<p>半透明雾面、轻微背景模糊、淡天光蓝调；边缘只有柔和高光，不做厚倒角与强折射。</p>',
+             '<p>膜壳质感＝顶缘挑檐高光＋暖炭膜边＋贴底炭晕；微直角、细 1px 暖炭线，光是馆体反射的暖光，不做自发光晕。</p>'),
+            ('<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实广场公告</div>',
+             '<div class="g-foot">示例文案 · 用于展示层级与材质，不代表真实展馆公告</div>'),
+            # 材质圆词：世纪广场石材 → 冠冕红肌理 / 膜壳网 / 钢节点 / 透光砼 / 冠冕格 / 斗拱榫 / 蓝带 / 夜顶光
+            ('<div class="n">Raw Concrete</div>', '<div class="n">Crown Red</div>'),
+            ('<div class="n">Polished Marble</div>', '<div class="n">Membrane Mesh</div>'),
+            ('<div class="n">Brushed Steel</div>', '<div class="n">Steel Node</div>'),
+            ('<div class="n">Frosted Glass</div>', '<div class="n">Luminous Concrete</div>'),
+            ('<div class="n">Matte Tile</div>', '<div class="n">Crown Grid</div>'),
+            ('<div class="n">Matte Square</div>', '<div class="n">Dougong Block</div>'),
+            ('<div class="n">Green Lawn</div>', '<div class="n">Haibao Band</div>'),
+            ('<div class="n">Soft Daylight</div>', '<div class="n">Night Dome</div>'),
+            # 中性色阶：世纪广场亮灰阶 → 世博夜场暖炭 / 暖浅阶
+            ('<i style="background:#E8E8E4"></i><b>#E8E8E4</b>', '<i style="background:#1e1a1b"></i><b>#1E1A1B</b>'),
+            ('<i style="background:#B8B8B4"></i><b>#B8B8B4</b>', '<i style="background:#2a2324"></i><b>#2A2324</b>'),
+            ('<i style="background:#F4F4F2"></i><b>#F4F4F2</b>', '<i style="background:#3a3233"></i><b>#3A3233</b>'),
+            ('<i style="background:#DCDFE2"></i><b>#DCDFE2</b>', '<i style="background:#242123"></i><b>#242123</b>'),
+            ('<i style="background:#C8D8E8"></i><b>#C8D8E8</b>', '<i style="background:#2f3138"></i><b>#2F3138</b>'),
+            ('<i style="background:#96B878"></i><b>#96B878</b>', '<i style="background:#4fb896"></i><b>#4FB896</b>'),
+            ('<i style="background:#EEEEEC"></i><b>#EEEEEC</b>', '<i style="background:#f3edec"></i><b>#F3EDEC</b>'),
+            ('<i style="background:#222222"></i><b>#222222</b>', '<i style="background:#c6b9b7"></i><b>#C6B9B7</b>'),
+            ('<i style="background:#777777"></i><b>#777777</b>', '<i style="background:#8f8281"></i><b>#8F8281</b>'),
+            # 几何标题：模度黄金比 → 冠冕挑檐比例
+            ('<div class="sec-h">Geometry · 模度 1 : 1.618</div>',
+             '<div class="sec-h">Geometry · 冠冕挑檐 1 : 0.618</div>'),
+            # 02 规格卡标注：线号/固定黄/磨砂玻璃 → 朱红 / 海宝蓝 / 暖金 / 膜壳
+            ('<span class="cap">SECONDARY / LINE 2</span>', '<span class="cap">SECONDARY / HAIBAO BLUE</span>'),
+            ('<span class="cap">CATEGORY / LINE 4</span>', '<span class="cap">CATEGORY / VALLEY GOLD</span>'),
+            ('<span class="cap">ALERT STRIPE / LINE 6</span>', '<span class="cap">ALERT STRIPE / VALLEY GOLD</span>'),
+            ('<span class="cap">SELECTED / FIXED YELLOW</span>', '<span class="cap">SELECTED / CROWN RED</span>'),
+            ('<div class="sub">子标题 · FROSTED GLASS</div>', '<div class="sub">子标题 · MEMBRANE SHELL</div>'),
+            ('<span class="cap">FROSTED PANEL</span>', '<span class="cap">MEMBRANE PANEL</span>'),
+            ('<span class="pill">首页</span><span class="pill pill-ghost">服务</span><span class="pill pill-ghost">产品</span>',
+             '<span class="pill">展馆</span><span class="pill pill-ghost">城市</span><span class="pill pill-ghost">斗冠</span>'),
+        ]
+        for old, new in ex_swaps:
+            if old not in s:
+                print(f'WARN expo swap miss: {old[:60]}', file=sys.stderr)
                 continue
             s = s.replace(old, new)
 

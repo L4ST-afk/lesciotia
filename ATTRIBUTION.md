@@ -37,8 +37,8 @@
 
 - 代码件全部自写（`runtime.js` / `base.css` / `fonts.css` / `animations/animations.css` / `render-png.sh`），
   文件头也不再挂任何上游标记。
-- 主题层：`themes/`（11 个）全部自建实体，`themes/upstream/`（36 → 0）；备选配色见 `references/palette-atlas.md`，token 自写。
-  现存自有主题 `themes/`（11 个），全部本库自写，无一件上游派生。
+- 主题层：`themes/`（13 个）全部自建实体，`themes/upstream/`（36 → 0）；备选配色见 `references/palette-atlas.md`，token 自写。
+  现存自有主题 `themes/`（13 个），全部本库自写，无一件上游派生。
 - `full-decks/` 5 套在 1.2.42 重写：内容、结构、文案均为本库自有，各自那份 `style.css` 一并删除，
   整册只吃 `base.css` + 主题 —— 这才是「换皮不换骨」该有的接线。
 - 因此 `LICENSE-html-ppt.txt` 已删除：没有复制件，就没有要随包分发的许可原文。
