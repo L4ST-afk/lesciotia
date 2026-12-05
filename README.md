@@ -1,4 +1,4 @@
-# 来雪亭 Lesciotia
+# 来雪亭Lesciotia
 
 [English](README.en.md) · 中文
 
