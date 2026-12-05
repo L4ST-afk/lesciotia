@@ -1,3 +1,7 @@
+# 变更记录
+
+[English](CHANGELOG.en.md) · 中文
+
 ## 未发版（2026-12-02）· 改件（restyle）：四类手术、零漂移、可回滚（61201LO）
 
 - **新增 `scripts/check-layout-health.py`**：只读诊断，给逐页读数——跨列数／间距方差／重心偏移／层级数／字号比／重复率／越栅格；L1 优先调 `check-density.py`，该闸未到场时按同口径内置兜底并在输出标 `l1_source=builtin`，⛔ 不冒充复用。

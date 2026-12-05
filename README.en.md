@@ -2,10 +2,6 @@
 
 <img src="docs/cover.jpg" alt="Lesciotia — new-year snow scene: octagonal pavilion with a gilded finial, vermilion columns under grey tiled snow, frosted trees and a stone bridge beyond" width="720">
 
-> **In one line**: One manuscript, two deliverables — a self-contained HTML deck and a native, editable PPTX. Fully offline.
-> **When you need it**: You must hand over a deck that plays in a browser and that the client can still edit in PowerPoint.
-> **Start here**: the three shells and how to choose in `SKILL.md`.
-
 # 来雪亭 Lesciotia
 
 > Has the snow fallen below Luofu yet?
