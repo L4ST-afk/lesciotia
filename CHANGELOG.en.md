@@ -2,7 +2,11 @@
 
 [中文](CHANGELOG.md) · English
 
-## Unreleased (2026-12-02) · Yinxiang Cheng palette and gradient follow a dark volumetric-light reference (user request)
+> This log records date sections per push batch; a dated section is the state of main at that time.
+
+## 2026-12-02
+
+### Yinxiang Cheng palette and gradient follow a dark volumetric-light reference (user request)
 
 - **Reference**: a dark stage image — magenta/violet spreading at the centre, coral-orange sweeping in from the lower left, a sliver of teal at each edge. No image is used as a ground; only its colour family and light direction.
 - **`--accent-2` `#57c8ff` → `#4fd2e8`**: phosphor cyan steps toward the teal edge light (H200 → 189, 11.3:1 on `#04070c`), 44° of hue and 10.9 L* from phosphor green, outside the ambiguity band.
@@ -11,7 +15,7 @@
 - **`--grad` rebuilt as one beam**: amber `#e08a34` → coral `#df6053` → magenta `#b03a8e` → deep violet `#5a2a86` (oklch interpolation, L* 65 → 57 → 45 → 28, monotonic); segments 3 and 4 of `--bars` follow. Teal stays an edge light only — inside the gradient it would turn the beam into a four-colour rainbow.
 - Preview palette label 棱镜紫 → 棱镜洋红; the `--good` swatch, mislabelled 水光青绿, is corrected to 荧光绿; slice and 15 material tiles regenerated.
 
-## Unreleased (2026-12-02) · cloud white becomes flag red (user request)
+### cloud white becomes flag red (user request)
 
 - **`--accent-3` moves from `#cbd5dd` cloud white to `#c8322c` flag red**, sampled by eye from the flag the Chang'e lander unfurled on the Moon (the photo's flag face reads `#f45e56`, L*59.8). That brightness collides with Earth blue at L*57.5 on the greyscale ladder, so it is deepened to L*45.3 / C0.612 / H2°: 3.8:1 on `#05060a`, 4.6:1 under paper-white type, 12.2 from blue, 24.0 from green, ΔH 46° from yellow. The four now sit at L* 45 / 57 / 69 / 85 with no ambiguous pair.
 - Follow-through: `.card-accent` top rule and `.cp-alert` shadow move from warm yellow to flag red; the preview palette and guide copy follow. Red stays on 1px edges, card-top rules and small alerts — never a page ground, never a large gradient.
@@ -22,12 +26,14 @@
 
 This file starts on 2026-11-24. The five earlier commits are backfilled from their commit messages.
 
-## Unreleased (2026-12-02) · naming detail retired
+### naming detail retired
 
 - **`references/naming.md` removed**: textual variants and unverified dates are dropped; the README keeps the pavilion's source, its calligrapher and one line on the Latin slot. `SKILL.md` points accordingly.
 - Added `alt` text to ten palette screenshots in the README.
 
-## Unreleased (2026-12-01 — eleventh theme, "Yinxiang Cheng")
+## 2026-12-01
+
+### Unreleased (2026-12-01 — eleventh theme, "Yinxiang Cheng")
 
 - **Added `assets/themes/yinxiang-cheng.css` (音像城 · Audio & Video Ctr, "Screen Hall")**: the CRT-on look of the Tianmingdu Aurora web GUI turned into a layout theme — phosphor type, 1px/3px scanlines (α≤.05), caustic water-light along the lower edge, 1px prism edges. No tubes, speakers or remotes are drawn; no rainbow fills or rainbow type.
 - **Fonts internalised**: display `ShanWeiZhouHei 16` (6,751 glyphs / 358 KB) and body `RenOuFangSong 16` (7,543 glyphs / 605 KB), both SIL OFL 1.1 with `OFL.txt` shipped, registered in `assets/fonts/FONTS.md`, and `measure-metrics.py` re-run (fonts=14). Family names use the Latin name-table strings only — Chinese aliases in the fallback chain would silently drop `local()` and fail gates F4/F7.
@@ -59,7 +65,9 @@ This file starts on 2026-11-24. The five earlier commits are backfilled from the
 - **Gates**: bespoke gate PASS (11 themes, 13 gaps, 0 regressions); palette 11/11 clean (`with_fail 0`, `with_warn 0`); fonts 0 FAIL 0 WARN; preview sync 0 FAIL; 11 previews, 11 slices and 11 texture sets regenerated. `.bespoke-baseline.json` rewritten now that the navigation family is actually done.
 - **Two pitfalls**: the strip was first put inside board 02 after `.spec-grid` — that board already holds four rows of 112px cells and had only ~97px left, so the strip was clipped by the board. It is now a standalone band between 02 and 03. Its background was first hard-coded to `#f4f4f2`, which turned the dark themes' light type into white-on-white; it now reads `var(--bg)` — the strip lives inside the theme's own environment.
 
-## Unreleased (2026-11-29 — page contract and layout/change routing)
+## 2026-11-29
+
+### Unreleased (2026-11-29 — page contract and layout/change routing)
 
 - **Added `scripts/check-page-contract.py` and `references/page-contract.md`**: one `pages/` source is checked separately for A/B/C: NN/slug continuity, parseable fields, A visuals, B families/styles, C page types and per-style fallbacks, and local refs. Reports carry a source SHA-256 and per-page C routes. Read-only; no second spec, and no substitute for prose, rendering or geometry gates.
 - **Look up before adding a layout**: families registry → real family sections and parameters → coverage gate → existing style / parameter / new style. Missing assets, image-backend failure, C fallback and overflow take separate routes rather than a generic error page.
@@ -72,14 +80,16 @@ This file starts on 2026-11-24. The five earlier commits are backfilled from the
 - **Traps**: 66 `--bar-*` lines were missing semicolons (multi-line values before comments), which silently voided whole token groups; the `.mod-scale` block sat before the "preview-only styles" marker that the generator reads from; `.tk` needed `display:block` for its height to apply.
 - **Gates**: colour, fonts, preview sync, doc claims (543 items; `references/` is 65 files, Chinese filenames now matched) and texture export all pass. All 11 previews, 11 slices and `assets/textures/` regenerated.
 
-## Unreleased (2026-11-29 — naming sources tightened, English counts aligned)
+### Unreleased (2026-11-29 — naming sources tightened, English counts aligned)
 
 - **`references/naming.md` sources rewritten**: the poem's title now follows the 2018 Liu Wenyuan critical edition (Zhonghua Book Company); the *Sibu Congkan* Ming reprint titles it *Zhi Wenzhou*, with a "Yangzi/Yangtse" variant — both readings kept side by side, none merged. "Rebuilt and inscribed in 1964" and "renovated in 2020" are downgraded to unverified; only the attested parts remain (the name comes from Wen Tianxiang's imagery, inscribed by Guo Moruo; the 2020 east-garden renewal only shows the pavilion sits inside the "Luofu snow shadow" landscape). SKILL.md and both READMEs follow the new wording.
 - **English counts aligned**: `README.en.md` now reads 41 styles (three places), matching disk (17 families / 41 styles) and the Chinese edition.
 - **`references/borrow/` leaves the public tree**: the adoption list names review channels, video IDs and usage scenes — internal working notes. Kept in the master, excluded from the mirror and from the rsync list. `.gitignore` regains `.DS_Store` and `.inksong-cmp/` (back-ports the 2026-11-28 mirror fix).
 - **Wording cleanup only**: review-channel and internal-project names in SELFTEST.md, `references/geometry-exits.md` and `references/pptx-hygiene.md` are now neutral; no criterion wording was touched.
 
-## Unreleased (2026-11-27 — disk reclaim: read-only cache inventory + baseline gate repair)
+## 2026-11-27
+
+### Unreleased (2026-11-27 — disk reclaim: read-only cache inventory + baseline gate repair)
 
 - **New `scripts/cache-report.py`**: zero-dependency, read-only inventory reporting kind / path / size / rebuild evidence / reclaim risk, all computed live from disk (⛔ deletes nothing, keeps no second count as truth). Ignore coverage uses `git check-ignore` when git is present, silently falls back to .gitignore text matching otherwise with one diagnostic line; `--repo` prints the repo-wide pycache view (sorted per skill, broken down by cpython tag). Reclaim commands are printed as suggestions only — executed by a human, never by the script.
 - **Inventory findings**: `.venv` (~52M) has a rebuild source in SELFTEST.md §0's pip list, and SELFTEST explicitly requires the venv outside the skill dir — the in-dir copy is legacy, reclaim suggested pending human confirmation. `.inksong-cmp` (~17M) has no generating script referencing it, so regenerability is unproven: size noted, not reclaimed. ⛔ assets/examples untouched.
@@ -88,7 +98,7 @@ This file starts on 2026-11-24. The five earlier commits are backfilled from the
 - **Borrow-list v3 false-dangling fix**: 19 planned-but-unbuilt landing paths rewritten as "bare filename + (planned)" with a legend (full path = built and checkable); ⛔ the `check_doc_claims.py` criteria themselves unchanged. Doc gate now 512/512 green (25 red at dispatch baseline).
 - **Evidence**: `internal-reviews/20261127-disk-reclaim-三席调研与落地.md` (all three seats verified independently: sailor / captain / mate). Per one task card; changes stay in the working tree for human sign-off, ⛔ no auto-commit.
 
-## Unreleased (2026-11-27 — delivery-tier routing: no toolchain, plain-text tier)
+### Unreleased (2026-11-27 — delivery-tier routing: no toolchain, plain-text tier)
 
 > Basis: one task card's — structural-analogy survey and graceful-degradation refit (2026-11-27).
 
@@ -100,17 +110,36 @@ This file starts on 2026-11-24. The five earlier commits are backfilled from the
 - **What is lost**: fit F1–F4 (type past the canvas edge or clipped by a rounded corner), editable PPTX and morph same-name objects, and locked line breaks.
 - **Untouched**: the semantics of the existing gates, the artifacts under `examples/`, and the 25 prose-reconciliation findings from `check_doc_claims.py` (separate case).
 
-## Unreleased (2026-11-25 — editable-file structural check)
+## 2026-11-25
+
+### Unreleased (2026-11-25 — editable-file structural check)
 
 - **Added `references/pptx-hygiene.md`**: eight structural-residue checks for native PPTX on the C exit (H1 shape effects / H2 text effects / H3 out-of-bounds and zero size / H4 empty text boxes / H5 font-size scatter / H6 font whitelist / H7 paragraph residue / H8 bold-italic), counter-example first, each with "how a misread goes wrong / how to check / what to do when it fails". The ideas were taken from the shape-and-text tidying routines inside the decompiled OKPlus 15, but every criterion and every line of wording is rewritten in this library's own terms rather than copying its form logic.
 - **Added `scripts/check-pptx-hygiene.py`**: read-only, three exit states (0 no FAIL / 1 has FAIL / 2 missing dependency, unreadable file, or a full-page-bitmap deck judged not applicable); `--fix -o` removes only `effectLst` and zeroes paragraph spacing and indents, leaving geometry, sizes and fonts untouched; `--strict` counts WARN as failure. Measured on `examples/pptx/wash-sample.pptx` (4 pages, 960×540pt): originally FAIL 0 · WARN 10, `--fix` removed 4 `effectLst`, `--strict` exits 1, missing file exits 2.
 - **Wired into the gates**: script inventory 30→31, references 60→61, a check command added to the C section of `qa-checklist.md`, and both counts in `SKILL.md` kept in step.
 
-## Unreleased (2026-11-24 — repository skeleton alignment)
+## 2026-11-24
+
+### Unreleased (2026-11-24 — repository skeleton alignment)
 
 - **Added `AGENTS.md`**: commit identity, branches and worktrees, public-file boundaries, keeping both languages in step, and the pre-push check — the same skeleton as the other repositories in this series.
 - **Added this file**: this was the only mature repository in the series without a change log, so history lived only in commit messages and had to be read back through `git log`.
 - **Bilingual file naming aligned**: `README.md` is the Chinese original, `README.en.md` the English version; the switcher line on the first line is `中文 · [English](README.en.md)`.
+
+### Unreleased (2026-11-24 — English alignment)
+
+- English text aligned with the Chinese rewrite: three `rather than` constructions and the parallel headings removed.
+- Cover placeholder comments added to both READMEs; cover description synced.
+
+### Unreleased (2026-11-24 — README first screen rewritten)
+
+- The README first screen now addresses an outside reader: one script, two finished forms, and what you install; the etymology, pronunciation and unverified-claim notes folded into one opening passage.
+- Machine locations and "not A but B" parallelisms removed.
+
+### Unreleased (2026-11-24 — outward copy neutralised)
+
+- 44 references to sibling private skills and 19 channel- or profession-specific terms rewritten.
+- MIT LICENSE added, with a note mapping it to the repository.
 
 ## 1.2.64 — 2026-11-24
 
@@ -120,21 +149,6 @@ Synced with the master copy at 1.2.64:
 - Style slices and inspiration for the nine tile-work families added.
 - Exit renaming: web file / editable file / image file.
 - Place-name wording unified; cover added to the repository.
-
-## Unreleased (2026-11-24 — English alignment)
-
-- English text aligned with the Chinese rewrite: three `rather than` constructions and the parallel headings removed.
-- Cover placeholder comments added to both READMEs; cover description synced.
-
-## Unreleased (2026-11-24 — README first screen rewritten)
-
-- The README first screen now addresses an outside reader: one script, two finished forms, and what you install; the etymology, pronunciation and unverified-claim notes folded into one opening passage.
-- Machine locations and "not A but B" parallelisms removed.
-
-## Unreleased (2026-11-24 — outward copy neutralised)
-
-- 44 references to sibling private skills and 19 channel- or profession-specific terms rewritten.
-- MIT LICENSE added, with a note mapping it to the repository.
 
 ## 0.1.0 — 2026-11-24
 
