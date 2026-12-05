@@ -86,11 +86,11 @@ This file starts on 2026-11-24. The five earlier commits are backfilled from the
 - **Script inventory catch-up**: `references/scripts-inventory.md` adds 7 scripts previously mentioned only in prose (measure-metrics / metrics / page_types / layout-corpus-extract / check-recipe-coverage / delivery_tier / make-guanghan-tiles) plus cache-report; header count aligned with disk (42). SKILL.md synced.
 - **References 62→63**: `references/layout-corpus.md` registered.
 - **Borrow-list v3 false-dangling fix**: 19 planned-but-unbuilt landing paths rewritten as "bare filename + (planned)" with a legend (full path = built and checkable); ⛔ the `check_doc_claims.py` criteria themselves unchanged. Doc gate now 512/512 green (25 red at dispatch baseline).
-- **Evidence**: `internal-reviews/20261127-disk-reclaim-三席调研与落地.md` (all three seats verified independently: sailor / captain / mate). Per task card `skills-disk-reclaim-p1`; changes stay in the working tree for human sign-off, ⛔ no auto-commit.
+- **Evidence**: `internal-reviews/20261127-disk-reclaim-三席调研与落地.md` (all three seats verified independently: sailor / captain / mate). Per one task card; changes stay in the working tree for human sign-off, ⛔ no auto-commit.
 
 ## Unreleased (2026-11-27 — delivery-tier routing: no toolchain, plain-text tier)
 
-> Basis: voyage card github-mirror-skills-refit-p1 — structural-analogy survey and graceful-degradation refit (2026-11-27).
+> Basis: one task card's — structural-analogy survey and graceful-degradation refit (2026-11-27).
 
 - **Gap**: deck verification had two tiers — `check-fit.py` uses headless Chrome to measure whether type falls off the canvas, and `export-pptx.py` uses python-pptx to produce an editable file; meanwhile `check-deck-sync.py` / `check_doc_claims.py` / `build-deck.py` are pure standard library. There was no router between them: without python-pptx, `selftest.py` stalls in the morph fixture section, and the plain-text tier was never picked up automatically.
 - **New `scripts/delivery_tier.py`**: probes Chrome (`CHROME_BIN` → platform defaults → PATH) and whether `python-pptx` imports. Both present → render tier; either missing → plain-text tier, with one line saying "enhancement not enabled: missing X" and the three `RENDER_ONLY` items listed under `lost`.

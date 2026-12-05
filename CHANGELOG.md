@@ -117,11 +117,11 @@
 - **脚本清单补账**：`references/scripts-inventory.md` 补入 7 支此前只在正文露面的脚本（measure-metrics / metrics / page_types / layout-corpus-extract / check-recipe-coverage / delivery_tier / make-guanghan-tiles）并登记 cache-report，表头计数对齐磁盘（42 支）；SKILL.md 同步。
 - **References 62→63**：补登 `references/layout-corpus.md`。
 - **吸纳清单v3 悬空误报修复**：19 处「未落地计划路径」改「文件名＋（拟）」写法并加凡例（全路径＝已落地可对账）；⛔ 未改 `check_doc_claims.py` 判据本身。修后文档闸 512 项全过（发船基线 25 处红）。
-- **留证**：`internal-reviews/20261127-disk-reclaim-三席调研与落地.md`（三席参照已齐：水手／船长／大副各自独立检索核证）。依据航卡 `skills-disk-reclaim-p1`；改动留工作区等人签字，⛔ 不自动提交。
+- **留证**：`internal-reviews/20261127-disk-reclaim-三席调研与落地.md`（三席参照已齐：水手／船长／大副各自独立检索核证）。依据一次调研；改动留工作区等人签字，⛔ 不自动提交。
 
 ## 未发版（2026-11-27，出件档位路由：没工具链就退纯文本档）
 
-> 依据：航卡 github-mirror-skills-refit-p1 的同构调研与优雅降级优化（2026-11-27）。
+> 依据：一张卡的同构调研与优雅降级优化（2026-11-27）。
 
 - **缺口**：deck 校验分两档——`check-fit.py` 用 headless Chrome 量「字有没有掉出画布」，`export-pptx.py` 用 python-pptx 出可编辑件；而 `check-deck-sync.py` / `check_doc_claims.py` / `build-deck.py` 全是标准库。此前两档之间没有路由：没装 python-pptx 时 `selftest.py` 会卡在 morph 夹具那段，纯文本档也不会被自动接上。
 - **新增 `scripts/delivery_tier.py`**：探测 Chrome（`CHROME_BIN` → 平台默认路径 → PATH）与 `python-pptx` 可导入性。都在 → 走渲染档；缺一 → 走纯文本档，报告记一行「增强未启用：缺 X」，并把 `RENDER_ONLY` 三条逐条列进 `lost`。
