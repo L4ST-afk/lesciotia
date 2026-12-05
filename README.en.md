@@ -2,7 +2,7 @@
 
 <img src="docs/cover.jpg" alt="Lesciotia — new-year snow scene: octagonal pavilion with a gilded finial, vermilion columns under grey tiled snow, frosted trees and a stone bridge beyond" width="720">
 
-# 来雪亭 Lesciotia
+# Lesciotia (来雪亭)
 
 > Has the snow fallen below Luofu yet?
 >

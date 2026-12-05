@@ -13,7 +13,7 @@ metadata:
     - "三个 deck-* 模板件（只取场景→页序的事实结构）"
 ---
 
-# 来雪亭Lesciotia · 结论成页
+# 来雪亭Lesciotia
 
 ## 名称与读音
 
