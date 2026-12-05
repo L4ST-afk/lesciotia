@@ -10,7 +10,7 @@
 
 | 项 | 值 |
 |---|---|
-| 正本原图 | `~/Library/CloudStorage/坚果云-tsingford@qq.com/Ob/Natan/项目题图库/来雪亭Lesciotia/cover-v2.jpg` |
+| 正本原图 | `项目题图库/来雪亭Lesciotia/cover-v2.jpg`（本机存档，路径随机器） |
 | 尺寸／体积 | 1536 × 1024（3:2）／220,305 B |
 | SHA-256 | `3b74d0031666cf7d57d08af992ea80eb816c3693bd21224c815630634af566aa` |
 | 仓库件 | `docs/cover.jpg`：按库红线压到 1280 × 853、质量 72，宽 720 显示 |

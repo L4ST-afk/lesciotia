@@ -1,3 +1,7 @@
+# Changelog
+
+[中文](CHANGELOG.md) · English
+
 ## Unreleased (2026-12-02) · Yinxiang Cheng palette and gradient follow a dark volumetric-light reference (user request)
 
 - **Reference**: a dark stage image — magenta/violet spreading at the centre, coral-orange sweeping in from the lower left, a sliver of teal at each edge. No image is used as a ground; only its colour family and light direction.
